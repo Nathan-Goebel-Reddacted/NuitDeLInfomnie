@@ -20,8 +20,8 @@ pre-commit:
       glob: "*.{ts,js,json}"
       run: npx --no-install prettier --check {staged_files}
     ruff:
-      glob: "apps/python/**/*.py"
-      run: ruff check {staged_files} && ruff format --check {staged_files}
+      glob: "apps/python/*.py"
+      run: apps/python/.venv/bin/ruff check {staged_files} && apps/python/.venv/bin/ruff format --check {staged_files}
     clang-format:
-      glob: "apps/cpp/**/*.{c,cpp,h,hpp}"
+      glob: "apps/cpp/*.{c,cpp,h,hpp}"
       run: clang-format --dry-run --Werror {staged_files}

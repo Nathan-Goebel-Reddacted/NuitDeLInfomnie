@@ -48,7 +48,7 @@ install-bun:
 install-python:
 	@echo "→ deps python (venv + requirements)"
 	@if command -v python3 >/dev/null 2>&1; then \
-		cd apps/python && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt; \
+		cd apps/python && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt ruff; \
 	else echo "  python3 absent — skip (cf. README)"; fi
 
 .PHONY: install-csharp
@@ -62,8 +62,8 @@ lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
 	@echo "→ JS/TS (react, bun)"
 	@cd apps/react && npx --no-install eslint . && npx --no-install prettier --check .
 	@cd apps/bun && npx --no-install eslint . && npx --no-install prettier --check .
-	@echo "→ Python (ruff)"
-	@cd apps/python && ruff check . && ruff format --check .
+	@echo "→ Python (ruff, via venv)"
+	@cd apps/python && .venv/bin/ruff check . && .venv/bin/ruff format --check .
 	@echo "→ C/C++ (clang-format)"
 	@clang-format --dry-run --Werror apps/cpp/src/*.cpp apps/cpp/src/*.c
 	@echo "→ C# (dotnet format)"
