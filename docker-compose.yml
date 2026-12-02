@@ -1,0 +1,5 @@
+name: nuit-starter-kit
+
+# Un service par stack. Les services sont ajoutés par les unités 02→06.
+# Mapping des ports : react 5173 · bun 3000 · python 8000 · cpp/csharp = run-and-exit.
+services: {}

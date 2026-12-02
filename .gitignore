@@ -1,0 +1,27 @@
+# Claude plans (artefact de pipeline, non versionné)
+.claude/plans/
+
+# JS / TS
+node_modules/
+dist/
+.vite/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# C / C++
+build/
+*.o
+*.out
+
+# C# / .NET
+bin/
+obj/
+
+# Divers
+.DS_Store
+*.log
+.env
