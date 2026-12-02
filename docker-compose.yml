@@ -9,6 +9,8 @@ services:
       - "5173:5173"
     volumes:
       - ./apps/react:/app
+      # node_modules isolé (arch conteneur ≠ hôte : esbuild/natifs). Le node_modules
+      # hôte (make install) sert au lint ; le conteneur garde le sien.
       - /app/node_modules
 
   bun:

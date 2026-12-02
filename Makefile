@@ -20,17 +20,42 @@ build: ## Build les images de toutes les stacks
 	$(COMPOSE) build
 
 .PHONY: install
-install: ## Installe les hooks git (lefthook) + rappel deps lint
-	@if command -v lefthook >/dev/null 2>&1; then \
-		lefthook install; \
-	elif command -v npx >/dev/null 2>&1; then \
-		npx --yes lefthook install; \
-	elif command -v bunx >/dev/null 2>&1; then \
-		bunx lefthook install; \
-	else \
-		echo "lefthook introuvable et ni npx ni bunx dispo — cf. README (prérequis hôte)"; \
-	fi
-	@echo "Rappel : linters (eslint/prettier, ruff, clang-format, SDK .NET 8) = prérequis hôte (cf. README)."
+install: install-hooks install-react install-bun install-python install-csharp ## Pose les hooks git + installe les deps (hôte) de chaque stack
+	@echo "✔ install terminé. Rappels : clang-format (C/C++) et le SDK .NET 8 = prérequis hôte (cf. README)."
+
+.PHONY: install-hooks
+install-hooks:
+	@echo "→ hooks git (lefthook)"
+	@if command -v lefthook >/dev/null 2>&1; then lefthook install; \
+	elif command -v npx >/dev/null 2>&1; then npx --yes lefthook install; \
+	elif command -v bunx >/dev/null 2>&1; then bunx lefthook install; \
+	else echo "  lefthook introuvable (ni npx ni bunx) — cf. README"; fi
+
+.PHONY: install-react
+install-react:
+	@echo "→ deps react (bun install)"
+	@if command -v bun >/dev/null 2>&1; then cd apps/react && bun install; \
+	elif command -v npm >/dev/null 2>&1; then cd apps/react && npm install; \
+	else echo "  ni bun ni npm — skip (cf. README)"; fi
+
+.PHONY: install-bun
+install-bun:
+	@echo "→ deps bun (bun install)"
+	@if command -v bun >/dev/null 2>&1; then cd apps/bun && bun install; \
+	else echo "  bun absent — skip (cf. README)"; fi
+
+.PHONY: install-python
+install-python:
+	@echo "→ deps python (venv + requirements)"
+	@if command -v python3 >/dev/null 2>&1; then \
+		cd apps/python && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt; \
+	else echo "  python3 absent — skip (cf. README)"; fi
+
+.PHONY: install-csharp
+install-csharp:
+	@echo "→ deps csharp (dotnet restore)"
+	@if command -v dotnet >/dev/null 2>&1; then cd apps/csharp && dotnet restore; \
+	else echo "  dotnet absent — skip (prérequis hôte, cf. README)"; fi
 
 .PHONY: lint
 lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
