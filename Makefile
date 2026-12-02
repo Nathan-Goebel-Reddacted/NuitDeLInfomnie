@@ -25,8 +25,16 @@ install: ## Installe les hooks git + deps lint portables (lefthook, JS, ruff)
 	@echo "Rappel : clang-format et le SDK .NET 8 sont des prérequis hôte (cf. README)."
 
 .PHONY: lint
-lint: ## Lint toutes les stacks (y compris dotnet format)
-	@echo "lint : branché par chaque stack (unités 02→07)"
+lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
+	@echo "→ JS/TS (react, bun)"
+	@cd apps/react && npx --no-install eslint . && npx --no-install prettier --check .
+	@cd apps/bun && npx --no-install eslint . && npx --no-install prettier --check .
+	@echo "→ Python (ruff)"
+	@cd apps/python && ruff check . && ruff format --check .
+	@echo "→ C/C++ (clang-format)"
+	@clang-format --dry-run --Werror apps/cpp/src/*.cpp apps/cpp/src/*.c
+	@echo "→ C# (dotnet format)"
+	@cd apps/csharp && dotnet format --verify-no-changes
 
 # --- Démarrage par stack -----------------------------------------------------
 
@@ -41,6 +49,10 @@ bun-up: ## Démarre uniquement la stack Bun (http://localhost:3000)
 .PHONY: python-up
 python-up: ## Démarre uniquement la stack Python (http://localhost:8000)
 	$(COMPOSE) up python
+
+.PHONY: cpp-build
+cpp-build: ## Compile la stack C/C++ (CMake, via l'image Docker)
+	$(COMPOSE) build cpp
 
 .PHONY: cpp-up
 cpp-up: ## Compile et exécute la stack C/C++ (run-and-exit)

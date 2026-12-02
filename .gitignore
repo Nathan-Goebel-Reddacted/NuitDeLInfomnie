@@ -1,5 +1,5 @@
-# Claude plans (artefact de pipeline, non versionné)
-.claude/plans/
+# Claude (outillage local : plans, locks, etc.)
+.claude/
 
 # JS / TS
 node_modules/

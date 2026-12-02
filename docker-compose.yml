@@ -1,5 +1,35 @@
 name: nuit-starter-kit
 
-# Un service par stack. Les services sont ajoutés par les unités 02→06.
+# Un service par stack.
 # Mapping des ports : react 5173 · bun 3000 · python 8000 · cpp/csharp = run-and-exit.
-services: {}
+services:
+  react:
+    build: ./apps/react
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./apps/react:/app
+      - /app/node_modules
+
+  bun:
+    build: ./apps/bun
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/bun:/app
+      - /app/node_modules
+
+  python:
+    build: ./apps/python
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/python:/app
+
+  cpp:
+    build: ./apps/cpp
+    # run-and-exit : compile via CMake puis exécute le binaire.
+
+  csharp:
+    build: ./apps/csharp
+    # run-and-exit : dotnet run.
