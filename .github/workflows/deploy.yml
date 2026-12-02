@@ -1,0 +1,37 @@
+name: Deploy to goebelServ
+
+# Déploiement continu : à chaque push sur main, on se connecte en SSH au
+# serveur, on récupère la dernière version et on (re)build + relance la stack
+# prod en détaché. Le build se fait côté serveur, dans Docker.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {} # permet un déclenchement manuel depuis l'onglet Actions
+
+# Un seul déploiement à la fois ; un push plus récent annule celui en cours.
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_DEPLOY_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy over SSH
+        run: |
+          ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" '
+              set -euo pipefail
+              cd ~/NuitDeLInfomnie
+              git fetch --all --prune
+              git reset --hard origin/main
+              make prod-upd
+              docker compose -f docker-compose.prod.yml ps
+            '

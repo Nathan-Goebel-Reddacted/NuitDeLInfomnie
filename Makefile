@@ -60,6 +60,10 @@ deploy: ## Build les images prod des stacks activées (stages `prod`)
 prod-up: ## Démarre les images prod des stacks activées (sans hot reload ; react :5173→80)
 	$(PROD) up
 
+.PHONY: prod-upd
+prod-upd: ## Build + démarre les images prod en détaché (utilisé par le CI/CD)
+	$(PROD) up -d --build
+
 .PHONY: install
 install: install-hooks install-react install-bun install-python install-cpp install-csharp ## Pose les hooks git + installe les deps (hôte) de chaque stack
 	@echo "✔ install terminé. Rappel : le SDK .NET 8 reste un prérequis hôte (cf. README)."

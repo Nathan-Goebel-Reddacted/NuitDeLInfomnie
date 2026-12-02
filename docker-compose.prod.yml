@@ -7,7 +7,7 @@ services:
       context: ./apps/react
       target: prod
     ports:
-      - "5173:80"
+      - "81:80"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
