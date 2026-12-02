@@ -24,17 +24,9 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
 
-      # Config prod pilotée par le secret PROD_ENV (jamais commitée). Écrite
-      # dans le .env du serveur, consommé par le Makefile (profils + MySQL).
-      - name: Push prod .env to server
-        run: |
-          cat <<'PRODENV' > prod.env
-          ${{ secrets.PROD_ENV }}
-          PRODENV
-          scp -i ~/.ssh/id_deploy -o IdentitiesOnly=yes \
-            prod.env "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:~/NuitDeLInfomnie/.env"
-          rm -f prod.env
-
+      # Note : le .env de prod n'est PLUS géré ici. Il est rendu et maintenu à
+      # jour sur le serveur par l'agent Infisical (service infisical-agent), qui
+      # est la source unique de vérité. Ce workflow ne déploie que le code.
       - name: Deploy over SSH
         run: |
           ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes \
