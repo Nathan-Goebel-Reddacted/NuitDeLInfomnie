@@ -27,8 +27,10 @@ Autres cibles : `make down`, `make build`, `make lint`, `make <stack>-up`.
 ## Prérequis hôte
 
 - **Docker** + Docker Compose (runtime de toutes les stacks).
+- **Node ou Bun** : `make install` récupère **lefthook** via `npx`/`bunx` (aucun binaire global
+  requis) et pose le hook git `pre-commit`.
 - **Linters** (lint sur l'hôte, pas dans Docker, pour la vitesse du pré-commit) :
-  - `lefthook`, `node`/`bun` (eslint + prettier), `ruff` → installables / gérés par `make install`.
+  - eslint + prettier (deps JS des apps), `ruff` (Python) → à avoir sur l'hôte.
   - `clang-format` (C/C++) et le **SDK .NET 8** (`dotnet format`) → **à installer soi-même** (non
     portables via Make).
 

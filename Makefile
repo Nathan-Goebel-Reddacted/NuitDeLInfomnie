@@ -20,9 +20,17 @@ build: ## Build les images de toutes les stacks
 	$(COMPOSE) build
 
 .PHONY: install
-install: ## Installe les hooks git + deps lint portables (lefthook, JS, ruff)
-	@command -v lefthook >/dev/null 2>&1 && lefthook install || echo "lefthook absent — cf. README (prérequis hôte)"
-	@echo "Rappel : clang-format et le SDK .NET 8 sont des prérequis hôte (cf. README)."
+install: ## Installe les hooks git (lefthook) + rappel deps lint
+	@if command -v lefthook >/dev/null 2>&1; then \
+		lefthook install; \
+	elif command -v npx >/dev/null 2>&1; then \
+		npx --yes lefthook install; \
+	elif command -v bunx >/dev/null 2>&1; then \
+		bunx lefthook install; \
+	else \
+		echo "lefthook introuvable et ni npx ni bunx dispo — cf. README (prérequis hôte)"; \
+	fi
+	@echo "Rappel : linters (eslint/prettier, ruff, clang-format, SDK .NET 8) = prérequis hôte (cf. README)."
 
 .PHONY: lint
 lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
