@@ -20,8 +20,8 @@ build: ## Build les images de toutes les stacks
 	$(COMPOSE) build
 
 .PHONY: install
-install: install-hooks install-react install-bun install-python install-csharp ## Pose les hooks git + installe les deps (hôte) de chaque stack
-	@echo "✔ install terminé. Rappels : clang-format (C/C++) et le SDK .NET 8 = prérequis hôte (cf. README)."
+install: install-hooks install-react install-bun install-python install-cpp install-csharp ## Pose les hooks git + installe les deps (hôte) de chaque stack
+	@echo "✔ install terminé. Rappel : le SDK .NET 8 reste un prérequis hôte (cf. README)."
 
 .PHONY: install-hooks
 install-hooks:
@@ -51,6 +51,13 @@ install-python:
 		cd apps/python && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt ruff; \
 	else echo "  python3 absent — skip (cf. README)"; fi
 
+.PHONY: install-cpp
+install-cpp:
+	@echo "→ outillage cpp (clang-format via venv pip)"
+	@if command -v python3 >/dev/null 2>&1; then \
+		python3 -m venv apps/cpp/.venv && apps/cpp/.venv/bin/pip install -q clang-format; \
+	else echo "  python3 absent — clang-format non installé (cf. README)"; fi
+
 .PHONY: install-csharp
 install-csharp:
 	@echo "→ deps csharp (dotnet restore)"
@@ -64,8 +71,8 @@ lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
 	@cd apps/bun && npx --no-install eslint . && npx --no-install prettier --check .
 	@echo "→ Python (ruff, via venv)"
 	@cd apps/python && .venv/bin/ruff check . && .venv/bin/ruff format --check .
-	@echo "→ C/C++ (clang-format)"
-	@clang-format --dry-run --Werror apps/cpp/src/*.cpp apps/cpp/src/*.c
+	@echo "→ C/C++ (clang-format, via venv)"
+	@apps/cpp/.venv/bin/clang-format --dry-run --Werror apps/cpp/src/*.cpp apps/cpp/src/*.c
 	@echo "→ C# (dotnet format)"
 	@cd apps/csharp && dotnet format --verify-no-changes
 

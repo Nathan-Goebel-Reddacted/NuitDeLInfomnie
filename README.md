@@ -29,9 +29,9 @@ Autres cibles : `make down`, `make build`, `make lint`, `make <stack>-up`.
 - **Docker** + Docker Compose (runtime de toutes les stacks).
 - **Node ou Bun** : `make install` récupère **lefthook** via `npx`/`bunx` (aucun binaire global
   requis) et pose le hook git `pre-commit`.
-- **Linters** (lint sur l'hôte, pas dans Docker, pour la vitesse du pré-commit) :
-  - eslint + prettier (deps JS des apps), `ruff` (Python) → à avoir sur l'hôte.
-  - `clang-format` (C/C++) et le **SDK .NET 8** (`dotnet format`) → **à installer soi-même** (non
-    portables via Make).
+- **Linters** installés par `make install` (aucun binaire système requis) :
+  - eslint + prettier (deps JS), `ruff` (venv Python), `clang-format` (venv pip, C/C++).
+- **SDK .NET 8** (`dotnet` / `dotnet format`) → **seul prérequis à installer soi-même** (trop gros,
+  non portable via pip/npm).
 
 > `dotnet format` n'est **pas** déclenché au commit (trop lent) — il tourne via `make lint`.
