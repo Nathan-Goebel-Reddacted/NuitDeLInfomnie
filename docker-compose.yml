@@ -1,20 +1,22 @@
 name: nuit-starter-kit
 
-# Un service par stack.
-# Mapping des ports : react 5173 · bun 3000 · python 8000 · cpp/csharp = run-and-exit.
 services:
   react:
-    build: ./apps/react
+    profiles: ["react"]
+    build:
+      context: ./apps/react
+      target: dev
     ports:
       - "5173:5173"
     volumes:
       - ./apps/react:/app
-      # node_modules isolé (arch conteneur ≠ hôte : esbuild/natifs). Le node_modules
-      # hôte (make install) sert au lint ; le conteneur garde le sien.
       - /app/node_modules
 
   bun:
-    build: ./apps/bun
+    profiles: ["bun"]
+    build:
+      context: ./apps/bun
+      target: dev
     ports:
       - "3000:3000"
     volumes:
@@ -22,16 +24,46 @@ services:
       - /app/node_modules
 
   python:
-    build: ./apps/python
+    profiles: ["python"]
+    build:
+      context: ./apps/python
+      target: dev
     ports:
       - "8000:8000"
     volumes:
       - ./apps/python:/app
 
   cpp:
+    profiles: ["cpp"]
     build: ./apps/cpp
-    # run-and-exit : compile via CMake puis exécute le binaire.
 
   csharp:
-    build: ./apps/csharp
-    # run-and-exit : dotnet run.
+    profiles: ["csharp"]
+    build:
+      context: ./apps/csharp
+      target: dev
+
+  # Base de données optionnelle (profil mysql). Les stacks applicatives n'en
+  # dépendent pas par défaut : ajouter un `depends_on: {mysql: {condition:
+  # service_healthy}}` dans le service qui en a besoin.
+  mysql:
+    profiles: ["mysql"]
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-app}
+      MYSQL_USER: ${MYSQL_USER:-app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-app}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql-data:

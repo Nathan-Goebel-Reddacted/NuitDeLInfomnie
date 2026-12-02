@@ -5,19 +5,60 @@ COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
 
+# --- Activation par stack (.env) ---------------------------------------------
+# Chaque bool *_ENABLED=true active le profil Compose de la stack. .env absent →
+# tout activé par défaut. Copier .env.example en .env pour personnaliser.
+-include .env
+REACT_ENABLED  ?= true
+BUN_ENABLED    ?= true
+PYTHON_ENABLED ?= true
+CPP_ENABLED    ?= true
+CSHARP_ENABLED ?= true
+MYSQL_ENABLED  ?= true
+
+PROFILE_FLAGS := \
+	$(if $(filter true,$(REACT_ENABLED)),--profile react) \
+	$(if $(filter true,$(BUN_ENABLED)),--profile bun) \
+	$(if $(filter true,$(PYTHON_ENABLED)),--profile python) \
+	$(if $(filter true,$(CPP_ENABLED)),--profile cpp) \
+	$(if $(filter true,$(CSHARP_ENABLED)),--profile csharp) \
+	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql)
+
+PROD := $(COMPOSE) -f docker-compose.prod.yml $(PROFILE_FLAGS)
+
 # --- Orchestration globale ---------------------------------------------------
 
 .PHONY: up
-up: ## Démarre toutes les stacks (docker compose up)
-	$(COMPOSE) up
+up: ## Démarre les stacks activées dans .env (docker compose up)
+	$(COMPOSE) $(PROFILE_FLAGS) up
 
 .PHONY: down
 down: ## Arrête et nettoie toutes les stacks
 	$(COMPOSE) down
 
+.PHONY: logs
+logs: ## Suit les logs des stacks activées (Ctrl-C pour quitter)
+	$(COMPOSE) $(PROFILE_FLAGS) logs -f
+
+.PHONY: ps
+ps: ## Liste les conteneurs des stacks activées
+	$(COMPOSE) $(PROFILE_FLAGS) ps
+
+.PHONY: clean
+clean: ## Arrête tout + supprime volumes, conteneurs orphelins et images du projet
+	$(COMPOSE) down --volumes --remove-orphans --rmi local
+
 .PHONY: build
-build: ## Build les images de toutes les stacks
-	$(COMPOSE) build
+build: ## Build les images (dev) des stacks activées dans .env
+	$(COMPOSE) $(PROFILE_FLAGS) build
+
+.PHONY: deploy
+deploy: ## Build les images prod des stacks activées (stages `prod`)
+	$(PROD) build
+
+.PHONY: prod-up
+prod-up: ## Démarre les images prod des stacks activées (sans hot reload ; react :5173→80)
+	$(PROD) up
 
 .PHONY: install
 install: install-hooks install-react install-bun install-python install-cpp install-csharp ## Pose les hooks git + installe les deps (hôte) de chaque stack
@@ -76,6 +117,11 @@ lint: ## Lint toutes les stacks (sur l'hôte, y compris dotnet format)
 	@echo "→ C# (dotnet format)"
 	@cd apps/csharp && dotnet format --verify-no-changes
 
+.PHONY: test
+test: ## Lance les tests de chaque stack (squelette — à brancher par stack)
+	@echo "→ aucun test défini pour l'instant."
+	@echo "  À brancher par stack : react→vitest, bun→'bun test', python→pytest, cpp→ctest, csharp→'dotnet test'."
+
 # --- Démarrage par stack -----------------------------------------------------
 
 .PHONY: react-up
@@ -101,6 +147,10 @@ cpp-up: ## Compile et exécute la stack C/C++ (run-and-exit)
 .PHONY: csharp-up
 csharp-up: ## Exécute la stack C# / .NET 8 (run-and-exit)
 	$(COMPOSE) up csharp
+
+.PHONY: mysql-up
+mysql-up: ## Démarre uniquement MySQL (localhost:3306)
+	$(COMPOSE) up mysql
 
 # --- Aide --------------------------------------------------------------------
 
