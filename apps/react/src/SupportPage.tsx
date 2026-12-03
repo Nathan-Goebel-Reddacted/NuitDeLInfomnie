@@ -1,0 +1,47 @@
+export function SupportPage() {
+  return (
+    <main className="page">
+      <h1>Centre d'aide</h1>
+
+      <section>
+        <h2>Questions fréquentes</h2>
+
+        <details>
+          <summary>Comment réinitialiser mon mot de passe ?</summary>
+          <p>Cliquez sur « Mot de passe oublié » sur la page de connexion.</p>
+        </details>
+
+        <details>
+          <summary>Comment modifier mes informations ?</summary>
+          <p>Rendez-vous dans les paramètres de votre compte.</p>
+        </details>
+
+        <details>
+          <summary>Comment nous contacter ?</summary>
+          <p>Vous pouvez nous contacter avec le formulaire ci-dessous.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Nous contacter</h2>
+
+        <form>
+          <label htmlFor="nom">Nom</label>
+          <input type="text" id="nom" />
+
+          <label htmlFor="email">Email</label>
+          <input type="email" id="email" />
+
+          <label htmlFor="message">Message</label>
+          <textarea id="message" rows={4} />
+
+          <button type="submit">Envoyer</button>
+        </form>
+      </section>
+
+      <footer>
+        <p>© Support</p>
+      </footer>
+    </main>
+  );
+}
