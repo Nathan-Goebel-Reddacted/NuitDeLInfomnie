@@ -94,10 +94,10 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: |
-          psql -h localhost -U postgres -d NDI_DATA -v ON_ERROR_STOP=1 \
-            -c "SELECT to_regclass('public.users'), to_regclass('public.tag'), to_regclass('public.bibliotheque');" \
+          psql -h localhost -U postgres -d NDI_data -v ON_ERROR_STOP=1 \
+            -c "SELECT to_regclass('public.users'), to_regclass('public.tag'), to_regclass('public.\"Bibliothèque\"');" \
             | tee /dev/stderr
-          test "$(psql -h localhost -U postgres -d NDI_DATA -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('users', 'tag', 'bibliotheque')")" = "3"
+          test "$(psql -h localhost -U postgres -d NDI_data -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('users', 'tag', 'Bibliothèque')")" = "3"
 
   docker:
     name: Docker production build
