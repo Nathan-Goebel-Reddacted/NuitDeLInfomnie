@@ -1,10 +1,11 @@
-# Claude (outillage local : plans, locks, etc.)
+# Claude
 .claude/
 
 # JS / TS
 node_modules/
 dist/
 .vite/
+*.tsbuildinfo
 
 # Python
 __pycache__/
