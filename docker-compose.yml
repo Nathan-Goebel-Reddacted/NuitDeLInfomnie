@@ -17,14 +17,15 @@ services:
     build:
       context: ./apps/python
       target: dev
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      AI_ENABLED: ${AI_ENABLED:-false}
     ports:
       - "8000:8000"
     volumes:
       - ./apps/python:/app
 
-  # Base de données optionnelle (profil mysql). Les stacks applicatives n'en
-  # dépendent pas par défaut : ajouter un `depends_on: {mysql: {condition:
-  # service_healthy}}` dans le service qui en a besoin.
   mysql:
     profiles: ["mysql"]
     image: mysql:8.4
@@ -44,5 +45,14 @@ services:
       timeout: 5s
       retries: 5
 
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
 volumes:
   mysql-data:
+  ollama-data:
