@@ -6,13 +6,17 @@ Désactivables avec DEMO_ERRORS=false.
 
 import logging
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from sqlalchemy import create_engine, text
 
 from db import engine
+from ratelimit import RateLimiter
 
 logger = logging.getLogger("demo")
-router = APIRouter(prefix="/api/demo", tags=["démo erreurs"])
+# Routes publiques qui produisent des erreurs : 20 appels/min/IP max, toutes routes confondues.
+router = APIRouter(
+    prefix="/api/demo", tags=["démo erreurs"], dependencies=[Depends(RateLimiter(20))]
+)
 
 
 @router.get("/crash")

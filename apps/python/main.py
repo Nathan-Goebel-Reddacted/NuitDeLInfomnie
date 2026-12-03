@@ -1,11 +1,10 @@
 import logging
 import os
 import time
-from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
 from typing import Literal
 
-from fastapi import APIRouter, FastAPI, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
@@ -13,12 +12,20 @@ from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 from db import engine
 from logging_setup import setup_logging
+from ratelimit import RateLimiter
 
 setup_logging()
 logger = logging.getLogger("api")
 front_logger = logging.getLogger("front")
 
-app = FastAPI(title="Nuit de l'info — Python")
+# Doc interactive (/docs, /redoc, /openapi.json) : coupée en prod avec API_DOCS=false.
+DOCS = os.environ.get("API_DOCS", "true").lower() == "true"
+app = FastAPI(
+    title="Nuit de l'info — Python",
+    docs_url="/docs" if DOCS else None,
+    redoc_url="/redoc" if DOCS else None,
+    openapi_url="/openapi.json" if DOCS else None,
+)
 api = APIRouter(prefix="/api")
 
 
@@ -100,28 +107,11 @@ class FrontLog(BaseModel):
 
 
 FRONT_LEVELS = {"error": logging.ERROR, "warn": logging.WARNING, "info": logging.INFO}
-RATE_LIMIT = 30  # logs front max par client et par minute (route publique : anti-flood)
-_recent: defaultdict[str, deque[float]] = defaultdict(deque)
 
 
-def _allowed(client: str) -> bool:
-    now = time.monotonic()
-    hits = _recent[client]
-    while hits and now - hits[0] > 60:
-        hits.popleft()
-    if len(hits) >= RATE_LIMIT:
-        return False
-    hits.append(now)
-    if len(_recent) > 10_000:  # borne mémoire
-        _recent.clear()
-    return True
-
-
-@api.post("/logs", status_code=204)
-def front_log(entry: FrontLog, request: Request) -> Response:
-    client = request.headers.get("x-real-ip") or (request.client.host if request.client else "?")
-    if not _allowed(client):
-        return Response(status_code=429)
+# Route publique : 30 logs front max par client et par minute (anti-flood).
+@api.post("/logs", status_code=204, dependencies=[Depends(RateLimiter(30))])
+def front_log(entry: FrontLog) -> Response:
     front_logger.log(
         FRONT_LEVELS[entry.level],
         entry.message,

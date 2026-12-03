@@ -1,8 +1,8 @@
 // Grafana Alloy : lit les logs (stdout/stderr) des conteneurs de CE projet Compose
-// via le socket Docker et les envoie à Loki. Aucune modif des apps nécessaire.
+// via docker-proxy (accès Docker en lecture seule) et les envoie à Loki.
 
 discovery.docker "projet" {
-  host = "unix:///var/run/docker.sock"
+  host = "tcp://docker-proxy:2375"
 
   // Détecte vite un conteneur recréé (redéploiement, crash + restart).
   refresh_interval = "5s"
@@ -26,7 +26,7 @@ discovery.relabel "projet" {
   // envoi à Loki génère un log de Loki, renvoyé à Loki… (boucle).
   rule {
     source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
-    regex         = "loki|alloy|grafana"
+    regex         = "loki|alloy|grafana|grafana-init|docker-proxy"
     action        = "drop"
   }
 
@@ -43,7 +43,7 @@ discovery.relabel "projet" {
 }
 
 loki.source.docker "projet" {
-  host          = "unix:///var/run/docker.sock"
+  host          = "tcp://docker-proxy:2375"
   targets       = discovery.docker.projet.targets
   relabel_rules = discovery.relabel.projet.rules
   forward_to    = [loki.process.niveau.receiver]

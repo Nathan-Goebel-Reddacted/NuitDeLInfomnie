@@ -6,11 +6,12 @@ services:
     build:
       context: ./apps/react
       target: prod
+    # nginx sans root (image unprivileged) : écoute sur 8080 dans le conteneur.
     ports:
-      - "81:80"
+      - "81:8080"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -20,7 +21,8 @@ services:
       context: ./apps/python
       target: prod
     ports:
-      - "8000:8000"
+      # Joignable seulement depuis le serveur : le public passe par nginx (/api).
+      - "127.0.0.1:8000:8000"
     environment:
       # Connexion MySQL (cf. apps/python/db.py) — hôte = nom du service Compose.
       DB_HOST: mysql
@@ -30,6 +32,8 @@ services:
       DB_PASSWORD: ${MYSQL_PASSWORD:-app}
       # Routes /api/demo/* qui déclenchent volontairement des erreurs (démo du défi logs).
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
+      # Doc interactive de l'API (/docs) : coupée en prod (liste toutes les routes).
+      API_DOCS: ${API_DOCS:-false}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/').status == 200 else 1)"]
@@ -47,7 +51,8 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-app}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
     ports:
-      - "${MYSQL_PORT:-3306}:3306"
+      # Jamais exposé sur Internet : l'API passe par le réseau Docker interne.
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
@@ -66,6 +71,19 @@ services:
       - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
       - loki-data:/loki
 
+  # Seul service qui touche au socket Docker : n'autorise que la LECTURE des conteneurs
+  # et réseaux (liste, inspection, logs) ; toute écriture (POST : créer, lancer, exec…) est refusée.
+  docker-proxy:
+    profiles: ["logs"]
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      NETWORKS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
   alloy:
     profiles: ["logs"]
     image: grafana/alloy:v1.22.0
@@ -77,13 +95,13 @@ services:
     restart: unless-stopped
     volumes:
       - ./observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     depends_on:
       - loki
+      - docker-proxy
 
   grafana:
     profiles: ["logs"]
-    image: grafana/grafana:12.0.0
+    image: grafana/grafana:12.4.16
     restart: unless-stopped
     # Par défaut accessible uniquement depuis le serveur (tunnel SSH :
     # `ssh -L 3001:localhost:3001 <user>@<serveur>` puis http://localhost:3001).
@@ -93,7 +111,7 @@ services:
       - "${GRAFANA_BIND_ADDR:-127.0.0.1}:3001:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?définir GRAFANA_ADMIN_PASSWORD (mot de passe fort) dans le .env du serveur / Infisical}
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/site-logs.json
@@ -113,7 +131,7 @@ services:
     environment:
       GRAFANA_URL: http://grafana:3000
       GF_ADMIN_USER: admin
-      GF_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?définir GRAFANA_ADMIN_PASSWORD (mot de passe fort) dans le .env du serveur / Infisical}
       VIEWER_USER: ${GRAFANA_VIEWER_USER:-jury}
       VIEWER_PASSWORD: ${GRAFANA_VIEWER_PASSWORD:-}
     volumes:

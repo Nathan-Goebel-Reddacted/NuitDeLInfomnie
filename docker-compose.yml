@@ -65,6 +65,18 @@ services:
       - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
       - loki-data:/loki
 
+  # Seul service qui touche au socket Docker : n'autorise que la LECTURE des conteneurs
+  # et réseaux (liste, inspection, logs) ; toute écriture (POST : créer, lancer, exec…) est refusée.
+  docker-proxy:
+    profiles: ["logs"]
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    environment:
+      CONTAINERS: 1
+      NETWORKS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
   alloy:
     profiles: ["logs"]
     image: grafana/alloy:v1.22.0
@@ -75,13 +87,13 @@ services:
       - /etc/alloy/config.alloy
     volumes:
       - ./observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     depends_on:
       - loki
+      - docker-proxy
 
   grafana:
     profiles: ["logs"]
-    image: grafana/grafana:12.0.0
+    image: grafana/grafana:12.4.16
     ports:
       - "3001:3000"
     environment:
