@@ -40,6 +40,18 @@ jobs:
   python:
     name: Python
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +75,10 @@ jobs:
         run: ruff check .
         working-directory: apps/python
 
+      - name: Test
+        run: python -m pytest
+        working-directory: apps/python
+
   mysql:
     name: MySQL schema
     runs-on: ubuntu-latest
@@ -84,11 +100,13 @@ jobs:
       - name: Apply schema
         run: mysql -h 127.0.0.1 -uroot -proot < template.sql
 
-      - name: Verify tables
+      - name: Verify core tables
         run: |
-          table_count=$(mysql -N -B -h 127.0.0.1 -uroot -proot -D NDI_data \
-            -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('users', 'tag', 'Bibliothèque')")
-          test "$table_count" = "3"
+          for t in users tag Bibliothèque; do
+            mysql -N -B -h 127.0.0.1 -uroot -proot -D NDI_data \
+              -e "SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '$t'" \
+              | grep -q 1 || { echo "table manquante : $t"; exit 1; }
+          done
 
   docker:
     name: Docker production build

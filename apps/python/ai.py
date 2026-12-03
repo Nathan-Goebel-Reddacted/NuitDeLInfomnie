@@ -1,20 +1,10 @@
-import os
-
 import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-AI_ENABLED: bool = os.getenv("AI_ENABLED", "false").lower() == "true"
-OLLAMA_URL: str = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
-OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL", "")
+from app.strand import orchestrator
+from app.strand.model import AI_ENABLED, OLLAMA_MODEL, OLLAMA_URL
 
-if AI_ENABLED and not OLLAMA_MODEL:
-    raise RuntimeError(
-        "AI_ENABLED=true but OLLAMA_MODEL is not set — define it in the environment "
-        "(e.g. qwen2.5:3b in local, qwen2.5:14b in prod)."
-    )
-
-REQUEST_TIMEOUT_S = 120.0
 MAX_PROMPT_CHARS = 8000
 
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -22,11 +12,13 @@ router = APIRouter(prefix="/ai", tags=["ai"])
 
 class ChatRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=MAX_PROMPT_CHARS)
+    session_id: str | None = Field(default=None, max_length=64)
 
 
 class ChatResponse(BaseModel):
     model: str
     reply: str
+    session_id: str
 
 
 @router.get("/health")
@@ -46,19 +38,14 @@ async def health() -> dict[str, object]:
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest) -> ChatResponse:
-    payload = {
-        "model": OLLAMA_MODEL,
-        "messages": [{"role": "user", "content": req.prompt}],
-        "stream": False,
-    }
     try:
-        async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_S) as client:
-            resp = await client.post(f"{OLLAMA_URL}/api/chat", json=payload)
-            resp.raise_for_status()
+        session_id, reply = await orchestrator.reply(req.prompt, req.session_id)
     except httpx.TimeoutException as exc:
-        raise HTTPException(status_code=504, detail="Ollama timed out") from exc
-    except httpx.HTTPError as exc:
-        raise HTTPException(status_code=503, detail=f"Ollama error: {exc}") from exc
+        raise HTTPException(status_code=504, detail="AI backend timed out") from exc
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"AI backend error: {exc}") from exc
 
-    reply = resp.json().get("message", {}).get("content", "")
-    return ChatResponse(model=OLLAMA_MODEL, reply=reply)
+    return ChatResponse(model=OLLAMA_MODEL, reply=reply, session_id=session_id)
+
+
+__all__ = ["AI_ENABLED", "router"]
