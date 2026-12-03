@@ -7,12 +7,14 @@ REACT_ENABLED  ?= true
 PYTHON_ENABLED ?= true
 MYSQL_ENABLED  ?= true
 OLLAMA_ENABLED ?= true
+LOGS_ENABLED   ?= true
 
 PROFILE_FLAGS := \
 	$(if $(filter true,$(REACT_ENABLED)),--profile react) \
 	$(if $(filter true,$(PYTHON_ENABLED)),--profile python) \
 	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql) \
-	$(if $(filter true,$(OLLAMA_ENABLED)),--profile ollama)
+	$(if $(filter true,$(OLLAMA_ENABLED)),--profile ollama) \
+	$(if $(filter true,$(LOGS_ENABLED)),--profile logs)
 
 PROD := $(COMPOSE) -f docker-compose.prod.yml $(PROFILE_FLAGS)
 
@@ -114,6 +116,10 @@ ollama-pull: ## Tire le modèle OLLAMA_MODEL du .env dans Ollama (override: make
 .PHONY: prod-ollama-pull
 prod-ollama-pull: ## Tire OLLAMA_MODEL dans la stack prod (à lancer sur le serveur)
 	$(PROD) exec ollama ollama pull $(MODEL)
+
+.PHONY: grafana-up
+grafana-up: ## Démarre la stack de logs Loki + Alloy + Grafana (http://localhost:3001)
+	$(COMPOSE) up loki alloy grafana
 
 .PHONY: help
 help: ## Affiche cette aide

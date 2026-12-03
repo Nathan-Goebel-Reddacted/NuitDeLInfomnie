@@ -12,6 +12,7 @@ lint en **pré-commit** via Lefthook.
 | Python | `apps/python` | `make python-up` | 8000  |
 | MySQL  | (service)     | `make mysql-up`  | 3306  |
 | Ollama | (service)     | `make ollama-up` | 11434 |
+| Logs (Grafana) | `observability/` | `make grafana-up` | 3001 |
 
 > **MySQL** et **Ollama** sont des services optionnels (profils `mysql` / `ollama`), pas des apps :
 > données/modèles persistés dans les volumes `mysql-data` / `ollama-data`, config via les variables
@@ -50,6 +51,7 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 | `make python-up` | Python (FastAPI)   | http://localhost:8000 |
 | `make mysql-up`  | MySQL 8.4          | localhost:3306 |
 | `make ollama-up` | Ollama (runtime LLM) | http://localhost:11434 |
+| `make grafana-up` | Loki + Alloy + Grafana | http://localhost:3001 |
 
 > **Ollama — assistance IA.** Le modèle est résolu depuis le `.env` de la machine via `OLLAMA_MODEL`
 > (petit en local, gros en prod), consommé à la fois par le pull et par l'app Python. Une fois le
@@ -62,6 +64,81 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 >
 > L'assistance IA côté app (endpoints `/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
 > `false` en prod tant qu'il n'y a pas d'auth/rate-limit).
+
+## Logs (Grafana)
+
+> Documentation complète du défi « enregistrement des erreurs » (installation, consultation,
+> fichiers et lignes concernés, accès démo) : **[docs/defi-logs.md](docs/defi-logs.md)**.
+> Page de démo qui déclenche chaque type d'erreur : http://localhost:5173/demo-erreurs.
+
+Profil `logs` (`LOGS_ENABLED`). **Alloy** lit les logs de tous les conteneurs du projet via le
+socket Docker, **Loki** les stocke (7 jours, volume `loki-data`), **Grafana** les affiche
+(dashboard « Logs du site » ouvert par défaut ; login `admin` / `GRAFANA_ADMIN_PASSWORD`).
+
+- **API Python** : une ligne JSON par requête (`method`, `path`, `status`, `duration_ms`).
+- **Front React** : les erreurs JS non gérées sont envoyées automatiquement à `POST /api/logs`.
+- **nginx (prod)** : access log JSON.
+- **Dashboard** : graphique des erreurs empilées par origine, tous les logs avec recherche, puis
+  en bas une section **« Erreurs par origine »** avec un panneau par source : Front React
+  (navigateur), API Python, serveur web (Vite en dev / nginx en prod), MySQL, autres services.
+- En **prod**, Grafana n'écoute que sur `127.0.0.1:3001` du serveur : y accéder par tunnel SSH
+  (`ssh -L 3001:localhost:3001 <user>@<serveur>`).
+
+### Envoyer ses propres logs
+
+**Front React** — `src/lib/logger.ts` (niveaux `'error'`, `'warn'`, `'info'`) :
+
+```ts
+import { log } from './lib/logger';
+
+try {
+  await envoyerFormulaire();
+} catch (e) {
+  log('error', "Échec d'envoi du formulaire", e instanceof Error ? e.stack : undefined);
+}
+
+log('warn', 'Panier vide au moment du paiement');
+```
+
+Passe par `/api/logs` (max 20 logs par page, 30/min par client côté API) et apparaît dans le
+panneau « Front React — erreurs du navigateur » du dashboard.
+
+**API Python** — le `logging` standard, rien à installer :
+
+```python
+import logging
+
+logger = logging.getLogger("inscriptions")  # nom libre, filtrable dans Grafana
+
+logger.info("nouvel inscrit")
+logger.warning("email déjà utilisé", extra={"fields": {"email_domaine": "gmail.com"}})
+
+try:
+    traiter()
+except Exception:
+    logger.exception("traitement impossible")  # ajoute la traceback
+```
+
+`extra={"fields": {...}}` ajoute des champs filtrables à la ligne JSON. Requêtes HTTP et
+plantages sont déjà loggés automatiquement.
+
+**Tout autre service Docker du projet** — écrire sur stdout (`print`, `console.log`…) suffit :
+Alloy collecte tout. De préférence une ligne JSON avec un champ `level` pour filtrer par niveau :
+`{"level": "error", "msg": "connexion BDD perdue"}`.
+
+> Ne jamais logger de mot de passe, token ou donnée personnelle complète (email, adresse…).
+
+### Retrouver ses logs (Grafana → *Explore*)
+
+| Ce qu'on cherche | Requête |
+|---|---|
+| Erreurs de l'API | `{service="python", level="error"}` |
+| Erreurs du front | `{project="nuit-starter-kit"} \| json \| source="front"` |
+| Logs d'un logger Python | `{service="python"} \| json \| logger="inscriptions"` |
+| Texte libre | `{project="nuit-starter-kit"} \|= "paiement"` |
+
+`service` et `level` se filtrent directement entre `{}` ; tous les autres champs (`source`,
+`logger`, champs de `extra`…) se filtrent après `| json`.
 
 ### Qualité
 
@@ -91,9 +168,10 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 
 Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant pour `make up`,
 `build`, `logs`, `ps`, `deploy`, `prod-up`. `.env` absent → **tout activé**. Variables :
-`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, plus la config MySQL
-(`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`) et la config
-Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints `/ai/*`).
+`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
+MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
+config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
+`/ai/*`) et `GRAFANA_ADMIN_PASSWORD`.
 
 ## Prérequis hôte
 
