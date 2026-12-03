@@ -12,17 +12,6 @@ services:
       - ./apps/react:/app
       - /app/node_modules
 
-  bun:
-    profiles: ["bun"]
-    build:
-      context: ./apps/bun
-      target: dev
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./apps/bun:/app
-      - /app/node_modules
-
   python:
     profiles: ["python"]
     build:
@@ -32,16 +21,6 @@ services:
       - "8000:8000"
     volumes:
       - ./apps/python:/app
-
-  cpp:
-    profiles: ["cpp"]
-    build: ./apps/cpp
-
-  csharp:
-    profiles: ["csharp"]
-    build:
-      context: ./apps/csharp
-      target: dev
 
   # Base de données optionnelle (profil mysql). Les stacks applicatives n'en
   # dépendent pas par défaut : ajouter un `depends_on: {mysql: {condition:

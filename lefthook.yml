@@ -9,17 +9,6 @@ pre-commit:
       root: apps/react/
       glob: "*.{ts,tsx,js,jsx,json,css,html}"
       run: npx --no-install prettier --check {staged_files}
-    eslint-bun:
-      root: apps/bun/
-      glob: "*.{ts,js}"
-      run: npx --no-install eslint {staged_files}
-    prettier-bun:
-      root: apps/bun/
-      glob: "*.{ts,js,json}"
-      run: npx --no-install prettier --check {staged_files}
     ruff:
       glob: "apps/python/*.py"
       run: apps/python/.venv/bin/ruff check {staged_files} && apps/python/.venv/bin/ruff format --check {staged_files}
-    clang-format:
-      glob: "apps/cpp/*.{c,cpp,h,hpp}"
-      run: apps/cpp/.venv/bin/clang-format --dry-run --Werror {staged_files}

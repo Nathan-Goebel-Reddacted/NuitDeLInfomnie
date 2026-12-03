@@ -14,19 +14,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-  bun:
-    profiles: ["bun"]
-    build:
-      context: ./apps/bun
-      target: prod
-    ports:
-      - "3000:3000"
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "bun", "-e", "const r = await fetch('http://localhost:3000'); process.exit(r.ok ? 0 : 1)"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
   python:
     profiles: ["python"]
     build:
@@ -40,14 +27,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-  cpp:
-    profiles: ["cpp"]
-    build: ./apps/cpp
-  csharp:
-    profiles: ["csharp"]
-    build:
-      context: ./apps/csharp
-      target: prod
 
   mysql:
     profiles: ["mysql"]

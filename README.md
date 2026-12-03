@@ -9,10 +9,7 @@ lint en **pré-commit** via Lefthook.
 | Stack  | Dossier       | Démarrage        | Port  |
 |--------|---------------|------------------|-------|
 | React  | `apps/react`  | `make react-up`  | 5173  |
-| Bun    | `apps/bun`    | `make bun-up`    | 3000  |
 | Python | `apps/python` | `make python-up` | 8000  |
-| C/C++  | `apps/cpp`    | `make cpp-up`    | — (run-and-exit) |
-| C#     | `apps/csharp` | `make csharp-up` | — (run-and-exit) |
 | MySQL  | (service)     | `make mysql-up`  | 3306  |
 
 > **MySQL** est un service optionnel (profil `mysql`), pas une app : données persistées dans le
@@ -48,23 +45,17 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 | Commande | Stack | URL |
 |----------|-------|-----|
 | `make react-up`  | React (Vite + HMR) | http://localhost:5173 |
-| `make bun-up`    | Bun (serveur HTTP) | http://localhost:3000 |
 | `make python-up` | Python (FastAPI)   | http://localhost:8000 |
-| `make cpp-up`    | C/C++ (CMake)      | run-and-exit (stdout) |
-| `make csharp-up` | C# / .NET 8        | run-and-exit (stdout) |
 | `make mysql-up`  | MySQL 8.4          | localhost:3306 |
-
-> C/C++ : `make cpp-build` compile sans exécuter.
 
 ### Qualité
 
 | Commande | Effet |
 |----------|-------|
-| `make lint` | Lint **toutes** les stacks sur l'hôte (eslint + prettier, ruff, clang-format, `dotnet format`) |
+| `make lint` | Lint **toutes** les stacks sur l'hôte (eslint + prettier, ruff) |
 | `make test` | Lance les tests de chaque stack (squelette — à brancher par stack) |
 
-> Le hook `pre-commit` (Lefthook) relance déjà eslint/prettier/ruff/clang-format sur les fichiers
-> *staged*. `dotnet format` n'est **pas** déclenché au commit (trop lent) — uniquement via `make lint`.
+> Le hook `pre-commit` (Lefthook) relance déjà eslint/prettier/ruff sur les fichiers *staged*.
 
 ### Production (sans hot reload)
 
@@ -79,18 +70,14 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 |----------|-------|
 | `make install-hooks`  | Pose le hook git `pre-commit` (lefthook via `npx`/`bunx`) |
 | `make install-react`  | `bun install` dans `apps/react` |
-| `make install-bun`    | `bun install` dans `apps/bun` |
 | `make install-python` | venv + `requirements.txt` + `ruff` dans `apps/python` |
-| `make install-cpp`    | venv + `clang-format` (pip) pour `apps/cpp` |
-| `make install-csharp` | `dotnet restore` dans `apps/csharp` |
 
 ### Activation des stacks (`.env`)
 
 Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant pour `make up`,
 `build`, `logs`, `ps`, `deploy`, `prod-up`. `.env` absent → **tout activé**. Variables :
-`REACT_ENABLED`, `BUN_ENABLED`, `PYTHON_ENABLED`, `CPP_ENABLED`, `CSHARP_ENABLED`, `MYSQL_ENABLED`,
-plus la config MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`,
-`MYSQL_PORT`).
+`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, plus la config MySQL (`MYSQL_DATABASE`,
+`MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`).
 
 ## Prérequis hôte
 
@@ -98,8 +85,4 @@ plus la config MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_R
 - **Node ou Bun** : `make install` récupère **lefthook** via `npx`/`bunx` (aucun binaire global
   requis) et pose le hook git `pre-commit`.
 - **Linters** installés par `make install` (aucun binaire système requis) :
-  - eslint + prettier (deps JS), `ruff` (venv Python), `clang-format` (venv pip, C/C++).
-- **SDK .NET 8** (`dotnet` / `dotnet format`) → **seul prérequis à installer soi-même** (trop gros,
-  non portable via pip/npm).
-
-> `dotnet format` n'est **pas** déclenché au commit (trop lent) — il tourne via `make lint`.
+  - eslint + prettier (deps JS), `ruff` (venv Python).
