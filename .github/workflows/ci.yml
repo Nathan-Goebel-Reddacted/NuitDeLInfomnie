@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  react:
+    name: React
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/react
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Check formatting
+        run: bun run format
+
+      - name: Build
+        run: bun run build
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip ruff pytest
+        working-directory: apps/python
+
+      - name: Install application requirements
+        run: python -m pip install -r requirements.txt
+        working-directory: apps/python
+
+      - name: Check formatting
+        run: ruff format --check .
+        working-directory: apps/python
+
+      - name: Lint
+        run: ruff check .
+        working-directory: apps/python
+
+  mysql:
+    name: MySQL schema
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MYSQL: docker run --rm -i --network host mysql:8.4 mysql -h 127.0.0.1 -uroot -proot --default-character-set=utf8mb4
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply schema
+        run: $MYSQL < template.sql
+
+      - name: Verify tables
+        run: |
+          $MYSQL -e "SELECT table_name FROM information_schema.tables WHERE table_schema = 'NDI_data';"
+          test "$($MYSQL -N -e "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'NDI_data' AND table_name IN ('users', 'tag', 'Bibliothèque');")" = "3"
+
+  docker:
+    name: Docker production build
+    runs-on: ubuntu-latest
+    env:
+      GRAFANA_ADMIN_PASSWORD: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: docker compose -f docker-compose.prod.yml --profile react --profile python config --quiet
+
+      - name: Build production images
+        run: docker compose -f docker-compose.prod.yml --profile react --profile python build

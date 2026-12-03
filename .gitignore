@@ -1,4 +1,3 @@
-# Claude
 .claude/
 
 # JS / TS
@@ -6,12 +5,17 @@ node_modules/
 dist/
 .vite/
 *.tsbuildinfo
+package-lock.json
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
 
 # C / C++
 build/
