@@ -1,0 +1,30 @@
+.page {
+  font-family: sans-serif;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page details {
+  border: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.page summary {
+  cursor: pointer;
+}
+
+.page form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.page button {
+  padding: 0.6rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
