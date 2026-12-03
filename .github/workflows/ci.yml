@@ -77,22 +77,25 @@ jobs:
           --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 5
+          --health-retries 10
+    env:
+      MYSQL: docker run --rm -i --network host mysql:8.4 mysql -h 127.0.0.1 -uroot -proot --default-character-set=utf8mb4
     steps:
       - uses: actions/checkout@v4
 
       - name: Apply schema
-        run: mysql -h 127.0.0.1 -uroot -proot < template.sql
+        run: $MYSQL < template.sql
 
       - name: Verify tables
         run: |
-          table_count=$(mysql -N -B -h 127.0.0.1 -uroot -proot -D NDI_data \
-            -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('users', 'tag', 'Bibliothèque')")
-          test "$table_count" = "3"
+          $MYSQL -e "SELECT table_name FROM information_schema.tables WHERE table_schema = 'NDI_data';"
+          test "$($MYSQL -N -e "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'NDI_data' AND table_name IN ('users', 'tag', 'Bibliothèque');")" = "3"
 
   docker:
     name: Docker production build
     runs-on: ubuntu-latest
+    env:
+      GRAFANA_ADMIN_PASSWORD: ci-placeholder
     steps:
       - uses: actions/checkout@v4
 

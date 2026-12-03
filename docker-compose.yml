@@ -8,6 +8,8 @@ services:
       target: dev
     ports:
       - "5173:5173"
+    environment:
+      API_URL: http://python:8000
     volumes:
       - ./apps/react:/app
       - /app/node_modules
@@ -19,6 +21,13 @@ services:
       target: dev
     ports:
       - "8000:8000"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${MYSQL_DATABASE:-app}
+      DB_USER: ${MYSQL_USER:-app}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-app}
+      DEMO_ERRORS: ${DEMO_ERRORS:-true}
     volumes:
       - ./apps/python:/app
 
@@ -44,5 +53,73 @@ services:
       timeout: 5s
       retries: 5
 
+  loki:
+    profiles: ["logs"]
+    image: grafana/loki:3.5.12
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+
+  docker-proxy:
+    profiles: ["logs"]
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    environment:
+      CONTAINERS: 1
+      NETWORKS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  alloy:
+    profiles: ["logs"]
+    image: grafana/alloy:v1.22.0
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+    depends_on:
+      - loki
+      - docker-proxy
+
+  grafana:
+    profiles: ["logs"]
+    image: grafana/grafana:12.4.16
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/site-logs.json
+    volumes:
+      - ./observability/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./observability/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./observability/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - loki
+
+  grafana-init:
+    profiles: ["logs"]
+    image: curlimages/curl:8.11.1
+    entrypoint: ["/bin/sh", "/create-viewer.sh"]
+    environment:
+      GRAFANA_URL: http://grafana:3000
+      GF_ADMIN_USER: admin
+      GF_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      VIEWER_USER: ${GRAFANA_VIEWER_USER:-jury}
+      VIEWER_PASSWORD: ${GRAFANA_VIEWER_PASSWORD:-}
+    volumes:
+      - ./observability/grafana/create-viewer.sh:/create-viewer.sh:ro
+    depends_on:
+      - grafana
+
 volumes:
   mysql-data:
+  loki-data:
+  grafana-data:
