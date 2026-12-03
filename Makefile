@@ -12,11 +12,13 @@ COMPOSE := docker compose
 REACT_ENABLED  ?= true
 PYTHON_ENABLED ?= true
 MYSQL_ENABLED  ?= true
+LOGS_ENABLED   ?= true
 
 PROFILE_FLAGS := \
 	$(if $(filter true,$(REACT_ENABLED)),--profile react) \
 	$(if $(filter true,$(PYTHON_ENABLED)),--profile python) \
-	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql)
+	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql) \
+	$(if $(filter true,$(LOGS_ENABLED)),--profile logs)
 
 PROD := $(COMPOSE) -f docker-compose.prod.yml $(PROFILE_FLAGS)
 
@@ -109,6 +111,10 @@ python-up: ## Démarre uniquement la stack Python (http://localhost:8000)
 .PHONY: mysql-up
 mysql-up: ## Démarre uniquement MySQL (localhost:3306)
 	$(COMPOSE) up mysql
+
+.PHONY: grafana-up
+grafana-up: ## Démarre la stack de logs Loki + Alloy + Grafana (http://localhost:3001)
+	$(COMPOSE) up loki alloy grafana
 
 # --- Aide --------------------------------------------------------------------
 

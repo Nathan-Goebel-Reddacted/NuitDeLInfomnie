@@ -1,0 +1,70 @@
+// Grafana Alloy : lit les logs (stdout/stderr) des conteneurs de CE projet Compose
+// via le socket Docker et les envoie à Loki. Aucune modif des apps nécessaire.
+
+discovery.docker "projet" {
+  host = "unix:///var/run/docker.sock"
+
+  // Détecte vite un conteneur recréé (redéploiement, crash + restart).
+  refresh_interval = "5s"
+
+  // Uniquement les conteneurs du projet `nuit-starter-kit` (cf. `name:` des compose).
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=nuit-starter-kit"]
+  }
+}
+
+discovery.relabel "projet" {
+  targets = discovery.docker.projet.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "project"
+  }
+
+  // On ne collecte pas les logs de la stack de logs elle-même : sinon chaque
+  // envoi à Loki génère un log de Loki, renvoyé à Loki… (boucle).
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex         = "loki|alloy|grafana"
+    action        = "drop"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+}
+
+loki.source.docker "projet" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.projet.targets
+  relabel_rules = discovery.relabel.projet.rules
+  forward_to    = [loki.process.niveau.receiver]
+}
+
+// Les apps écrivent du JSON avec un champ `level` : on en fait un label pour
+// pouvoir filtrer vite ({level="error"}). Les lignes non JSON passent telles quelles.
+loki.process "niveau" {
+  stage.json {
+    expressions = { level = "" }
+  }
+
+  stage.labels {
+    values = { level = "" }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
