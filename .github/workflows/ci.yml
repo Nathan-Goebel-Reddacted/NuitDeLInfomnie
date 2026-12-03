@@ -95,7 +95,6 @@ jobs:
     name: Docker production build
     runs-on: ubuntu-latest
     env:
-      # Valeur factice : le vrai mot de passe est fourni par Infisical au déploiement.
       GRAFANA_ADMIN_PASSWORD: ci-placeholder
     steps:
       - uses: actions/checkout@v4

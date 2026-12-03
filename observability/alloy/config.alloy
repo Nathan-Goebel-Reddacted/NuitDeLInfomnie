@@ -17,7 +17,6 @@ discovery.relabel "projet" {
     target_label  = "project"
   }
 
-  // exclut la stack de logs (évite une boucle)
   rule {
     source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
     regex         = "loki|alloy|grafana|grafana-init|docker-proxy"
@@ -43,7 +42,6 @@ loki.source.docker "projet" {
   forward_to    = [loki.process.niveau.receiver]
 }
 
-// label level depuis le JSON
 loki.process "niveau" {
   stage.json {
     expressions = { level = "" }

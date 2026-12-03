@@ -13,7 +13,6 @@ export function log(level: Level, message: string, stack?: string): void {
     level,
     message: message.slice(0, 2000),
     stack: stack?.slice(0, 8000),
-    // sans query string ni hash (données personnelles)
     url: window.location.origin + window.location.pathname,
     user_agent: navigator.userAgent.slice(0, 300),
   });
@@ -29,7 +28,7 @@ export function log(level: Level, message: string, stack?: string): void {
       }).catch(() => {});
     }
   } catch {
-    // le logging ne doit jamais casser la page
+    return;
   }
 }
 

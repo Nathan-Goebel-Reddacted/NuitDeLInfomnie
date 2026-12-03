@@ -54,7 +54,6 @@ async def access_log(
         logger.exception("unhandled error on %s %s", request.method, path, extra={"fields": fields})
         return JSONResponse({"error": "Internal server error"}, status_code=500)
 
-    # healthcheck Docker
     client = request.client.host if request.client else ""
     if path == "/" and client in ("127.0.0.1", "::1"):
         return response
@@ -89,9 +88,6 @@ def db_health() -> dict[str, str]:
     with engine.connect() as conn:
         conn.execute(text("SELECT 1"))
     return {"database": "ok"}
-
-
-# Erreurs envoyées par le front
 
 
 class FrontLog(BaseModel):

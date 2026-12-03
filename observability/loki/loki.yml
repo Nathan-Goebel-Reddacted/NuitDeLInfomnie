@@ -1,4 +1,3 @@
-# Rétention 7 jours
 auth_enabled: false
 
 server:

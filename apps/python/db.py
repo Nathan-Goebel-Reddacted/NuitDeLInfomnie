@@ -34,7 +34,6 @@ engine = create_engine(
 
 @event.listens_for(Engine, "handle_error")
 def log_sql_error(context: ExceptionContext) -> None:
-    # ping d'une connexion périmée : pas une vraie erreur
     if context.is_pre_ping:
         return
     error = context.original_exception

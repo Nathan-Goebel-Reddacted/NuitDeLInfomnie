@@ -1,5 +1,4 @@
 #!/bin/sh
-# Crée ou met à jour le compte Grafana en lecture seule (Viewer).
 set -u
 
 if [ -z "${VIEWER_PASSWORD:-}" ]; then

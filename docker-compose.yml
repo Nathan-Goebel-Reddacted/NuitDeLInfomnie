@@ -53,7 +53,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # Logs
   loki:
     profiles: ["logs"]
     image: grafana/loki:3.5.12
@@ -62,7 +61,6 @@ services:
       - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
       - loki-data:/loki
 
-  # accès Docker en lecture seule pour Alloy
   docker-proxy:
     profiles: ["logs"]
     image: tecnativa/docker-socket-proxy:v0.5.0
@@ -106,7 +104,6 @@ services:
     depends_on:
       - loki
 
-  # crée le compte Grafana en lecture seule
   grafana-init:
     profiles: ["logs"]
     image: curlimages/curl:8.11.1
