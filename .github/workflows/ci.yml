@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  react:
+    name: React
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/react
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Check formatting
+        run: bun run format
+
+      - name: Build
+        run: bun run build
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip ruff pytest
+        working-directory: apps/python
+
+      - name: Install application requirements
+        run: python -m pip install -r requirements.txt
+        working-directory: apps/python
+
+      - name: Check formatting
+        run: ruff format --check .
+        working-directory: apps/python
+
+      - name: Lint
+        run: ruff check .
+        working-directory: apps/python
+
+  postgres:
+    name: PostgreSQL schema
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply schema
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres \
+            -v ON_ERROR_STOP=1 -f template.sql
+
+      - name: Verify tables
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d NDI_DATA -v ON_ERROR_STOP=1 \
+            -c "SELECT to_regclass('public.users'), to_regclass('public.tag'), to_regclass('public.bibliotheque');" \
+            | tee /dev/stderr
+          test "$(psql -h localhost -U postgres -d NDI_DATA -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('users', 'tag', 'bibliotheque')")" = "3"
+
+  docker:
+    name: Docker production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: docker compose -f docker-compose.prod.yml --profile react --profile python config --quiet
+
+      - name: Build production images
+        run: docker compose -f docker-compose.prod.yml --profile react --profile python build
