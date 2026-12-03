@@ -40,6 +40,18 @@ jobs:
   python:
     name: Python
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
@@ -61,6 +73,10 @@ jobs:
 
       - name: Lint
         run: ruff check .
+        working-directory: apps/python
+
+      - name: Test
+        run: python -m pytest
         working-directory: apps/python
 
   mysql:
@@ -86,7 +102,7 @@ jobs:
       - name: Apply schema
         run: $MYSQL < template.sql
 
-      - name: Verify tables
+      - name: Verify core tables
         run: |
           $MYSQL -e "SELECT table_name FROM information_schema.tables WHERE table_schema = 'NDI_data';"
           test "$($MYSQL -N -e "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'NDI_data' AND table_name IN ('users', 'tag', 'Bibliothèque');")" = "3"

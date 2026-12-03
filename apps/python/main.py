@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
+import ai
 from db import engine
 from logging_setup import setup_logging
 from ratelimit import RateLimiter
@@ -70,6 +71,10 @@ async def access_log(
         level, "%s %s %s", request.method, path, response.status_code, extra={"fields": fields}
     )
     return response
+
+
+if ai.AI_ENABLED:
+    app.include_router(ai.router)
 
 
 @app.get("/")
