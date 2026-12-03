@@ -1,8 +1,5 @@
 #!/bin/sh
-# Crée (ou met à jour) un compte Grafana en LECTURE SEULE (rôle Viewer) pour le jury / la démo.
-# Lancé une fois par le service `grafana-init` des fichiers compose. Idempotent.
-#   GRAFANA_URL, GF_ADMIN_USER, GF_ADMIN_PASSWORD : accès admin
-#   VIEWER_USER, VIEWER_PASSWORD                    : compte à créer (vide = rien à faire)
+# Crée ou met à jour le compte Grafana en lecture seule (Viewer).
 set -u
 
 if [ -z "${VIEWER_PASSWORD:-}" ]; then
@@ -33,7 +30,6 @@ case "$code" in
     exit 0
     ;;
   *)
-    # Déjà existant : on remet son mot de passe à la valeur configurée.
     id=$(curl -s -u "$AUTH" "$GRAFANA_URL/api/users/lookup?loginOrEmail=$VIEWER_USER" \
       | sed -n 's/.*"id":\([0-9]*\).*/\1/p' | head -n 1)
     if [ -n "$id" ]; then

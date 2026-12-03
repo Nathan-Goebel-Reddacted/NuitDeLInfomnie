@@ -1,11 +1,7 @@
-// Remonte les erreurs du navigateur vers l'API (POST /api/logs → logs JSON → Loki/Grafana).
-// Usage manuel : `log('warn', 'paiement refusé')`. Les erreurs non gérées sont captées
-// automatiquement par `installErrorReporting()` (appelé dans main.tsx).
-
 type Level = 'error' | 'warn' | 'info';
 
 const ENDPOINT = '/api/logs';
-const MAX_PER_PAGE = 20; // évite d'inonder l'API si une erreur boucle
+const MAX_PER_PAGE = 20;
 
 let sent = 0;
 
@@ -17,13 +13,12 @@ export function log(level: Level, message: string, stack?: string): void {
     level,
     message: message.slice(0, 2000),
     stack: stack?.slice(0, 8000),
-    // Sans query string ni hash : ils peuvent contenir des données personnelles.
+    // sans query string ni hash (données personnelles)
     url: window.location.origin + window.location.pathname,
     user_agent: navigator.userAgent.slice(0, 300),
   });
 
   try {
-    // sendBeacon survit à la fermeture de la page ; fetch keepalive en repli.
     const queued = navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: 'application/json' }));
     if (!queued) {
       void fetch(ENDPOINT, {
@@ -34,7 +29,7 @@ export function log(level: Level, message: string, stack?: string): void {
       }).catch(() => {});
     }
   } catch {
-    // Ne jamais casser la page à cause du logging.
+    // le logging ne doit jamais casser la page
   }
 }
 

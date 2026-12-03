@@ -13,7 +13,6 @@ from db import engine
 from ratelimit import RateLimiter
 
 logger = logging.getLogger("demo")
-# Routes publiques qui produisent des erreurs : 20 appels/min/IP max, toutes routes confondues.
 router = APIRouter(
     prefix="/api/demo", tags=["démo erreurs"], dependencies=[Depends(RateLimiter(20))]
 )

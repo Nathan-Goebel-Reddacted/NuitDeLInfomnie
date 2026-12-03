@@ -39,5 +39,5 @@ class RateLimiter:
         if len(hits) >= self.limit:
             raise HTTPException(status_code=429, detail="Trop de requêtes, réessayez plus tard.")
         hits.append(now)
-        if len(self._hits) > 10_000:  # borne mémoire
+        if len(self._hits) > 10_000:
             self._hits.clear()

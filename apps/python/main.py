@@ -18,7 +18,6 @@ setup_logging()
 logger = logging.getLogger("api")
 front_logger = logging.getLogger("front")
 
-# Doc interactive (/docs, /redoc, /openapi.json) : coupée en prod avec API_DOCS=false.
 DOCS = os.environ.get("API_DOCS", "true").lower() == "true"
 app = FastAPI(
     title="Nuit de l'info — Python",
@@ -28,14 +27,11 @@ app = FastAPI(
 )
 api = APIRouter(prefix="/api")
 
-
-# Codes MySQL « base injoignable » : accès refusé, connexion impossible, connexion perdue.
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse:
-    # Le détail (code MySQL, requête) est déjà loggé par db.py ; on répond proprement.
     orig_args = getattr(exc.orig, "args", ()) if isinstance(exc, DBAPIError) else ()
     unreachable = bool(orig_args) and orig_args[0] in DB_UNREACHABLE_CODES
     return JSONResponse(
@@ -58,7 +54,7 @@ async def access_log(
         logger.exception("unhandled error on %s %s", request.method, path, extra={"fields": fields})
         return JSONResponse({"error": "Internal server error"}, status_code=500)
 
-    # Le healthcheck Docker (GET / toutes les 10 s depuis le conteneur) n'est pas loggé.
+    # healthcheck Docker
     client = request.client.host if request.client else ""
     if path == "/" and client in ("127.0.0.1", "::1"):
         return response
@@ -95,7 +91,7 @@ def db_health() -> dict[str, str]:
     return {"database": "ok"}
 
 
-# --- Erreurs du navigateur (envoyées par apps/react/src/lib/logger.ts) --------
+# Erreurs envoyées par le front
 
 
 class FrontLog(BaseModel):
@@ -109,7 +105,6 @@ class FrontLog(BaseModel):
 FRONT_LEVELS = {"error": logging.ERROR, "warn": logging.WARNING, "info": logging.INFO}
 
 
-# Route publique : 30 logs front max par client et par minute (anti-flood).
 @api.post("/logs", status_code=204, dependencies=[Depends(RateLimiter(30))])
 def front_log(entry: FrontLog) -> Response:
     front_logger.log(

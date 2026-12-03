@@ -24,8 +24,6 @@ def _url() -> str:
     return f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}?charset=utf8mb4"
 
 
-# Connexion paresseuse : l'API démarre même si MySQL est arrêté ; l'échec est
-# alors loggé à la première requête qui touche la base.
 engine = create_engine(
     _url(),
     pool_pre_ping=True,
@@ -34,10 +32,9 @@ engine = create_engine(
 )
 
 
-# Écouteur posé sur la classe Engine : couvre tous les moteurs SQLAlchemy de l'app.
 @event.listens_for(Engine, "handle_error")
 def log_sql_error(context: ExceptionContext) -> None:
-    # Un ping de connexion périmée suivi d'une reconnexion réussie n'est pas une erreur.
+    # ping d'une connexion périmée : pas une vraie erreur
     if context.is_pre_ping:
         return
     error = context.original_exception

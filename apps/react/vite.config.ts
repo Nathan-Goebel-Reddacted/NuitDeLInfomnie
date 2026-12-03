@@ -8,8 +8,7 @@ export default defineConfig({
     port: 5173,
     // Hot-reload fiable sous Docker (volume monté).
     watch: { usePolling: true },
-    // Le navigateur appelle `/api/...` (même origine, pas de CORS) ; Vite relaie vers l'API.
-    // Docker : API_URL=http://python:8000 (docker-compose.yml). Hors Docker : localhost.
+    // API_URL : http://python:8000 sous Docker, localhost sinon
     proxy: {
       '/api': { target: process.env.API_URL ?? 'http://localhost:8000', changeOrigin: true },
     },

@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { log } from '../lib/logger';
 
-// Page /demo-erreurs : déclenche chaque type d'erreur pour montrer qu'elle est enregistrée
-// (Grafana → dashboard « Logs du site » → section « Erreurs par origine »).
-
 type Scenario = {
   id: string;
   label: string;
@@ -24,7 +21,6 @@ const SCENARIOS: Scenario[] = [
     run: () => {
       setTimeout(() => {
         const panier = undefined as unknown as { total: number };
-        // TypeError volontaire, non gérée → captée par window "error".
         console.log(panier.total);
       });
       return 'TypeError levée dans le navigateur';

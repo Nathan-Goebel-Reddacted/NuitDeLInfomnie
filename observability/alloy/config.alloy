@@ -1,13 +1,8 @@
-// Grafana Alloy : lit les logs (stdout/stderr) des conteneurs de CE projet Compose
-// via docker-proxy (accès Docker en lecture seule) et les envoie à Loki.
-
 discovery.docker "projet" {
   host = "tcp://docker-proxy:2375"
 
-  // Détecte vite un conteneur recréé (redéploiement, crash + restart).
   refresh_interval = "5s"
 
-  // Uniquement les conteneurs du projet `nuit-starter-kit` (cf. `name:` des compose).
   filter {
     name   = "label"
     values = ["com.docker.compose.project=nuit-starter-kit"]
@@ -22,8 +17,7 @@ discovery.relabel "projet" {
     target_label  = "project"
   }
 
-  // On ne collecte pas les logs de la stack de logs elle-même : sinon chaque
-  // envoi à Loki génère un log de Loki, renvoyé à Loki… (boucle).
+  // exclut la stack de logs (évite une boucle)
   rule {
     source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
     regex         = "loki|alloy|grafana|grafana-init|docker-proxy"
@@ -49,8 +43,7 @@ loki.source.docker "projet" {
   forward_to    = [loki.process.niveau.receiver]
 }
 
-// Les apps écrivent du JSON avec un champ `level` : on en fait un label pour
-// pouvoir filtrer vite ({level="error"}). Les lignes non JSON passent telles quelles.
+// label level depuis le JSON
 loki.process "niveau" {
   stage.json {
     expressions = { level = "" }

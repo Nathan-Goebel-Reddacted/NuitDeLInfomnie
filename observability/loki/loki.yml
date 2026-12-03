@@ -1,4 +1,4 @@
-# Loki mono-instance, stockage sur disque (volume loki-data), rétention 7 jours.
+# Rétention 7 jours
 auth_enabled: false
 
 server:
