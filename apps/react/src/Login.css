@@ -1,6 +1,12 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 2rem 1rem;
+  padding: 10vh 1rem 2rem;
   background: #0b1d3a;
   color: #e6efff;
   font-family: system-ui, sans-serif;
@@ -12,10 +18,12 @@ header {
 
 h2 {
   margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
 main {
-  max-width: 380px;
+  width: 100%;
+  max-width: 420px;
   margin: 0 auto;
 }
 
@@ -52,7 +60,7 @@ input:focus {
 }
 
 button {
-  padding: 0.7rem;
+  padding: 0.8rem;
   font: inherit;
   font-weight: 600;
   color: white;
@@ -74,4 +82,14 @@ button:hover {
 
 .cancelbtn:hover {
   background: #1a3a7a;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 2rem;
+  }
+
+  form {
+    padding: 1.25rem;
+  }
 }
