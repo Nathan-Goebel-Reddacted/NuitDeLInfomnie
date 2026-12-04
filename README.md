@@ -109,8 +109,8 @@ sans hash devront être recréés ou recevoir un mot de passe par un processus d
 `bootstrap_admin.py`, voir plus haut). Les autres comptes voient « Accès réservé aux
 administrateurs ». Elle a deux onglets :
 
-- **Journal** : aperçu des logs du site (données d'exemple pour l'instant, le branchement à Loki
-  reste à faire) ;
+- **Journal** : logs réels via `GET /api/admin/logs`, route réservée aux admins (Loki activé
+  requis ; dernières 24 h, maximum 200 événements) ;
 - **Comptes** (`/admin?onglet=comptes`) : liste des comptes via `GET /api/users`, avec
   suppression via `DELETE /api/users/{id}`.
 

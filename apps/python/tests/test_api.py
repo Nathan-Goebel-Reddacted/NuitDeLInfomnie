@@ -1,12 +1,15 @@
+import json
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 
+import httpx
 import pytest
 from fastapi import APIRouter, FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.pool import StaticPool
 
+import admin
 import ai
 import analytics
 import auth
@@ -53,6 +56,7 @@ def api_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
         )
 
     monkeypatch.setattr(analytics, "engine", test_engine)
+    monkeypatch.setattr(admin, "LOKI_URL", "http://loki:3100")
     monkeypatch.setattr(auth, "engine", test_engine)
     monkeypatch.setattr(bootstrap_admin, "engine", test_engine)
     monkeypatch.setattr(users, "engine", test_engine)
@@ -63,6 +67,7 @@ def api_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     app = FastAPI()
     api = APIRouter(prefix="/api")
     api.include_router(auth.router)
+    api.include_router(admin.router)
     api.include_router(analytics.router)
     api.include_router(users.router)
     api.include_router(catalog.router)
@@ -182,6 +187,110 @@ def test_admin_can_manage_tags_and_library(api_client: TestClient) -> None:
     assert api_client.patch(f"/api/tags/{tag_id}", json={"label": "urgence"}).status_code == 200
     assert api_client.delete(f"/api/library/{entry_id}").status_code == 204
     assert api_client.delete(f"/api/tags/{tag_id}").status_code == 204
+
+
+def test_admin_logs_requires_admin(api_client: TestClient) -> None:
+    _register(api_client, "ada@example.com")
+
+    response = api_client.get("/api/admin/logs")
+
+    assert response.status_code == 403
+
+
+def test_admin_logs_reads_loki_and_omits_private_fields(
+    api_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    bootstrap_admin.create_admin_account(
+        "admin@example.com",
+        "Admin",
+        "EpiVigile",
+        "long-enough-password",
+    )
+    login = api_client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "long-enough-password"},
+    )
+    assert login.status_code == 200
+
+    timestamp_ns = str(int(datetime.now(UTC).timestamp() * 1_000_000_000))
+    line = json.dumps(
+        {
+            "level": "error",
+            "msg": "Erreur front",
+            "source": "front",
+            "url": "/admin",
+            "stack": "Trace de test",
+            "user_agent": "ne doit pas être exposé",
+        }
+    )
+    loki_response = {
+        "status": "success",
+        "data": {
+            "resultType": "streams",
+            "result": [
+                {
+                    "stream": {"project": "nuit-starter-kit", "service": "python"},
+                    "values": [[timestamp_ns, line]],
+                }
+            ],
+        },
+    }
+    captured_url: str | None = None
+    captured_params: dict[str, str] = {}
+
+    def fake_get(url: str, *, params: dict[str, str], timeout: float) -> httpx.Response:
+        nonlocal captured_url
+        captured_url = url
+        captured_params.update(params)
+        request = httpx.Request("GET", url)
+        return httpx.Response(200, json=loki_response, request=request)
+
+    monkeypatch.setattr(admin.httpx, "get", fake_get)
+
+    response = api_client.get("/api/admin/logs?limit=12")
+
+    assert response.status_code == 200
+    assert captured_url == "http://loki:3100/loki/api/v1/query_range"
+    assert captured_params["limit"] == "12"
+    entry = response.json()[0]
+    assert entry == {
+        "id": entry["id"],
+        "ts": entry["ts"],
+        "service": "front",
+        "level": "error",
+        "message": "Erreur front",
+        "path": "/admin",
+        "status": None,
+        "stack": "Trace de test",
+    }
+
+
+def test_admin_logs_reports_loki_unavailable(
+    api_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    bootstrap_admin.create_admin_account(
+        "admin@example.com",
+        "Admin",
+        "EpiVigile",
+        "long-enough-password",
+    )
+    api_client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "long-enough-password"},
+    )
+
+    def unavailable(*args: object, **kwargs: object) -> httpx.Response:
+        request = httpx.Request("GET", "http://loki:3100/loki/api/v1/query_range")
+        raise httpx.ConnectError("Loki indisponible", request=request)
+
+    monkeypatch.setattr(admin.httpx, "get", unavailable)
+
+    response = api_client.get("/api/admin/logs")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Le service de journaux est indisponible."
 
 
 def test_admin_account_must_be_bootstrapped(api_client: TestClient) -> None:
