@@ -1,3 +1,7 @@
+-- L'entrypoint MySQL exécute ce script sans --default-character-set ; sans ceci
+-- les identifiants accentués (prénom, téléphone, Bibliothèque) cassent (ERROR 1064).
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS `NDI_data`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
