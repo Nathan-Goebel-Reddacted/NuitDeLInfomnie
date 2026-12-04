@@ -1,5 +1,5 @@
-import { SignupPage } from './pages/SignupPage';
+import { AdminPage } from './pages/AdminPage';
 
 export function App() {
-  return <SignupPage />;
+  return <AdminPage />;
 }
