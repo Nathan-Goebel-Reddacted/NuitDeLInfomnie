@@ -1,8 +1,15 @@
 name: nuit-starter-kit
 
+x-log-rotation: &log-rotation
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   react:
     profiles: ["react"]
+    logging: *log-rotation
     build:
       context: ./apps/react
       target: prod
@@ -16,6 +23,7 @@ services:
       retries: 5
   python:
     profiles: ["python"]
+    logging: *log-rotation
     build:
       context: ./apps/python
       target: prod
@@ -31,7 +39,7 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:?définir AUTH_SECRET (au moins 32 caractères) dans le .env du serveur / Infisical}
       ADMIN_EMAILS: ${ADMIN_EMAILS:?définir ADMIN_EMAILS (adresses administrateur séparées par des virgules)}
       AUTH_COOKIE_SECURE: "true"
-      DEMO_ERRORS: ${DEMO_ERRORS:-true}
+      DEMO_ERRORS: ${DEMO_ERRORS:-false}
       API_DOCS: ${API_DOCS:-false}
     ports:
       - "127.0.0.1:8000:8000"
@@ -47,6 +55,7 @@ services:
 
   mysql:
     profiles: ["mysql"]
+    logging: *log-rotation
     image: mysql:8.4
     restart: unless-stopped
     environment:
@@ -67,6 +76,7 @@ services:
 
   ollama:
     profiles: ["ollama"]
+    logging: *log-rotation
     image: ollama/ollama:latest
     restart: unless-stopped
     environment:
@@ -85,6 +95,7 @@ services:
 
   loki:
     profiles: ["logs"]
+    logging: *log-rotation
     image: grafana/loki:3.5.12
     command: ["-config.file=/etc/loki/loki.yml"]
     restart: unless-stopped
@@ -94,6 +105,7 @@ services:
 
   docker-proxy:
     profiles: ["logs"]
+    logging: *log-rotation
     image: tecnativa/docker-socket-proxy:v0.5.0
     restart: unless-stopped
     environment:
@@ -105,6 +117,7 @@ services:
 
   alloy:
     profiles: ["logs"]
+    logging: *log-rotation
     image: grafana/alloy:v1.22.0
     command:
       - run
@@ -120,6 +133,7 @@ services:
 
   grafana:
     profiles: ["logs"]
+    logging: *log-rotation
     image: grafana/grafana:12.4.16
     restart: unless-stopped
     ports:
@@ -140,6 +154,7 @@ services:
 
   grafana-init:
     profiles: ["logs"]
+    logging: *log-rotation
     image: curlimages/curl:8.11.1
     entrypoint: ["/bin/sh", "/create-viewer.sh"]
     environment:

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Conformité RGPD — EpiVigile — ANTRE</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #15213a;
+        font:
+          9pt/1.35 Arial,
+          sans-serif;
+      }
+
+      .page {
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+
+      h1 {
+        margin: 8mm 0 3mm;
+        color: #2636c9;
+        font-size: 24pt;
+      }
+
+      h2 {
+        margin: 5mm 0 2mm;
+        color: #2636c9;
+        font-size: 13pt;
+      }
+
+      h3 {
+        margin: 3mm 0 1mm;
+        font-size: 10pt;
+      }
+
+      p,
+      ul {
+        margin: 1.5mm 0;
+      }
+
+      ul {
+        padding-left: 5mm;
+      }
+
+      a {
+        color: #2636c9;
+      }
+
+      .first-line {
+        padding: 2mm;
+        border: 1px solid #2636c9;
+        font-size: 7.5pt;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+      }
+
+      .warning {
+        margin: 5mm 0;
+        padding: 3mm;
+        border: 1px solid #c2410c;
+        background: #fff7ed;
+        color: #7c2d12;
+        font-weight: bold;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2mm;
+      }
+
+      .fact {
+        padding: 2.5mm;
+        border: 1px solid #d5dced;
+        border-radius: 2mm;
+      }
+
+      .label {
+        color: #52617b;
+        font-size: 7.5pt;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      .small {
+        color: #52617b;
+        font-size: 7.5pt;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.4pt;
+        line-height: 1.25;
+      }
+
+      th,
+      td {
+        padding: 1.7mm;
+        border: 1px solid #cbd4e4;
+        vertical-align: top;
+        text-align: left;
+      }
+
+      th {
+        background: #edf0ff;
+      }
+
+      .evidence {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2mm;
+      }
+
+      .evidence div {
+        padding: 2.5mm;
+        border-left: 2px solid #2636c9;
+        background: #f5f7ff;
+      }
+
+      .todo {
+        color: #9a3412;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page">
+      <div class="first-line">
+        Site : <a href="http://202.61.237.78:81">http://202.61.237.78:81</a> |
+        <a href="http://202.61.237.78:81/mentions-legales">Mentions légales</a>
+        |
+        <a href="http://202.61.237.78:81/confidentialite">
+          Politique de confidentialité
+        </a>
+      </div>
+      <h1>Conformité &amp; vie privée</h1>
+      <p>
+        <strong>EpiVigile · Équipe ANTRE</strong> — registre synthétique et
+        preuves techniques.
+      </p>
+      <div class="warning">
+        VERSION PROVISOIRE — NE PAS DÉPOSER NI CONSIDÉRER LE SERVICE CONFORME EN
+        L’ÉTAT. Le site public fourni est en HTTP et n’expose pas encore l’API de
+        statistiques (HTTP 404). Le statut juridique et la commune de l’éditeur
+        restent à confirmer.
+      </div>
+
+      <h2>Informations à finaliser avant publication</h2>
+      <div class="facts">
+        <div class="fact">
+          <div class="label">Éditeur déclaré</div>
+          <strong>ANTRE</strong><br />
+          Statut juridique de la structure à préciser.
+        </div>
+        <div class="fact">
+          <div class="label">Contact transmis</div>
+          <a href="mailto:leo.lienhard@epitech.eu">leo.lienhard@epitech.eu</a>
+        </div>
+        <div class="fact">
+          <div class="label">Directeur de publication déclaré</div>
+          Léo Lienhard — aucune autre fonction précisée.
+        </div>
+        <div class="fact">
+          <div class="label">Adresse postale de l’éditeur</div>
+          4 rue du Dôme, 67000, Bas-Rhin, France ; commune à confirmer.
+        </div>
+        <div class="fact">
+          <div class="label">URL publique</div>
+          http://202.61.237.78:81 (HTTP, TLS à activer).
+        </div>
+        <div class="fact">
+          <div class="label">Hébergeur et pays</div>
+          netcup, Allemagne ; emplacement exact du centre de données à confirmer.
+          <br />
+          Emmy-Noether-Straße 10, 76131 Karlsruhe · +49 721 75407550.
+        </div>
+      </div>
+
+      <h2>Site effectivement décrit</h2>
+      <p>
+        EpiVigile affiche des informations sur les risques par pays, une carte
+        et une bibliothèque. Les données, géométries et images consultées sont
+        servies localement. Les polices proviennent de paquets intégrés à
+        l’application ; aucune Google Font, vidéo intégrée, image distante ou
+        SDK social n’est chargé au chargement normal des pages.
+      </p>
+      <p>
+        La carte utilise des géométries locales et ne charge actuellement aucune
+        tuile externe (les fonds Esri/OSM du code ne sont pas activés). Les
+        liens externes vers les sources et plateformes sociales ne sont
+        contactés qu’après clic. L’assistant IA est désactivé par défaut en
+        production. Ne pas saisir de mot de passe avant activation de HTTPS.
+      </p>
+      <p class="small">
+        Le statut juridique de l’éditeur et la commune restent à confirmer.
+        Après activation de HTTPS et déploiement du code, vérifier les liens et
+        les statistiques.
+      </p>
+    </section>
+
+    <section class="page">
+      <h1>Registre des traitements</h1>
+      <p class="small">
+        Responsable provisoire : équipe ANTRE (entité juridique à confirmer).
+        Destinataires : administrateurs autorisés et netcup ; emplacement du
+        centre de données à confirmer.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Traitement / finalité</th>
+            <th>Données traitées</th>
+            <th>Base / durée</th>
+            <th>Destinataires / notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Comptes : inscription, connexion, gestion du profil</td>
+            <td>
+              Prénom, nom, e-mail, hash de mot de passe ; date de naissance et
+              téléphone facultatifs.
+            </td>
+            <td>
+              Service demandé, RGPD 6(1)(b). Jusqu’à suppression du compte.
+            </td>
+            <td>
+              Base du site, administrateurs habilités et netcup. Suppression sur
+              demande au contact public.
+            </td>
+          </tr>
+          <tr>
+            <td>Authentification de session</td>
+            <td>
+              Cookie <code>auth_token</code> (HTTP-only, SameSite=Lax, chemin
+              /api).
+            </td>
+            <td>
+              Nécessaire au compte ; 30 minutes maximum, Secure en production.
+              Pas de consentement requis pour ce cookie strictement nécessaire.
+            </td>
+            <td>
+              Émis seulement après connexion ; pas d’usage publicitaire ou
+              d’audience.
+            </td>
+          </tr>
+          <tr>
+            <td>Audience : fréquentation des pages publiques</td>
+            <td>
+              Clé de page autorisée et jour UTC ; compteur agrégé. Pas
+              d’identifiant, cookie, adresse IP, user-agent ni historique
+              individuel dans la table.
+            </td>
+            <td>
+              Statistiques techniques agrégées. Pas de traceur terminal : aucun
+              consentement art. 82 requis. Lignes de plus de 25 mois purgées au
+              prochain envoi ou affichage des statistiques.
+            </td>
+            <td>
+              API et base du site uniquement. Limiteur de débit traite l’IP en
+              mémoire, sans l’ajouter au compteur. Statistiques publiques en
+              lecture seule.
+            </td>
+          </tr>
+          <tr>
+            <td>Sécurité et diagnostic</td>
+            <td>
+              Route (parfois avec identifiant de compte), méthode, statut, durée
+              ; nginx ajoute référent et navigateur. Erreur frontale : message,
+              pile, URL sans paramètres, navigateur.
+            </td>
+            <td>
+              Intérêt légitime, RGPD 6(1)(f). Loki : 7 jours si activé.
+              Journaux Docker bornés à 5 × 10 Mo par conteneur ; rotation par
+              taille, pas par durée.
+            </td>
+            <td>
+              Équipe technique / opérateurs. L’IP est lue en mémoire par les
+              limiteurs de débit, non enregistrée dans les champs de journal
+              documentés.
+            </td>
+          </tr>
+          <tr>
+            <td>Liens vers sources et partage social</td>
+            <td>
+              Aucune donnée transmise au chargement. Après clic, le site tiers
+              reçoit les données habituelles de connexion.
+            </td>
+            <td>
+              Action de la personne ; aucun consentement préalable pour les
+              boutons car les réseaux ne sont pas intégrés.
+            </td>
+            <td>
+              Wikimedia, OMS et autres sources ; Facebook et LinkedIn pour le
+              partage. La carte actuelle n’appelle aucun fournisseur de tuiles.
+            </td>
+          </tr>
+          <tr>
+            <td>Assistant IA (si activé)</td>
+            <td>
+              Messages et réponses ; requêtes possibles à DuckDuckGo et aux
+              pages externes récupérées.
+            </td>
+            <td>
+              Désactivé par défaut en production. Si activé, conversations
+              conservées en base sans suppression automatique configurée :
+              définir une durée avant activation publique.
+            </td>
+            <td>
+              Site et services de recherche/pages web. Ne pas activer avant
+              d’avoir documenté prestataires, localisation et durées.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small">
+        Les liens vers Wikimedia, l’OMS et les autres sources ne déclenchent une
+        requête vers ces sites qu’au clic. Les boutons de partage suivent le
+        même principe.
+      </p>
+    </section>
+
+    <section class="page">
+      <h1>Choix de conception &amp; preuves</h1>
+
+      <h2>Partage : pas de module tiers intégré</h2>
+      <p>
+        Deux liens de partage sont fournis : Facebook et LinkedIn. Ils sont de
+        simples liens externes avec ouverture au clic et protection contre le
+        transfert du référent. Aucun SDK, pixel, iframe ou bouton fourni par les
+        réseaux n’est chargé avant ce clic. Les réseaux reçoivent alors les
+        données de navigation habituelles sur leurs propres sites ; ce n’est pas
+        un partage automatique ni un suivi effectué par EpiVigile.
+      </p>
+
+      <h2>Audience : compteur serveur sans traceur</h2>
+      <div class="evidence">
+        <div>
+          <strong>Ce qui est collecté</strong>
+          <p>Page publique autorisée + jour UTC ; nombre total de visites.</p>
+        </div>
+        <div>
+          <strong>Ce qui ne l’est pas</strong>
+          <p>
+            Cookie, identifiant, adresse IP, user-agent, empreinte ou chemin
+            individuel de visite.
+          </p>
+        </div>
+        <div>
+          <strong>Accès en lecture</strong>
+          <p>
+            http://202.61.237.78:81/statistiques (route prévue, à redéployer).
+          </p>
+        </div>
+        <div>
+          <strong>Fenêtre de conservation</strong>
+          <p>
+            Au plus 25 mois de compteurs agrégés ; purge lors des requêtes
+            d’audience/statistiques.
+          </p>
+        </div>
+      </div>
+      <p>
+        Aucun accès à la mémoire du terminal ni stockage local n’est effectué
+        pour l’audience. Ainsi, aucun traceur soumis à consentement n’est déposé
+        avant un choix ; aucun bandeau « accepter/refuser » n’est nécessaire
+        pour ces fonctions. Le cookie de connexion est strictement nécessaire.
+        Cette analyse est celle de l’équipe, pas une certification ni une
+        validation par la CNIL.
+      </p>
+      <p>
+        <strong>Visite témoin :</strong>
+        <code>http://202.61.237.78:81/carte</code> a été ouverte. La vérification
+        de <code>/api/analytics/stats</code> a ensuite renvoyé HTTP 404 : la
+        visite n’est pas encore visible dans les statistiques. Redéployer le
+        frontend et le backend, puis refaire le test avant l’évaluation.
+      </p>
+
+      <h2>Éléments vérifiables dans le dépôt</h2>
+      <ul>
+        <li>
+          <code>apps/react/src/components/Layout/ShareButtons.tsx</code> : liens
+          Facebook/LinkedIn.
+        </li>
+        <li>
+          <code>apps/react/src/lib/analytics.ts</code> : page autorisée, requête
+          sans cookie et sans référent.
+        </li>
+        <li>
+          <code>apps/python/analytics.py</code> et <code>template.sql</code> :
+          compteur par jour/page et purge.
+        </li>
+        <li>
+          <code>apps/python/tests/test_api.py</code> : test des compteurs
+          agrégés et absence d’identifiants dans la réponse.
+        </li>
+        <li>
+          <code>apps/react/src/pages/LegalPages.tsx</code> : mentions et
+          traitements décrits.
+        </li>
+      </ul>
+
+      <h2>À vérifier avant le dépôt</h2>
+      <p class="todo">
+        1. Compléter l’adresse et confirmer l’entité responsable ; 2. activer
+        HTTPS ; 3. vérifier le lieu de stockage chez netcup ; 4. appliquer la
+        rétention Loki/Docker sur le serveur ; 5. la table
+        <code>audience_daily</code> est créée dans la base connectée
+        <code>NDI_data</code>, mais vérifier/créer la table sur la base de
+        production après déploiement ; 6. refaire une visite témoin et remplacer
+        ce PDF provisoire.
+      </p>
+
+      <p class="small">
+        Références : RGPD, art. 5, 6, 13, 25 et 30 ; loi Informatique et
+        Libertés, art. 82 ; CNIL, cookies et traceurs :
+        https://www.cnil.fr/fr/cookies-traceurs-que-dit-la-loi ; CNIL, mesure
+        d’audience :
+        https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience.
+      </p>
+    </section>
+  </body>
+</html>

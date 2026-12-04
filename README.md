@@ -152,15 +152,38 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 > `false` en prod par défaut). Le chat d'urgence est public et limité en débit; les outils de base
 > de données sont exclus du chat public et disponibles via `/api/ai/database` aux administrateurs.
 
-## Logs (Grafana)
+## Conformité et mesure d’audience
 
-> Documentation complète du défi « enregistrement des erreurs » (installation, consultation,
-> fichiers et lignes concernés, accès démo) : **[docs/defi-logs.md](docs/defi-logs.md)**.
-> Page de démo qui déclenche chaque type d'erreur : http://localhost:5173/demo-erreurs.
+Le pied de page donne accès aux mentions légales, à la politique de confidentialité et aux
+statistiques publiques. La mesure compte les pages publiques par jour côté serveur, sans cookie,
+identifiant de visiteur ni adresse IP conservée dans la table d’audience. Les données agrégées
+sont purgées au prochain envoi de mesure ou affichage des statistiques lorsqu’elles dépassent
+25 mois. Les boutons Facebook et LinkedIn sont des liens simples :
+aucun script ou contenu social n’est chargé avant un clic.
+
+La table `audience_daily` est créée par `template.sql` pour une nouvelle base. Pour une base MySQL
+déjà initialisée, appliquer une fois :
+
+```sql
+CREATE TABLE audience_daily (
+    `day` DATE NOT NULL,
+    `page` VARCHAR(40) NOT NULL,
+    `views` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`day`, `page`)
+) ENGINE=InnoDB;
+```
+
+Les pages juridiques reprennent les coordonnées communiquées. L’entité juridique et l’adresse
+complète de l’éditeur, ainsi que l’emplacement exact du centre de données, restent à confirmer.
+Le serveur public est encore en HTTP et son API d’audience doit être déployée.
+
+## Logs (Grafana)
 
 Profil `logs` (`LOGS_ENABLED`). **Alloy** lit les logs de tous les conteneurs du projet via le
 socket Docker, **Loki** les stocke (7 jours, volume `loki-data`), **Grafana** les affiche
 (dashboard « Logs du site » ouvert par défaut ; login `admin` / `GRAFANA_ADMIN_PASSWORD`).
+La configuration de production borne aussi les fichiers Docker à 5 fichiers de 10 Mo maximum par
+conteneur ; cette rotation est une limite de taille, pas une durée d’expiration garantie.
 
 - **API Python** : une ligne JSON par requête (`method`, `path`, `status`, `duration_ms`).
 - **Front React** : les erreurs JS non gérées sont envoyées automatiquement à `POST /api/logs`.

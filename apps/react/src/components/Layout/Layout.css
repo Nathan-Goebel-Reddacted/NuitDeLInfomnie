@@ -167,8 +167,23 @@
 
 .site-footer__links {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   font-weight: 600;
+}
+
+.site-footer__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.site-footer__share-link {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 13px;
 }
 
 .page-error {

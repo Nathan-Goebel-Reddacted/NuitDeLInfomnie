@@ -1,4 +1,5 @@
 import { Link } from '../../lib/router';
+import { ShareButtons } from './ShareButtons';
 
 export function SiteFooter() {
   return (
@@ -13,7 +14,11 @@ export function SiteFooter() {
           <Link to="/carte">Carte</Link>
           <Link to="/bibliotheque">Bibliothèque</Link>
           <Link to="/aide">Aide</Link>
+          <Link to="/mentions-legales">Mentions légales</Link>
+          <Link to="/confidentialite">Confidentialité</Link>
+          <Link to="/statistiques">Statistiques</Link>
         </nav>
+        <ShareButtons />
       </div>
     </footer>
   );

@@ -100,6 +100,10 @@ export function LoginPage() {
             type="password"
           />
           <FormFeedback isError message={message} />
+          <p className="auth-form__privacy">
+            La connexion utilise un cookie strictement nécessaire. En savoir plus dans la{' '}
+            <Link to="/confidentialite">politique de confidentialité</Link>.
+          </p>
           <BaseButton className="auth-form__submit" disabled={isSubmitting} type="submit">
             {isSubmitting ? 'Connexion…' : 'Se connecter'}
           </BaseButton>

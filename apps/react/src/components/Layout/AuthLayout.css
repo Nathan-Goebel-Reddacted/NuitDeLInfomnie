@@ -165,6 +165,16 @@
   text-align: center;
 }
 
+.auth-form__privacy {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-form__privacy a {
+  font-weight: 700;
+}
+
 .signup-name-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
