@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { CoffeeLoader } from '../vendor/coffee-loader';
-import '../vendor/coffee-loader/coffee-loader.css';
+import { CoffeeLoader } from '@-reddacted-/random-things';
+import '@-reddacted-/random-things/coffee-loader.css';
 import './CoffeeSplash.css';
 
 const SAFETY_TIMEOUT_MS = 8000;
@@ -18,9 +18,11 @@ export function CoffeeSplash() {
     const container = containerRef.current;
     if (container === null) return;
 
-    const loader = new CoffeeLoader({ size: '150px', label: 'Chargement du site' }).mount(
-      container,
-    );
+    const loader = new CoffeeLoader({
+      size: '150px',
+      label: 'Chargement du site',
+      theme: 'litha',
+    }).mount(container);
     loader.start();
 
     let finished = false;
