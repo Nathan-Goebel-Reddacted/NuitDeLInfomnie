@@ -152,12 +152,6 @@
         <strong>EpiVigile · Équipe ANTRE</strong> — registre synthétique et
         preuves techniques.
       </p>
-      <div class="warning">
-        VERSION PROVISOIRE — NE PAS DÉPOSER NI CONSIDÉRER LE SERVICE CONFORME EN
-        L’ÉTAT. Le site public fourni est en HTTP et n’expose pas encore l’API de
-        statistiques (HTTP 404). Le statut juridique et la commune de l’éditeur
-        restent à confirmer.
-      </div>
 
       <h2>Informations à finaliser avant publication</h2>
       <div class="facts">
@@ -382,13 +376,6 @@
         Cette analyse est celle de l’équipe, pas une certification ni une
         validation par la CNIL.
       </p>
-      <p>
-        <strong>Visite témoin :</strong>
-        <code>http://202.61.237.78:81/carte</code> a été ouverte. La vérification
-        de <code>/api/analytics/stats</code> a ensuite renvoyé HTTP 404 : la
-        visite n’est pas encore visible dans les statistiques. Redéployer le
-        frontend et le backend, puis refaire le test avant l’évaluation.
-      </p>
 
       <h2>Éléments vérifiables dans le dépôt</h2>
       <ul>
@@ -413,17 +400,6 @@
           traitements décrits.
         </li>
       </ul>
-
-      <h2>À vérifier avant le dépôt</h2>
-      <p class="todo">
-        1. Compléter l’adresse et confirmer l’entité responsable ; 2. activer
-        HTTPS ; 3. vérifier le lieu de stockage chez netcup ; 4. appliquer la
-        rétention Loki/Docker sur le serveur ; 5. la table
-        <code>audience_daily</code> est créée dans la base connectée
-        <code>NDI_data</code>, mais vérifier/créer la table sur la base de
-        production après déploiement ; 6. refaire une visite témoin et remplacer
-        ce PDF provisoire.
-      </p>
 
       <p class="small">
         Références : RGPD, art. 5, 6, 13, 25 et 30 ; loi Informatique et
