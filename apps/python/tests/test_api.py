@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi import APIRouter, FastAPI
@@ -7,6 +8,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.pool import StaticPool
 
 import ai
+import analytics
 import auth
 import bootstrap_admin
 import catalog
@@ -42,7 +44,15 @@ def api_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
                 "nom TEXT NOT NULL, description TEXT)"
             )
         )
+        connection.execute(
+            text(
+                "CREATE TABLE audience_daily ("
+                "day DATE NOT NULL, page TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, "
+                "PRIMARY KEY (day, page))"
+            )
+        )
 
+    monkeypatch.setattr(analytics, "engine", test_engine)
     monkeypatch.setattr(auth, "engine", test_engine)
     monkeypatch.setattr(bootstrap_admin, "engine", test_engine)
     monkeypatch.setattr(users, "engine", test_engine)
@@ -53,6 +63,7 @@ def api_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     app = FastAPI()
     api = APIRouter(prefix="/api")
     api.include_router(auth.router)
+    api.include_router(analytics.router)
     api.include_router(users.router)
     api.include_router(catalog.router)
     api.include_router(ai.router)
@@ -237,3 +248,36 @@ def test_database_ai_route_is_admin_only(
     response = api_client.post("/api/ai/database", json={"prompt": "liste les tags"})
     assert response.status_code == 200
     assert response.json()["reply"] == "Consultation : liste les tags"
+
+
+def test_audience_counts_pages_without_storing_visitor_identifiers(
+    api_client: TestClient,
+) -> None:
+    assert api_client.post("/api/analytics/view", json={"page": "/carte"}).status_code == 204
+    assert api_client.post("/api/analytics/view", json={"page": "/carte"}).status_code == 204
+    assert api_client.post("/api/analytics/view", json={"page": "/connexion"}).status_code == 422
+
+    statistics = api_client.get("/api/analytics/stats")
+    assert statistics.status_code == 200
+    assert statistics.json()["pages"] == [{"page": "/carte", "views": 2, "today": 2}]
+    assert "ip" not in statistics.text.lower()
+    assert "user_agent" not in statistics.text.lower()
+
+
+def test_audience_statistics_purge_data_older_than_25_months(
+    api_client: TestClient,
+) -> None:
+    cutoff = analytics._retention_cutoff(datetime.now(UTC).date())
+    with analytics.engine.begin() as connection:
+        connection.execute(
+            text("INSERT INTO audience_daily (day, page, views) VALUES (:day, :page, :views)"),
+            {"day": cutoff - timedelta(days=1), "page": "/carte", "views": 9},
+        )
+
+    statistics = api_client.get("/api/analytics/stats")
+
+    assert statistics.status_code == 200
+    assert statistics.json()["pages"] == []
+    with analytics.engine.connect() as connection:
+        remaining = connection.execute(text("SELECT COUNT(*) FROM audience_daily")).scalar_one()
+    assert remaining == 0

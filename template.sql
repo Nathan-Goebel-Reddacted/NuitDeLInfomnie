@@ -132,3 +132,10 @@ CREATE TABLE message (
         REFERENCES conversation (id)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+CREATE TABLE audience_daily (
+    `day` DATE NOT NULL,
+    `page` VARCHAR(40) NOT NULL,
+    `views` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`day`, `page`)
+) ENGINE=InnoDB;

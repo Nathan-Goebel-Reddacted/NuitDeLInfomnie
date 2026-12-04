@@ -172,6 +172,10 @@ export function SignupPage() {
             </p>
           </div>
           <FormFeedback isError={isError} message={message} />
+          <p className="auth-form__privacy">
+            Consultez comment vos données sont utilisées dans la{' '}
+            <Link to="/confidentialite">politique de confidentialité</Link>.
+          </p>
           <BaseButton className="auth-form__submit" disabled={isSubmitting} type="submit">
             {isSubmitting ? 'Création du compte…' : 'Créer mon compte'}
           </BaseButton>
