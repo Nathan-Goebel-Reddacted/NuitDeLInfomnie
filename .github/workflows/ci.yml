@@ -113,6 +113,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GRAFANA_ADMIN_PASSWORD: ci-placeholder
+      AUTH_SECRET: ci-placeholder-secret-with-at-least-32-characters
+      ADMIN_EMAILS: admin@example.test
     steps:
       - uses: actions/checkout@v4
 

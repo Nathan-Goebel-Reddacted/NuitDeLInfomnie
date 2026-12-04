@@ -26,7 +26,7 @@ def _schema_body() -> str:
     return _PRELUDE.sub("", _TEMPLATE.read_text(encoding="utf-8"), count=1)
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="session")
 def _test_schema():
     try:
         server = pymysql.connect(autocommit=True, **_server_params())
@@ -53,7 +53,7 @@ def _test_schema():
 
 
 @pytest.fixture
-def db_conn():
+def db_conn(_test_schema):
     conn = pymysql.connect(
         database=TEST_DB, cursorclass=DictCursor, autocommit=True, **_server_params()
     )

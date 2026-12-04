@@ -28,7 +28,8 @@ services:
       DB_NAME: ${MYSQL_DATABASE:-NDI_data}
       DB_USER: ${MYSQL_USER:-app}
       DB_PASSWORD: ${MYSQL_PASSWORD:-app}
-      AUTH_SECRET: ${AUTH_SECRET:-}
+      AUTH_SECRET: ${AUTH_SECRET:?définir AUTH_SECRET (au moins 32 caractères) dans le .env du serveur / Infisical}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:?définir ADMIN_EMAILS (adresses administrateur séparées par des virgules)}
       AUTH_COOKIE_SECURE: "true"
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
       API_DOCS: ${API_DOCS:-false}

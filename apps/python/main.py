@@ -11,6 +11,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 import ai
+import catalog
+import users
 from auth import router as auth_router
 from db import engine
 from logging_setup import setup_logging
@@ -29,6 +31,8 @@ app = FastAPI(
 )
 api = APIRouter(prefix="/api")
 api.include_router(auth_router)
+api.include_router(users.router)
+api.include_router(catalog.router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
@@ -81,7 +85,7 @@ async def access_log(
 
 
 if ai.AI_ENABLED:
-    app.include_router(ai.router)
+    api.include_router(ai.router)
 
 
 @app.get("/")

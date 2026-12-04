@@ -42,6 +42,26 @@ cookie HTTP-only, valable 30 minutes. Avant de démarrer, définir `AUTH_SECRET`
 avec une valeur aléatoire d'au moins 32 caractères, par exemple `openssl rand -hex 32`.
 En production, le cookie `Secure` impose HTTPS.
 
+`ADMIN_EMAILS` contient les adresses e-mail des administrateurs, séparées par des virgules.
+Seuls ces comptes peuvent lister/gérer tous les utilisateurs, modifier les tags et la bibliothèque,
+ou utiliser l'agent IA de gestion de base. Les autres comptes ne peuvent consulter et modifier que
+leur propre profil. Les tags et la bibliothèque sont lisibles sans compte.
+Les adresses de cette liste ne peuvent pas s'inscrire publiquement. Après avoir configuré
+`ADMIN_EMAILS` et démarré l'API, créer chaque compte initialement depuis le conteneur :
+`docker compose --profile python exec python python bootstrap_admin.py` (dev) ou
+`docker compose -f docker-compose.prod.yml --profile python exec python python bootstrap_admin.py`
+(production). Le script demande les informations de compte et saisit le mot de passe sans
+l'afficher.
+
+Routes complémentaires :
+
+- `POST /api/auth/change-password` change le mot de passe après vérification de l'ancien ;
+- `GET /api/users/{id}`, `PATCH /api/users/{id}` et `DELETE /api/users/{id}` gèrent son propre profil ;
+- `GET /api/users` liste les comptes (admin uniquement) ;
+- `GET /api/tags[/{id}]` et `GET /api/library[/{id}]` sont publics ;
+- `POST`, `PATCH` et `DELETE` sur `/api/tags` et `/api/library` sont réservés aux admins ;
+- `/api/library` accepte `q`, `tag_id`, `limit` et `offset`.
+
 MySQL charge `template.sql` au premier démarrage d'un volume. Pour une base déjà créée
 avant l'ajout de `password_hash`, exécuter une migration manuelle :
 `ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`. Les comptes existants
@@ -81,8 +101,9 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 > | Local (léger) | `qwen2.5:3b` | `make ollama-pull` (ou `make ollama-pull MODEL=…`) |
 > | Prod (gros)   | `qwen2.5:14b` (via Infisical) | `make prod-ollama-pull` (sur le serveur) |
 >
-> L'assistance IA côté app (endpoints `/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
-> `false` en prod tant qu'il n'y a pas d'auth/rate-limit).
+> L'assistance IA côté app (endpoints `/api/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
+> `false` en prod par défaut). Le chat d'urgence est public et limité en débit; les outils de base
+> de données sont exclus du chat public et disponibles via `/api/ai/database` aux administrateurs.
 
 ## Logs (Grafana)
 
@@ -190,7 +211,7 @@ Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant 
 `REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
 MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
 config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
-`/ai/*`) et `GRAFANA_ADMIN_PASSWORD`.
+`/api/ai/*`), l'auth (`AUTH_SECRET`, `ADMIN_EMAILS`) et `GRAFANA_ADMIN_PASSWORD`.
 
 ## Prérequis hôte
 
