@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ChatWidget } from './components/Chat/ChatWidget';
 import { ErrorBoundary } from './components/Layout/ErrorBoundary';
 import { SiteFooter } from './components/Layout/SiteFooter';
 import { SiteHeader } from './components/Layout/SiteHeader';
@@ -47,6 +48,7 @@ export function App() {
     <ErrorBoundary>
       <AuthProvider>
         <Routes />
+        <ChatWidget />
       </AuthProvider>
     </ErrorBoundary>
   );
