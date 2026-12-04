@@ -11,11 +11,13 @@ lint en **pré-commit** via Lefthook.
 | React  | `apps/react`  | `make react-up`  | 5173  |
 | Python | `apps/python` | `make python-up` | 8000  |
 | MySQL  | (service)     | `make mysql-up`  | 3306  |
+| Ollama | (service)     | `make ollama-up` | 11434 |
 | Logs (Grafana) | `observability/` | `make grafana-up` | 3001 |
 
-> **MySQL** est un service optionnel (profil `mysql`), pas une app : données persistées dans le
-> volume `mysql-data`, config via les variables `MYSQL_*` du `.env`. Aucune stack n'en dépend par
-> défaut — ajouter un `depends_on` dans le service qui l'utilise (cf. `docker-compose.yml`).
+> **MySQL** et **Ollama** sont des services optionnels (profils `mysql` / `ollama`), pas des apps :
+> données/modèles persistés dans les volumes `mysql-data` / `ollama-data`, config via les variables
+> `MYSQL_*` / `OLLAMA_*` du `.env`. Aucune stack n'en dépend par défaut — ajouter un `depends_on`
+> dans le service qui l'utilise (cf. `docker-compose.yml`).
 
 ## Quickstart
 
@@ -25,6 +27,25 @@ make install           # hooks git + deps lint portables
 make up                # démarre toutes les stacks activées
 make help              # liste toutes les cibles
 ```
+
+## Authentification
+
+L'API FastAPI expose :
+
+- `POST /api/auth/register` pour créer un compte ;
+- `POST /api/auth/login` pour ouvrir une session ;
+- `GET /api/auth/me` pour retrouver le compte connecté ;
+- `POST /api/auth/logout` pour fermer la session.
+
+Les mots de passe sont stockés sous forme de hash PBKDF2-SHA256. La session utilise un
+cookie HTTP-only, valable 30 minutes. Avant de démarrer, définir `AUTH_SECRET` dans `.env`
+avec une valeur aléatoire d'au moins 32 caractères, par exemple `openssl rand -hex 32`.
+En production, le cookie `Secure` impose HTTPS.
+
+MySQL charge `template.sql` au premier démarrage d'un volume. Pour une base déjà créée
+avant l'ajout de `password_hash`, exécuter une migration manuelle :
+`ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`. Les comptes existants
+sans hash devront être recréés ou recevoir un mot de passe par un processus de réinitialisation.
 
 ## Commandes utiles
 
@@ -48,7 +69,20 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 | `make react-up`  | React (Vite + HMR) | http://localhost:5173 |
 | `make python-up` | Python (FastAPI)   | http://localhost:8000 |
 | `make mysql-up`  | MySQL 8.4          | localhost:3306 |
+| `make ollama-up` | Ollama (runtime LLM) | http://localhost:11434 |
 | `make grafana-up` | Loki + Alloy + Grafana | http://localhost:3001 |
+
+> **Ollama — assistance IA.** Le modèle est résolu depuis le `.env` de la machine via `OLLAMA_MODEL`
+> (petit en local, gros en prod), consommé à la fois par le pull et par l'app Python. Une fois le
+> service démarré (`make ollama-up`) :
+>
+> | Env | Modèle (défaut) | Commande de pull |
+> |-----|-----------------|------------------|
+> | Local (léger) | `qwen2.5:3b` | `make ollama-pull` (ou `make ollama-pull MODEL=…`) |
+> | Prod (gros)   | `qwen2.5:14b` (via Infisical) | `make prod-ollama-pull` (sur le serveur) |
+>
+> L'assistance IA côté app (endpoints `/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
+> `false` en prod tant qu'il n'y a pas d'auth/rate-limit).
 
 ## Logs (Grafana)
 
@@ -153,9 +187,10 @@ Alloy collecte tout. De préférence une ligne JSON avec un champ `level` pour f
 
 Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant pour `make up`,
 `build`, `logs`, `ps`, `deploy`, `prod-up`. `.env` absent → **tout activé**. Variables :
-`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `LOGS_ENABLED`, plus la config MySQL
-(`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`) et
-`GRAFANA_ADMIN_PASSWORD`.
+`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
+MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
+config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
+`/ai/*`) et `GRAFANA_ADMIN_PASSWORD`.
 
 ## Prérequis hôte
 

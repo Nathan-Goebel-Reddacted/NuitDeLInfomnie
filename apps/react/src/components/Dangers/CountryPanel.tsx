@@ -7,9 +7,11 @@ import {
   type DonneesDangers,
   type PaysDanger,
 } from '../../domain/danger';
+import { Link } from '../../lib/router';
 import { RiskBadge } from './RiskBadge';
 
 interface CountryPanelProps {
+  code: string;
   nom: string;
   pays: PaysDanger | undefined;
   categorie: CategorieId;
@@ -110,6 +112,7 @@ function Details({ details, donnees }: { details: CategoriePays; donnees: Donnee
 }
 
 export function CountryPanel({
+  code,
   nom,
   pays,
   categorie,
@@ -134,6 +137,9 @@ export function CountryPanel({
         <p className="country-panel__empty">Nous n'avons pas encore de données pour ce pays.</p>
       ) : (
         <>
+          <Link to={`/pays/${code}`} className="btn btn--primary country-panel__full">
+            Voir la fiche complète
+          </Link>
           <ul className="country-panel__categories" aria-label="Niveau par catégorie">
             {CATEGORIES.map((id) => {
               const c = pays.categories[id];

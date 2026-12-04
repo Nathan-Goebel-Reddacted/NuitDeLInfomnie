@@ -10,9 +10,11 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
+import ai
+from auth import router as auth_router
 from db import engine
 from logging_setup import setup_logging
-from ratelimit import RateLimiter
+from rate_limit import RateLimiter
 
 setup_logging()
 logger = logging.getLogger("api")
@@ -26,6 +28,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if DOCS else None,
 )
 api = APIRouter(prefix="/api")
+api.include_router(auth_router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
@@ -67,9 +70,18 @@ async def access_log(
     else:
         level = logging.INFO
     logger.log(
-        level, "%s %s %s", request.method, path, response.status_code, extra={"fields": fields}
+        level,
+        "%s %s %s",
+        request.method,
+        path,
+        response.status_code,
+        extra={"fields": fields},
     )
     return response
+
+
+if ai.AI_ENABLED:
+    app.include_router(ai.router)
 
 
 @app.get("/")

@@ -1,4 +1,10 @@
-import type { CategorieId, DonneesDangers } from '../../domain/danger';
+import {
+  COULEURS_NIVEAU,
+  texteSurNiveau,
+  type CategorieId,
+  type DonneesDangers,
+  type NiveauRisque,
+} from '../../domain/danger';
 import { RiskBadge } from './RiskBadge';
 
 interface OverviewProps {
@@ -30,6 +36,14 @@ export function Overview({ donnees, categorie, noms, onSelect }: OverviewProps) 
         <h3>{info.nom}</h3>
         <p>{info.description}</p>
       </section>
+      <ul className="overview__counts" aria-label="Nombre de pays par niveau">
+        {([4, 3, 2, 1] as NiveauRisque[]).map((n) => (
+          <li key={n} style={{ background: COULEURS_NIVEAU[n], color: texteSurNiveau(n) }}>
+            <strong>{pays.filter((p) => p.niveau === n).length}</strong>
+            <span>{donnees.niveaux[n]}</span>
+          </li>
+        ))}
+      </ul>
       <h3>Pays classés ({pays.length})</h3>
       <ul className="overview__list">
         {pays.map((p) => (

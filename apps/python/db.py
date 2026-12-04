@@ -10,17 +10,26 @@ import logging
 import os
 
 from sqlalchemy import create_engine, event
-from sqlalchemy.engine import Engine, ExceptionContext
+from sqlalchemy.engine import URL, Engine, ExceptionContext
 
 logger = logging.getLogger("db")
 
 
-def _url() -> str:
+def _url() -> URL:
     user = os.environ.get("DB_USER", "app")
     password = os.environ.get("DB_PASSWORD", "app")
     host = os.environ.get("DB_HOST", "localhost")
     port = os.environ.get("DB_PORT", "3306")
-    name = os.environ.get("DB_NAME", "app")
+    name = os.environ.get("DB_NAME", "NDI_data")
+    return URL.create(
+        "mysql+pymysql",
+        username=user,
+        password=password,
+        host=host,
+        port=int(port),
+        database=name,
+        query={"charset": "utf8mb4"},
+    )
     return f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}?charset=utf8mb4"
 
 

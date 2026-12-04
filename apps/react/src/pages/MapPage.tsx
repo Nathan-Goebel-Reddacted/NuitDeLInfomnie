@@ -1,197 +1,242 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { PathOptions } from 'leaflet';
-import chipIcon from '../assets/epivigile-chip.png';
 import { CategoryTabs } from '../components/Dangers/CategoryTabs';
 import { CountryPanel } from '../components/Dangers/CountryPanel';
 import { HoverCard } from '../components/Dangers/HoverCard';
 import { Overview } from '../components/Dangers/Overview';
 import { RiskLegend } from '../components/Dangers/RiskLegend';
 import '../components/Dangers/Dangers.css';
-import { Header } from '../components/Header/Header';
 import { MapView } from '../components/Map';
 import {
+  CATEGORIES,
   COULEURS_NIVEAU,
   COULEUR_SANS_DONNEES,
   type CategorieId,
-  type DonneesDangers,
-  type PaysDanger,
 } from '../domain/danger';
 import type { MapZone, Zone } from '../domain/zone';
-import { log } from '../lib/logger';
+import { useAtlas } from '../lib/data';
+import { navigate, useLocation } from '../lib/router';
+import { usePageTitle } from '../lib/usePageTitle';
 import './MapPage.css';
 
-const COUNTRIES_URL = '/countries.geojson';
-const DANGERS_URL = '/dangers.json';
-
 const BORDER: PathOptions = { weight: 0.6, color: '#ffffff', opacity: 1, fillOpacity: 1 };
-const HOVER_STYLE: PathOptions = { weight: 2, color: '#1e1b4b' };
+const HOVER_STYLE: PathOptions = { weight: 2, color: '#0e1240' };
 const SELECTED_STYLE: PathOptions = { weight: 2.5, color: '#383ef8' };
-
-type CountryCollection = GeoJSON.FeatureCollection<GeoJSON.Geometry, Zone>;
-
-async function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`HTTP ${response.status} sur ${url}`);
-  return (await response.json()) as T;
-}
 
 interface Hover {
   zone: Zone;
   point: { x: number; y: number };
 }
 
+function categorieDepuis(valeur: string | null): CategorieId {
+  return CATEGORIES.includes(valeur as CategorieId) ? (valeur as CategorieId) : 'global';
+}
+
+function normaliser(texte: string): string {
+  return texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
 export function MapPage() {
-  const [zones, setZones] = useState<MapZone[]>([]);
-  const [donnees, setDonnees] = useState<DonneesDangers | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [categorie, setCategorie] = useState<CategorieId>('global');
+  usePageTitle('Carte des dangers');
+  const { atlas, error, retry } = useAtlas();
+  const { search } = useLocation();
+  const categorie = categorieDepuis(search.get('categorie'));
+  const selectedParam = search.get('pays')?.toUpperCase() ?? null;
+  const selected = selectedParam && atlas?.parCode.has(selectedParam) ? selectedParam : null;
   const [hover, setHover] = useState<Hover | null>(null);
+  const [recherche, setRecherche] = useState('');
+  const [rechercheVide, setRechercheVide] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+
+  const setParams = useCallback((changes: { categorie?: CategorieId; pays?: string | null }) => {
+    const params = new URLSearchParams(window.location.search);
+    if (changes.categorie !== undefined) {
+      if (changes.categorie === 'global') params.delete('categorie');
+      else params.set('categorie', changes.categorie);
+    }
+    if (changes.pays !== undefined) {
+      if (changes.pays) params.set('pays', changes.pays);
+      else params.delete('pays');
+    }
+    const query = params.toString();
+    navigate(`/carte${query ? `?${query}` : ''}`, { replace: true });
+  }, []);
 
   useEffect(() => {
     panelRef.current?.scrollTo({ top: 0 });
   }, [selected]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    Promise.all([
-      fetchJson<CountryCollection>(COUNTRIES_URL, controller.signal),
-      fetchJson<DonneesDangers>(DANGERS_URL, controller.signal),
-    ])
-      .then(([pays, dangers]) => {
-        setZones(
-          pays.features.map((feature) => ({
-            code: feature.properties.code,
-            nom: feature.properties.nom,
-            geometry: feature.geometry,
-          })),
-        );
-        setDonnees(dangers);
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        setError(true);
-        log('error', `Chargement de la carte impossible : ${String(err)}`);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, []);
-
-  const dangers = useMemo(() => {
-    const byCode = new Map<string, PaysDanger>();
-    donnees?.pays.forEach((p) => byCode.set(p.code, p));
-    return byCode;
-  }, [donnees]);
-
-  const noms = useMemo(
-    () => Object.fromEntries(zones.map((zone) => [zone.code, zone.nom])),
-    [zones],
+  const zones = useMemo<MapZone[]>(
+    () => atlas?.pays.map(({ code, nom, geometry }) => ({ code, nom, geometry })) ?? [],
+    [atlas],
   );
 
   const styleForZone = useCallback(
     (zone: Zone): PathOptions => {
-      const niveau = dangers.get(zone.code)?.categories[categorie]?.niveau;
-      const fillColor = niveau ? COULEURS_NIVEAU[niveau] : COULEUR_SANS_DONNEES;
+      const niveau = atlas?.parCode.get(zone.code)?.danger?.categories[categorie]?.niveau;
       return {
         ...BORDER,
-        fillColor,
+        fillColor: niveau ? COULEURS_NIVEAU[niveau] : COULEUR_SANS_DONNEES,
         ...(zone.code === selected ? SELECTED_STYLE : {}),
       };
     },
-    [dangers, selected, categorie],
+    [atlas, categorie, selected],
   );
 
   const handleHover = useCallback((zone: Zone | null, point?: { x: number; y: number }) => {
     setHover(zone && point ? { zone, point } : null);
   }, []);
 
-  const handleSelect = useCallback((zone: Zone) => setSelected(zone.code), []);
+  const handleSelect = useCallback((zone: Zone) => setParams({ pays: zone.code }), [setParams]);
+  const handleActivate = useCallback((zone: Zone) => navigate(`/pays/${zone.code}`), []);
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!atlas) return;
+    const cible = normaliser(recherche);
+    if (!cible) return;
+    const trouve =
+      atlas.pays.find((p) => normaliser(p.nom) === cible) ??
+      atlas.pays.find((p) => normaliser(p.nom).startsWith(cible)) ??
+      atlas.pays.find((p) => normaliser(p.nom).includes(cible));
+    setRechercheVide(!trouve);
+    if (trouve) {
+      setParams({ pays: trouve.code });
+      setRecherche('');
+    }
+  };
 
   const mapSize = {
     width: mapRef.current?.clientWidth ?? 0,
     height: mapRef.current?.clientHeight ?? 0,
   };
-
-  const hovered = hover ? dangers.get(hover.zone.code) : undefined;
+  const noms = useMemo(() => Object.fromEntries(zones.map((z) => [z.code, z.nom])), [zones]);
+  const hovered = hover ? atlas?.parCode.get(hover.zone.code)?.danger : undefined;
+  const donnees = atlas?.donnees;
 
   return (
-    <div className="map-page">
-      <Header />
-      <main className="map-page__body">
-        <h1 className="map-page__title">Carte des dangers dans le monde</h1>
-        <div className="map-page__main">
+    <main className="map-page">
+      <h1 className="visually-hidden">Carte des dangers dans le monde</h1>
+      <section className="map-page__main">
+        <div className="map-page__toolbar">
           {donnees && (
             <CategoryTabs
               categories={donnees.categories}
               active={categorie}
-              onChange={setCategorie}
+              onChange={(id) => setParams({ categorie: id })}
             />
           )}
-          <div className="map-page__map" ref={mapRef}>
-            <MapView
-              zones={zones}
-              loading={loading}
-              onZoneSelect={handleSelect}
-              onZoneHover={handleHover}
-              showBasemap={false}
-              fit="contain"
-              background="#ffffff"
-              styleForZone={styleForZone}
-              zoneHoverStyle={HOVER_STYLE}
+          <form className="map-search" role="search" onSubmit={handleSearch}>
+            <label htmlFor="recherche-pays" className="visually-hidden">
+              Rechercher un pays
+            </label>
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input
+              id="recherche-pays"
+              type="search"
+              list="liste-pays"
+              placeholder="Rechercher un pays…"
+              value={recherche}
+              aria-invalid={rechercheVide}
+              aria-describedby={rechercheVide ? 'recherche-erreur' : undefined}
+              onChange={(event) => {
+                setRecherche(event.target.value);
+                setRechercheVide(false);
+              }}
             />
-            {donnees && (
-              <RiskLegend titre={donnees.categories[categorie].nom} niveaux={donnees.niveaux} />
-            )}
-            {hover && donnees && (
-              <HoverCard
-                nom={hover.zone.nom}
-                pays={hovered}
-                categorie={categorie}
-                donnees={donnees}
-                point={hover.point}
-                bounds={mapSize}
-              />
-            )}
-            {error && (
-              <p role="alert" className="map-page__error">
-                Impossible de charger la carte. Rechargez la page.
+            <datalist id="liste-pays">
+              {atlas?.pays.map((p) => (
+                <option key={p.code} value={p.nom} />
+              ))}
+            </datalist>
+            <button type="submit" className="btn btn--primary map-search__submit">
+              Aller
+            </button>
+            {rechercheVide && (
+              <p id="recherche-erreur" className="map-search__error" role="alert">
+                Aucun pays ne correspond.
               </p>
             )}
-            <img className="map-page__badge" src={chipIcon} alt="" />
-          </div>
+          </form>
         </div>
-        {donnees && (
-          <aside
-            ref={panelRef}
-            className="map-page__panel"
-            aria-label="Informations sur les dangers"
-          >
-            {selected ? (
-              <CountryPanel
-                key={selected}
-                nom={noms[selected] ?? selected}
-                pays={dangers.get(selected)}
-                categorie={categorie}
-                donnees={donnees}
-                onCategorie={setCategorie}
-                onClose={() => setSelected(null)}
-              />
-            ) : (
-              <Overview
-                donnees={donnees}
-                categorie={categorie}
-                noms={noms}
-                onSelect={setSelected}
-              />
-            )}
-          </aside>
-        )}
-      </main>
-    </div>
+
+        <div className="map-page__map card" ref={mapRef}>
+          <MapView
+            zones={zones}
+            loading={!atlas && !error}
+            onZoneSelect={handleSelect}
+            onZoneActivate={handleActivate}
+            onZoneHover={handleHover}
+            showBasemap={false}
+            fit="contain"
+            background="#ffffff"
+            styleForZone={styleForZone}
+            zoneHoverStyle={HOVER_STYLE}
+          />
+          {donnees && (
+            <RiskLegend titre={donnees.categories[categorie].nom} niveaux={donnees.niveaux} />
+          )}
+          {hover && donnees && (
+            <HoverCard
+              nom={hover.zone.nom}
+              pays={hovered}
+              categorie={categorie}
+              donnees={donnees}
+              point={hover.point}
+              bounds={mapSize}
+            />
+          )}
+          {error && (
+            <div role="alert" className="map-page__error">
+              Impossible de charger la carte.
+              <button type="button" className="btn btn--ghost" onClick={retry}>
+                Réessayer
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {donnees && (
+        <aside
+          ref={panelRef}
+          className="map-page__panel card"
+          aria-label="Informations sur les dangers"
+        >
+          {selected ? (
+            <CountryPanel
+              key={selected}
+              code={selected}
+              nom={noms[selected] ?? selected}
+              pays={atlas?.parCode.get(selected)?.danger}
+              categorie={categorie}
+              donnees={donnees}
+              onCategorie={(id) => setParams({ categorie: id })}
+              onClose={() => setParams({ pays: null })}
+            />
+          ) : (
+            <Overview
+              donnees={donnees}
+              categorie={categorie}
+              noms={noms}
+              onSelect={(code) => setParams({ pays: code })}
+            />
+          )}
+        </aside>
+      )}
+    </main>
   );
 }

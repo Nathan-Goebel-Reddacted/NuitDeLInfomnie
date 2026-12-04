@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import create_engine, text
 
 from db import engine
-from ratelimit import RateLimiter
+from rate_limit import RateLimiter
 
 logger = logging.getLogger("demo")
 router = APIRouter(
