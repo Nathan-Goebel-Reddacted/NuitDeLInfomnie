@@ -1,27 +1,28 @@
 {
  "AFG": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Conflits",
   "image": {
    "fichier": "/zones/afg.jpg",
-   "titre": "Afghan Air Force Super Tucano A-29 over Kabul city Afghanistan, Photo by Maj. M.R.T \"Mickey\".jpg",
-   "auteur": "MAS1357",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Afghan_Air_Force_Super_Tucano_A-29_over_Kabul_city_Afghanistan,_Photo_by_Maj._M.R.T_%22Mickey%22.jpg"
-  }
+   "titre": "Afghan National Civil Order Police (ANCOP) officers walk with children outside a refugee camp in Kabul, Afghanistan, July 28, 2011 110728-F-AK669-344.jpg",
+   "auteur": "SrA Christopher Hatch",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Afghan_National_Civil_Order_Police_(ANCOP)_officers_walk_with_children_outside_a_refugee_camp_in_Kabul,_Afghanistan,_July_28,_2011_110728-F-AK669-344.jpg"
+  },
+  "categorie": "global"
  },
  "AGO": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. funestus)",
   "image": {
    "fichier": "/zones/ago.jpg",
-   "titre": "Technical visit Josina Machel Hospital Luanda Angola 2007 Gonzalo Vecina Kimfumo Fabio Vieira.jpg",
-   "auteur": "Fabiovieiramd",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Technical_visit_Josina_Machel_Hospital_Luanda_Angola_2007_Gonzalo_Vecina_Kimfumo_Fabio_Vieira.jpg"
-  }
+   "titre": "Anopheles Funetus.jpg",
+   "auteur": "James Gathany, Dr. Frank Collins, University of Notre Dame, USCDCP",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_Funetus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Autre grand vecteur du paludisme en Afrique."
  },
  "ALB": {
   "nom": "Séismes",
@@ -36,16 +37,17 @@
   }
  },
  "ARE": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Échide carénée",
   "image": {
    "fichier": "/zones/are.jpg",
-   "titre": "Veiw From Dubai Hospital - Dubai - United Arab Emirates - panoramio.jpg",
-   "auteur": "Bin Al Stroker",
-   "licence": "CC BY 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Veiw_From_Dubai_Hospital_-_Dubai_-_United_Arab_Emirates_-_panoramio.jpg"
-  }
+   "titre": "Echis carinatus carinatus 78441611.jpg",
+   "auteur": "Hopeland",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Echis_carinatus_carinatus_78441611.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Petite vipère très agressive, l'une des premières causes de morsures mortelles en Asie du Sud."
  },
  "ARG": {
   "nom": "Crues et inondations",
@@ -60,15 +62,14 @@
   }
  },
  "ARM": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/arm.jpg",
-   "titre": "Raffi kojian-Armenian Air Force.jpg",
-   "auteur": "RaffiKojian",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Raffi_kojian-Armenian_Air_Force.jpg"
+   "titre": "Monasterio de Tatev, Armenia, 2016-10-01, DD 89-91 HDR.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monasterio_de_Tatev,_Armenia,_2016-10-01,_DD_89-91_HDR.jpg"
   }
  },
  "ATA": {
@@ -134,16 +135,16 @@
   }
  },
  "BDI": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Conflits",
   "image": {
    "fichier": "/zones/bdi.jpg",
-   "titre": "Hospital Entrance Sign for Kibuye Hope Hospital in Burundi.jpg",
-   "auteur": "greyfalcon33",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hospital_Entrance_Sign_for_Kibuye_Hope_Hospital_in_Burundi.jpg"
-  }
+   "titre": "Aerial view Lusenda Burundi refugee camp (20122811610).jpg",
+   "auteur": "MONUSCO Photos",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_Lusenda_Burundi_refugee_camp_(20122811610).jpg"
+  },
+  "categorie": "global"
  },
  "BEL": {
   "nom": "Eau insalubre",
@@ -158,64 +159,69 @@
   }
  },
  "BEN": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. gambiae)",
   "image": {
    "fichier": "/zones/ben.jpg",
-   "titre": "Road network inside University of Benin Teaching Hospital, Nigeria.jpg",
-   "auteur": "Hackesan",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Road_network_inside_University_of_Benin_Teaching_Hospital,_Nigeria.jpg"
-  }
- },
- "BGR": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
-  "image": {
-   "fichier": "/zones/bgr.jpg",
-   "titre": "LZ-PLO, Tegel Airport, Berlin (IMG 8949).jpg",
-   "auteur": "Matti Blume",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:LZ-PLO,_Tegel_Airport,_Berlin_(IMG_8949).jpg"
-  }
- },
- "BHS": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/bhs.jpg",
-   "titre": "Downtown Nassau - 2025 - Princess Margaret Hospital (5).jpg",
-   "auteur": "Bluerasberry",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Downtown_Nassau_-_2025_-_Princess_Margaret_Hospital_(5).jpg"
-  }
- },
- "BIH": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
-  "image": {
-   "fichier": "/zones/bih.jpg",
-   "titre": "USAFE, Bosnia, Herzegovina build partnerships through force development (6106622).jpg",
-   "auteur": "U.S. Air Force photo by Airman 1st Class Branden Rae",
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:USAFE,_Bosnia,_Herzegovina_build_partnerships_through_force_development_(6106622).jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
+ },
+ "BGR": {
+  "nom": "Moustique tigre",
+  "image": {
+   "fichier": "/zones/bgr.jpg",
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
+ },
+ "BHS": {
+  "nom": "Veuve noire",
+  "image": {
+   "fichier": "/zones/bhs.jpg",
+   "titre": "Latrodectus mactans male.jpg",
+   "auteur": "Francisco Farriols Sarabia",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Latrodectus_mactans_male.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Araignée au venin neurotoxique, rarement mortelle mais très douloureuse."
+ },
+ "BIH": {
+  "nom": "Tique Ixodes ricinus",
+  "image": {
+   "fichier": "/zones/bih.jpg",
+   "titre": "Ixodes ricinus on dry grass.jpg",
+   "auteur": "W.alter",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ixodes_ricinus_on_dry_grass.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la maladie de Lyme et l'encéphalite à tiques."
  },
  "BLR": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Ours brun",
   "image": {
    "fichier": "/zones/blr.jpg",
-   "titre": "Former Basilian monastery and 2nd hospital (Minsk).jpg",
-   "auteur": "Homoatrox",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Former_Basilian_monastery_and_2nd_hospital_(Minsk).jpg"
-  }
+   "titre": "Eurasian brown bear (Ursus arctos arctos) female 1.jpg",
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
  },
  "BLZ": {
   "nom": "Submersion marine",
@@ -230,52 +236,65 @@
   }
  },
  "BRN": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/brn.jpg",
-   "titre": "Raja Isteri Pengiran Anak Saleha Hospital old sections.jpg",
-   "auteur": "Pangalau",
+   "titre": "Flooding in Belait, Brunei - 2026 - 05.jpg",
+   "auteur": "Yu Chu Chin",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Raja_Isteri_Pengiran_Anak_Saleha_Hospital_old_sections.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Flooding_in_Belait,_Brunei_-_2026_-_05.jpg"
+  },
+  "categorie": "naturel"
  },
  "BTN": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/btn.jpg",
-   "titre": "Regional Referral Hospital Mongar Bhutan.jpg",
-   "auteur": "Christopher J. Fynn",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Regional_Referral_Hospital_Mongar_Bhutan.jpg"
-  }
- },
- "CAF": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/caf.jpg",
-   "titre": "KIMG0480 01.jpg",
-   "auteur": "Imoini22",
+   "titre": "Landscape of Bhutan 01.jpg",
+   "auteur": "Bernard Gagnon",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:KIMG0480_01.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Bhutan_01.jpg"
   }
+ },
+ "BWA": {
+  "nom": "Hippopotame",
+  "image": {
+   "fichier": "/zones/bwa.jpg",
+   "titre": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 82.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Très territorial, l'un des grands animaux les plus meurtriers d'Afrique."
+ },
+ "CAF": {
+  "nom": "Anophèle (A. gambiae)",
+  "image": {
+   "fichier": "/zones/caf.jpg",
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
  },
  "CAN": {
   "nom": "Tique à pattes noires",
-  "categorie": "faune",
   "image": {
    "fichier": "/zones/can.jpg",
-   "titre": "Zhnyborody-yaschirka-7634.jpg",
-   "auteur": "Микола Василечко",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Zhnyborody-yaschirka-7634.jpg"
+   "titre": "Deer tick Ixodes scapularis.jpg",
+   "auteur": "US federal government Center for Disease Control (CDC)",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Deer_tick_Ixodes_scapularis.jpg"
   },
+  "categorie": "faune",
   "pourquoi": "Principal vecteur de la maladie de Lyme en Amérique du Nord."
  },
  "CHE": {
@@ -293,51 +312,53 @@
  },
  "CHL": {
   "nom": "Séismes",
-  "categorie": "naturel",
   "image": {
    "fichier": "/zones/chl.jpg",
-   "titre": "2010 Chile earthquake - Damage in Palace of La Moneda.jpg",
-   "auteur": "Ministerio Secretaria General de Gobierno",
+   "titre": "2010 Chile earthquake - Building destroyed in Concepción.jpg",
+   "auteur": "Claudio Núñez",
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:2010_Chile_earthquake_-_Damage_in_Palace_of_La_Moneda.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:2010_Chile_earthquake_-_Building_destroyed_in_Concepci%C3%B3n.jpg"
+  },
+  "categorie": "naturel"
  },
  "CHN": {
   "nom": "Crues et inondations",
-  "categorie": "naturel",
   "image": {
    "fichier": "/zones/chn.jpg",
-   "titre": "Flood monument, Harbin 6.jpg",
-   "auteur": "EditQ",
+   "titre": "SEPTEMBER 8 2023 FLOOD IN SHENZHEN, CHINA.jpg",
+   "auteur": "Dinkun Chen",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Flood_monument,_Harbin_6.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:SEPTEMBER_8_2023_FLOOD_IN_SHENZHEN,_CHINA.jpg"
+  },
+  "categorie": "naturel"
  },
  "CIV": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. gambiae)",
   "image": {
    "fichier": "/zones/civ.jpg",
-   "titre": "DCMI 101119.jpg",
-   "auteur": "Maros1270",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:DCMI_101119.jpg"
-  }
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
  },
  "COG": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Mouche tsé-tsé",
   "image": {
    "fichier": "/zones/cog.jpg",
-   "titre": "QIP pont Kamagema a Panzi and Dr Denis Mukwege in Bukavu.jpg",
-   "auteur": "MONUSCO Photos",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:QIP_pont_Kamagema_a_Panzi_and_Dr_Denis_Mukwege_in_Bukavu.jpg"
-  }
+   "titre": "Glossina-morsitans.jpg",
+   "auteur": "Alan R Walker",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Glossina-morsitans.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la maladie du sommeil (trypanosomiase africaine)."
  },
  "CRI": {
   "nom": "Séismes",
@@ -363,29 +384,43 @@
    "page": "https://commons.wikimedia.org/wiki/File:Destruction_of_Julia_sugar_mill_(Diario_de_la_Marina,_October_24,_1926)_1.jpg"
   }
  },
+ "CYN": {
+  "nom": "Moustique tigre",
+  "image": {
+   "fichier": "/zones/cyn.jpg",
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
+ },
  "CYP": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Moustique tigre",
   "image": {
    "fichier": "/zones/cyp.jpg",
-   "titre": "Air Tractor AT-802 fire-fighting aircraft of the Cyprus National Guard.jpg",
-   "auteur": "Stelios P.cy",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Air_Tractor_AT-802_fire-fighting_aircraft_of_the_Cyprus_National_Guard.jpg"
-  }
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "CZE": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/cze.jpg",
-   "titre": "Saab JAS-39 Gripen of the Czech Air Force taking off from AFB Čáslav.jpg",
-   "auteur": "Milan Nykodym from Kutna Hora, Czech Republic",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Saab_JAS-39_Gripen_of_the_Czech_Air_Force_taking_off_from_AFB_%C4%8C%C3%A1slav.jpg"
-  }
+   "titre": "Flood embankment (backview) during September 2024 floods, Kampa, Prague, Czechia.jpg",
+   "auteur": "Martin Tauchman",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Flood_embankment_(backview)_during_September_2024_floods,_Kampa,_Prague,_Czechia.jpg"
+  },
+  "categorie": "naturel"
  },
  "DEU": {
   "nom": "Submersion marine",
@@ -400,28 +435,29 @@
   }
  },
  "DJI": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Conflits",
   "image": {
    "fichier": "/zones/dji.jpg",
-   "titre": "Hopital militaire de Djibouti - panoramio.jpg",
-   "auteur": "Abass Chirdon",
-   "licence": "CC BY 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hopital_militaire_de_Djibouti_-_panoramio.jpg"
-  }
+   "titre": "Camp Personnel Help Distribute Shoes to Refugees in Djibouti DVIDS258265.jpg",
+   "auteur": "Petty Officer 2nd Class Joshua Bruns",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Camp_Personnel_Help_Distribute_Shoes_to_Refugees_in_Djibouti_DVIDS258265.jpg"
+  },
+  "categorie": "global"
  },
  "DNK": {
-  "nom": "Submersion marine",
-  "categorie": "naturel",
+  "nom": "Tique Ixodes ricinus",
   "image": {
    "fichier": "/zones/dnk.jpg",
-   "titre": "Despite previous and Field surveys - Guerra et al - Sociedade Botânica do Brasil - 001.jpg",
-   "auteur": "Guerra, Gabriel Costa; Silva, Renato Silva da; Roque, Nádia (authors of the source article; individual figure creator no",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Despite_previous_and_Field_surveys_-_Guerra_et_al_-_Sociedade_Bot%C3%A2nica_do_Brasil_-_001.jpg"
-  }
+   "titre": "Ixodes ricinus on dry grass.jpg",
+   "auteur": "W.alter",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ixodes_ricinus_on_dry_grass.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la maladie de Lyme et l'encéphalite à tiques."
  },
  "DOM": {
   "nom": "Cyclones tropicaux",
@@ -449,39 +485,38 @@
   "pourquoi": "Transmet la leishmaniose cutanée."
  },
  "ECU": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/ecu.jpg",
-   "titre": "Cementerio, Tulcán, Ecuador, 2015-07-21, DD 44.JPG",
-   "auteur": "Diego Delso",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Cementerio,_Tulc%C3%A1n,_Ecuador,_2015-07-21,_DD_44.JPG"
-  }
+   "titre": "Napo River in Ecuador and Peru.jpg",
+   "auteur": "NASA/JPL-Caltech",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Napo_River_in_Ecuador_and_Peru.jpg"
+  },
+  "categorie": "naturel"
  },
  "EGY": {
   "nom": "Pollution de l'air",
-  "categorie": "environnement",
   "image": {
    "fichier": "/zones/egy.jpg",
-   "titre": "Balloon over Luxor - Egypt denoised.jpg",
-   "auteur": "Balloon_over_Luxor_-_Egypt.jpg: Marcosleal\nderivative work: Pro2 (talk)",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt_denoised.jpg"
-  }
- },
- "ERI": {
-  "nom": "Eau insalubre",
-  "categorie": "environnement",
-  "image": {
-   "fichier": "/zones/eri.jpg",
-   "titre": "Mandaeans of Iraq 25b - Triple baptism of polluted priest.jpg",
-   "auteur": "Unknown photographer",
+   "titre": "ISS030-E-5331 - View of Egypt.jpg",
+   "auteur": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Mandaeans_of_Iraq_25b_-_Triple_baptism_of_polluted_priest.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:ISS030-E-5331_-_View_of_Egypt.jpg"
+  },
+  "categorie": "environnement"
+ },
+ "ERI": {
+  "nom": "Paysage du pays",
+  "image": {
+   "fichier": "/zones/eri.jpg",
+   "titre": "ADI village in northwest Eritrea.jpg",
+   "auteur": "SBereket",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:ADI_village_in_northwest_Eritrea.jpg"
   }
  },
  "ESP": {
@@ -535,29 +570,41 @@
    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_Suva_MatthiasSuessen-8565.jpg"
   }
  },
- "FRA": {
-  "nom": "Crues et inondations",
-  "categorie": "naturel",
+ "FLK": {
+  "nom": "Paysage du pays",
   "image": {
-   "fichier": "/zones/fra.jpg",
-   "titre": "Red Dragon scuplture during River Lee flooding, October 2023.jpg",
-   "auteur": "Podstawko",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Dragon_scuplture_during_River_Lee_flooding,_October_2023.jpg"
-  }
- },
- "GAB": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/gab.jpg",
-   "titre": "Albert Schweitzer Museum (46282656671).jpg",
-   "auteur": "David Stanley from Nanaimo, Canada",
+   "fichier": "/zones/flk.jpg",
+   "titre": "Landscape Falkland Islands.jpg",
+   "auteur": "amanderson2",
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Albert_Schweitzer_Museum_(46282656671).jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Landscape_Falkland_Islands.jpg"
   }
+ },
+ "FRA": {
+  "nom": "Crues et inondations",
+  "image": {
+   "fichier": "/zones/fra.jpg",
+   "titre": "Flood, 15 quai Anatole-France, Paris June 2016.jpg",
+   "auteur": "Guilhem Vellut from Paris, France",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Flood,_15_quai_Anatole-France,_Paris_June_2016.jpg"
+  },
+  "categorie": "naturel"
+ },
+ "GAB": {
+  "nom": "Moustique tigre",
+  "image": {
+   "fichier": "/zones/gab.jpg",
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "GBR": {
   "nom": "Submersion marine",
@@ -573,64 +620,67 @@
  },
  "GEO": {
   "nom": "Ours brun",
-  "categorie": "faune",
   "image": {
    "fichier": "/zones/geo.jpg",
-   "titre": "Ursus Arctos (Brown Bear).jpg",
-   "auteur": "rugbyxm",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Ursus_Arctos_(Brown_Bear).jpg"
+   "titre": "Eurasian brown bear (Ursus arctos arctos) female 1.jpg",
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"
   },
+  "categorie": "faune",
   "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
  },
  "GHA": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Paludisme",
   "image": {
    "fichier": "/zones/gha.jpg",
-   "titre": "The greater Accra regional hospital in Ghana.jpg",
-   "auteur": "Sir Amugi",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:The_greater_Accra_regional_hospital_in_Ghana.jpg"
-  }
+   "titre": "A Ghanaian boy peeks out of the window with his new mosquito net in the background (8405073133).jpg",
+   "auteur": "DFID - UK Department for International Development",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Ghanaian_boy_peeks_out_of_the_window_with_his_new_mosquito_net_in_the_background_(8405073133).jpg"
+  },
+  "categorie": "sanitaire"
  },
  "GMB": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Hippopotame",
   "image": {
    "fichier": "/zones/gmb.jpg",
-   "titre": "Gambia Banjul 0020.jpg",
-   "auteur": "Atamari",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Gambia_Banjul_0020.jpg"
-  }
+   "titre": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 82.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Très territorial, l'un des grands animaux les plus meurtriers d'Afrique."
  },
  "GNB": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Hippopotame",
   "image": {
    "fichier": "/zones/gnb.jpg",
-   "titre": "Hospital Nacional Simao Mendes, Bissau, VOA.jpg",
-   "auteur": "Ana Guedes / VOA",
-   "licence": "Public domain",
-   "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Hospital_Nacional_Simao_Mendes,_Bissau,_VOA.jpg"
-  }
+   "titre": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 82.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Très territorial, l'un des grands animaux les plus meurtriers d'Afrique."
  },
  "GNQ": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. gambiae)",
   "image": {
    "fichier": "/zones/gnq.jpg",
-   "titre": "La Paz (Bata).jpg",
-   "auteur": "Mehlauge",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:La_Paz_(Bata).jpg"
-  }
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
  },
  "GRC": {
   "nom": "Moustique tigre",
@@ -646,15 +696,14 @@
   "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "GRL": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/grl.jpg",
-   "titre": "Zhengzhou Greenland Central Plaza in fog.jpg",
-   "auteur": "Windmemories",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Zhengzhou_Greenland_Central_Plaza_in_fog.jpg"
+   "titre": "Landscape near Kangerlussulaq, Greenland - panoramio.jpg",
+   "auteur": "Petr Kraumann",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Landscape_near_Kangerlussulaq,_Greenland_-_panoramio.jpg"
   }
  },
  "GTM": {
@@ -670,28 +719,29 @@
   }
  },
  "GUY": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Submersion marine",
   "image": {
    "fichier": "/zones/guy.jpg",
-   "titre": "US Navy 070924-N-8704K-065 Samuel Hinds, prime minister of Guyana, speaks at an opening ceremony for the Georgetown Public Hospital.jpg",
-   "auteur": "U.S. Navy photo by Mass Communication Specialist 2nd Class Joshua Karsten",
+   "titre": "Flooding in Guyana (15995).jpg",
+   "auteur": "NASA image created by Jesse Allen, Earth Observatory, using data obtained from the Goddard Earth Sciences DAAC.",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070924-N-8704K-065_Samuel_Hinds,_prime_minister_of_Guyana,_speaks_at_an_opening_ceremony_for_the_Georgetown_Public_Hospital.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Flooding_in_Guyana_(15995).jpg"
+  },
+  "categorie": "naturel"
  },
  "HND": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Fer-de-lance",
   "image": {
    "fichier": "/zones/hnd.jpg",
-   "titre": "JTF-Bravo responds for Venezuela disaster relief (9775543).jpg",
-   "auteur": "U.S. Air Force photo by Capt. Denise Guiao-Corpuz",
-   "licence": "Public domain",
-   "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:JTF-Bravo_responds_for_Venezuela_disaster_relief_(9775543).jpg"
-  }
+   "titre": "Bothrops asper - Tortuguero1.jpg",
+   "auteur": "caspar s",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bothrops_asper_-_Tortuguero1.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principale cause de morsures graves en Amérique centrale et au nord de l'Amérique du Sud."
  },
  "HRV": {
   "nom": "Tique Ixodes ricinus",
@@ -707,16 +757,17 @@
   "pourquoi": "Transmet la maladie de Lyme et l'encéphalite à tiques."
  },
  "HUN": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Moustique tigre",
   "image": {
    "fichier": "/zones/hun.jpg",
-   "titre": "Bajcsy-Zsilinszky Kórház.jpg",
-   "auteur": "Czimmy at Hungarian Wikipedia",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Bajcsy-Zsilinszky_K%C3%B3rh%C3%A1z.jpg"
-  }
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "IRL": {
   "nom": "Submersion marine",
@@ -731,16 +782,16 @@
   }
  },
  "IRN": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/irn.jpg",
-   "titre": "Mausoleo de Emir Ali, Shiraz, Irán, 2016-09-24, DD 21-23 HDR.jpg",
-   "auteur": "Diego Delso",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Emir_Ali,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_21-23_HDR.jpg"
-  }
+   "titre": "Flooding in Iran (MODIS 2020-01-21).jpg",
+   "auteur": "MODIS Land Rapid Response Team, NASA GSFC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Flooding_in_Iran_(MODIS_2020-01-21).jpg"
+  },
+  "categorie": "naturel"
  },
  "IRQ": {
   "nom": "Crues et inondations",
@@ -756,7 +807,6 @@
  },
  "ISL": {
   "nom": "Submersion marine",
-  "categorie": "naturel",
   "image": {
    "fichier": "/zones/isl.jpg",
    "titre": "Satellite image of Iceland in September.jpeg",
@@ -764,18 +814,18 @@
    "licence": "Public domain",
    "licenceUrl": null,
    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Iceland_in_September.jpeg"
-  }
+  },
+  "categorie": "naturel"
  },
  "ISR": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/isr.jpg",
-   "titre": "1999 Athens earthquake relief by IDF (11047319393).jpg",
-   "auteur": "IDF Spokesperson's Unit photographer",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:1999_Athens_earthquake_relief_by_IDF_(11047319393).jpg"
+   "titre": "Israel-2013-Aerial 00-Negev-Makhtesh Ramon.jpg",
+   "auteur": "Godot13",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_00-Negev-Makhtesh_Ramon.jpg"
   }
  },
  "ITA": {
@@ -792,28 +842,28 @@
   "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "JAM": {
-  "nom": "Cyclones tropicaux",
-  "categorie": "naturel",
+  "nom": "Séismes",
   "image": {
    "fichier": "/zones/jam.jpg",
-   "titre": "MTA Union Tpke 168 St 13.jpg",
-   "auteur": "Tdorante10",
+   "titre": "Port Royal Jamaica.JPG",
+   "auteur": "Raychristofer",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:MTA_Union_Tpke_168_St_13.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Port_Royal_Jamaica.JPG"
+  },
+  "categorie": "naturel"
  },
  "JOR": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Conflits",
   "image": {
    "fichier": "/zones/jor.jpg",
-   "titre": "Jordan Hospital.jpg",
-   "auteur": "Cybjorg",
-   "licence": "CC BY 2.5",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
-   "page": "https://commons.wikimedia.org/wiki/File:Jordan_Hospital.jpg"
-  }
+   "titre": "Zaatari Refugee Camp, Jordan by Planet Labs.jpg",
+   "auteur": "Planet Labs, Inc.",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Zaatari_Refugee_Camp,_Jordan_by_Planet_Labs.jpg"
+  },
+  "categorie": "global"
  },
  "JPN": {
   "nom": "Tsunamis",
@@ -853,28 +903,27 @@
   "pourquoi": "Très territorial, l'un des grands animaux les plus meurtriers d'Afrique."
  },
  "KGZ": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/kgz.jpg",
-   "titre": "Kyrgyzstan (36171025581).jpg",
-   "auteur": "Thomas Depenbusch (Depi) from Cologne, Germany",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_(36171025581).jpg"
+   "titre": "Tian Shan in Kyrgyzstan 02.jpg",
+   "auteur": "Bgag",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Tian_Shan_in_Kyrgyzstan_02.jpg"
   }
  },
  "KHM": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/khm.jpg",
-   "titre": "Cambodia-China Friendship Preah Kossamak Hospital.jpg",
-   "auteur": "Kiensvay",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Cambodia-China_Friendship_Preah_Kossamak_Hospital.jpg"
-  }
+   "titre": "After the Flooding - Kampot - Cambodia - 05 (48520379477).jpg",
+   "auteur": "Adam Jones from Kelowna, BC, Canada",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:After_the_Flooding_-_Kampot_-_Cambodia_-_05_(48520379477).jpg"
+  },
+  "categorie": "naturel"
  },
  "KOR": {
   "nom": "Cyclones tropicaux",
@@ -902,40 +951,40 @@
   "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "KWT": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/kwt.jpg",
-   "titre": "15-233-Earth-GlobalAirQuality-2014NitrogenDioxideLevels-20151214.jpg",
-   "auteur": "NASA",
+   "titre": "Iraq, Iran, Kuwait, and the Persian Gulf (MODIS 2019-05-18).jpg",
+   "auteur": "MODIS Land Rapid Response Team, NASA GSFC",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:15-233-Earth-GlobalAirQuality-2014NitrogenDioxideLevels-20151214.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Iraq,_Iran,_Kuwait,_and_the_Persian_Gulf_(MODIS_2019-05-18).jpg"
+  },
+  "categorie": "naturel"
  },
  "LAO": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/lao.jpg",
-   "titre": "Row of five red wooden bungalows on stilts with terraces and steep roofs Otherside guesthouse Vang Vieng Laos.jpg",
+   "titre": "Flooded building and tree trunk in the muddy water of the Mekong in Si Phan Don, Laos, September 2019.jpg",
    "auteur": "Basile Morin",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Row_of_five_red_wooden_bungalows_on_stilts_with_terraces_and_steep_roofs_Otherside_guesthouse_Vang_Vieng_Laos.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don,_Laos,_September_2019.jpg"
+  },
+  "categorie": "naturel"
  },
  "LBN": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Conflits",
   "image": {
    "fichier": "/zones/lbn.jpg",
-   "titre": "St Claire Hospital Mt Lebanon jeh.JPG",
-   "auteur": "Jim.henderson",
-   "licence": "Public domain",
-   "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:St_Claire_Hospital_Mt_Lebanon_jeh.JPG"
-  }
+   "titre": "A Palestinian refugee Camp near Tyre, Lebanon (FL45931128).jpg",
+   "auteur": "Dan Hadani",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Palestinian_refugee_Camp_near_Tyre,_Lebanon_(FL45931128).jpg"
+  },
+  "categorie": "global"
  },
  "LBY": {
   "nom": "Crises humanitaires",
@@ -951,16 +1000,27 @@
  },
  "LKA": {
   "nom": "Crocodile marin",
-  "categorie": "faune",
   "image": {
    "fichier": "/zones/lka.jpg",
-   "titre": "Painted Stork (Mycteria leucocephala), Saltwater & Marsh Crocodiles (Crocodylus porosus & Crocodylus palustris).jpg",
-   "auteur": "Senaka Silva",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Painted_Stork_(Mycteria_leucocephala),_Saltwater_%26_Marsh_Crocodiles_(Crocodylus_porosus_%26_Crocodylus_palustris).jpg"
+   "titre": "Crocodylus porosus - Wilhelma.jpg",
+   "auteur": "H. Zell",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_porosus_-_Wilhelma.jpg"
   },
+  "categorie": "faune",
   "pourquoi": "Le plus grand reptile du monde, présent en eau douce comme en mer."
+ },
+ "LSO": {
+  "nom": "Paysage du pays",
+  "image": {
+   "fichier": "/zones/lso.jpg",
+   "titre": "Lesotho Landscape.jpg",
+   "auteur": "Woodyshonet",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lesotho_Landscape.jpg"
+  }
  },
  "LTU": {
   "nom": "Crues et inondations",
@@ -1013,28 +1073,30 @@
   "pourquoi": "Transmet la leishmaniose cutanée."
  },
  "MDA": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Phlébotome",
   "image": {
    "fichier": "/zones/mda.jpg",
-   "titre": "Sectorul Botanica, Chisinau, Moldova - panoramio (49).jpg",
-   "auteur": "Alexander Murvanidze",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Sectorul_Botanica,_Chisinau,_Moldova_-_panoramio_(49).jpg"
-  }
- },
- "MKD": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/mkd.jpg",
-   "titre": "NAVFAC EURAFCENT Assists in OHDACA in North Macedonia (6431017).jpg",
-   "auteur": "U.S. State Department photo by Petty Officer 2nd Class Brianna Green",
+   "titre": "Phlebotomus pappatasi bloodmeal continue2.jpg",
+   "auteur": "Content provider: CDC/ Frank Collins",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:NAVFAC_EURAFCENT_Assists_in_OHDACA_in_North_Macedonia_(6431017).jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Phlebotomus_pappatasi_bloodmeal_continue2.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la leishmaniose cutanée."
+ },
+ "MKD": {
+  "nom": "Moustique tigre",
+  "image": {
+   "fichier": "/zones/mkd.jpg",
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "MMR": {
   "nom": "Crues et inondations",
@@ -1049,16 +1111,17 @@
   }
  },
  "MNE": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Moustique tigre",
   "image": {
    "fichier": "/zones/mne.jpg",
-   "titre": "4O-AOA Embraer ERJ-195 Air Montenegro Istanbul IST 11-5-23.jpg",
-   "auteur": "Colin Cooke Photo",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:4O-AOA_Embraer_ERJ-195_Air_Montenegro_Istanbul_IST_11-5-23.jpg"
-  }
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "MNG": {
   "nom": "Pollution de l'air",
@@ -1073,16 +1136,16 @@
   }
  },
  "MRT": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Sécheresse",
   "image": {
    "fichier": "/zones/mrt.jpg",
-   "titre": "Military students from Mauritania, Burkina Faso, Mali and Senegal conduct a training scenario and meet safety and security objectives during an air operations center class Sept 140902-F-FV908-014.jpg",
-   "auteur": "MSgt Brian Boisvert",
+   "titre": "Morocco and Mauritania (MODIS 2020-12-17).jpg",
+   "auteur": "MODIS Land Rapid Response Team, NASA GSFC",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Military_students_from_Mauritania,_Burkina_Faso,_Mali_and_Senegal_conduct_a_training_scenario_and_meet_safety_and_security_objectives_during_an_air_operations_center_class_Sept_140902-F-FV908-014.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Morocco_and_Mauritania_(MODIS_2020-12-17).jpg"
+  },
+  "categorie": "naturel"
  },
  "MWI": {
   "nom": "Paludisme",
@@ -1097,28 +1160,43 @@
   }
  },
  "MYS": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crocodile marin",
   "image": {
    "fichier": "/zones/mys.jpg",
-   "titre": "Pusat Perubatan UKM Bangi - panoramio.jpg",
-   "auteur": "penduga_aruz",
-   "licence": "CC BY 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pusat_Perubatan_UKM_Bangi_-_panoramio.jpg"
-  }
- },
- "NCL": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
-  "image": {
-   "fichier": "/zones/ncl.jpg",
-   "titre": "Landing Wanaham Lifou New Caledonia Air Caledonie.jpg",
-   "auteur": "Pilettes",
+   "titre": "Crocodylus porosus - Wilhelma.jpg",
+   "auteur": "H. Zell",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Landing_Wanaham_Lifou_New_Caledonia_Air_Caledonie.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_porosus_-_Wilhelma.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Le plus grand reptile du monde, présent en eau douce comme en mer."
+ },
+ "NAM": {
+  "nom": "Crocodile du Nil",
+  "image": {
+   "fichier": "/zones/nam.jpg",
+   "titre": "Cocodrilo del Nilo (Crocodylus niloticus), parque nacional de Chobe, Botsuana, 2018-07-28, DD 86.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocodrilo_del_Nilo_(Crocodylus_niloticus),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_86.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Attaque régulièrement les personnes au bord des fleuves et des lacs."
+ },
+ "NCL": {
+  "nom": "Grand requin blanc",
+  "image": {
+   "fichier": "/zones/ncl.jpg",
+   "titre": "Great White Shark (Carcharodon carcharias) (32872319266).jpg",
+   "auteur": "Bernard DUPONT from FRANCE",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_White_Shark_(Carcharodon_carcharias)_(32872319266).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Responsable du plus grand nombre d'attaques graves de requins sur l'homme."
  },
  "NIC": {
   "nom": "Séismes",
@@ -1133,16 +1211,16 @@
   }
  },
  "NLD": {
-  "nom": "Submersion marine",
-  "categorie": "naturel",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/nld.jpg",
-   "titre": "Amsterdam, Netherlands (33653045503).jpg",
-   "auteur": "European Space Agency",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Netherlands_(33653045503).jpg"
-  }
+   "titre": "Netherlands. Viewed from a U.S. Army helicopter, gives a hint of the tremendous damage damage wrought by the flood - NARA - 541705.jpg",
+   "auteur": "Unknown authorUnknown author or not provided",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Netherlands._Viewed_from_a_U.S._Army_helicopter,_gives_a_hint_of_the_tremendous_damage_damage_wrought_by_the_flood_-_NARA_-_541705.jpg"
+  },
+  "categorie": "naturel"
  },
  "NOR": {
   "nom": "Ours brun",
@@ -1158,63 +1236,63 @@
   "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
  },
  "NPL": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Eau insalubre",
   "image": {
    "fichier": "/zones/npl.jpg",
-   "titre": "Kathmandu Valley panoramic view from Shivapuri hills under haze.jpg",
-   "auteur": "Krishna k. sahh",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Kathmandu_Valley_panoramic_view_from_Shivapuri_hills_under_haze.jpg"
-  }
+   "titre": "BLMERS -GIVINGBACK- Earthquake Relief in Nepal (23181407020).jpg",
+   "auteur": "mypubliclands",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:BLMERS_-GIVINGBACK-_Earthquake_Relief_in_Nepal_(23181407020).jpg"
+  },
+  "categorie": "environnement"
  },
  "NZL": {
   "nom": "Séismes",
-  "categorie": "naturel",
   "image": {
    "fichier": "/zones/nzl.jpg",
-   "titre": "Christchurch Art Gallery, Christchurch, New Zealand.jpg",
+   "titre": "Cathedral of the Blessed Sacrament, Christchurch, New Zealand.jpg",
    "auteur": "Michal Klajban",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Christchurch_Art_Gallery,_Christchurch,_New_Zealand.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Blessed_Sacrament,_Christchurch,_New_Zealand.jpg"
+  },
+  "categorie": "naturel"
  },
  "OMN": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Échide carénée",
   "image": {
    "fichier": "/zones/omn.jpg",
-   "titre": "Oman Air Boeing 787-8 (A4O-SB) at Frankfurt Airport.jpg",
-   "auteur": "tjdarmstadt",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Oman_Air_Boeing_787-8_(A4O-SB)_at_Frankfurt_Airport.jpg"
-  }
- },
- "PAN": {
-  "nom": "Tsunamis",
-  "categorie": "naturel",
-  "image": {
-   "fichier": "/zones/pan.jpg",
-   "titre": "Iglesia y Convento de las Monjas de la Concepción...-.jpg",
-   "auteur": "Joseph vasquez alen",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Iglesia_y_Convento_de_las_Monjas_de_la_Concepci%C3%B3n...-.jpg"
-  }
- },
- "PNG": {
-  "nom": "Crises humanitaires",
-  "categorie": "global",
-  "image": {
-   "fichier": "/zones/png.jpg",
-   "titre": "World refugee day 2024 bidibidi refugee settlement zone one.jpg",
-   "auteur": "Adige malona",
+   "titre": "Echis carinatus carinatus 78441611.jpg",
+   "auteur": "Hopeland",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:World_refugee_day_2024_bidibidi_refugee_settlement_zone_one.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Echis_carinatus_carinatus_78441611.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Petite vipère très agressive, l'une des premières causes de morsures mortelles en Asie du Sud."
+ },
+ "PAN": {
+  "nom": "Séismes",
+  "image": {
+   "fichier": "/zones/pan.jpg",
+   "titre": "U S and Panama earthquake relief efforts in Veraguas and Herrera Province (10009777).jpg",
+   "auteur": "U.S. Army photo by Sgt. Jabari Middleton",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:U_S_and_Panama_earthquake_relief_efforts_in_Veraguas_and_Herrera_Province_(10009777).jpg"
+  },
+  "categorie": "naturel"
+ },
+ "PNG": {
+  "nom": "Paysage du pays",
+  "image": {
+   "fichier": "/zones/png.jpg",
+   "titre": "(Landscape of beach, Papua New Guinea) - DPLA - 5f908ac01524e2d59e17f05e87da15a3.jpg",
+   "auteur": "Carlquist, Sherwin John, 1930-2021",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:(Landscape_of_beach,_Papua_New_Guinea)_-_DPLA_-_5f908ac01524e2d59e17f05e87da15a3.jpg"
   }
  },
  "POL": {
@@ -1230,52 +1308,53 @@
   }
  },
  "PRI": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Moustique Aedes aegypti",
   "image": {
    "fichier": "/zones/pri.jpg",
-   "titre": "C-130E 156th AW at Puerto Rico 2004.jpg",
-   "auteur": "U.S. Air Force photo by Staff Sgt. Jim Greenhill",
+   "titre": "Aedes aegypti biting human.jpg",
+   "auteur": "Original author: US Department of Agriculture; then denoised rescaled, enhanced with adaptive denoising filters and mini",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:C-130E_156th_AW_at_Puerto_Rico_2004.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_biting_human.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue, le Zika, le chikungunya et la fièvre jaune."
  },
  "PRK": {
-  "nom": "Crues et inondations",
-  "categorie": "naturel",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/prk.jpg",
-   "titre": "Münster, Aasee, Restaurants -- 2019 -- 3464-8.jpg",
-   "auteur": "Dietmar Rabich",
+   "titre": "Landscape Pyongyang-Nampo–Unchon - 07 - North korean boat.jpg",
+   "auteur": "Jan Engelhardt",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Aasee,_Restaurants_--_2019_--_3464-8.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Landscape_Pyongyang-Nampo%E2%80%93Unchon_-_07_-_North_korean_boat.jpg"
   }
  },
  "PRT": {
-  "nom": "Eau insalubre",
-  "categorie": "environnement",
+  "nom": "Moustique tigre",
   "image": {
    "fichier": "/zones/prt.jpg",
-   "titre": "منظره‌ای از شهر مشهد.jpg",
-   "auteur": "Danial Esmaeilian",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%B8%D8%B1%D9%87%E2%80%8C%D8%A7%DB%8C_%D8%A7%D8%B2_%D8%B4%D9%87%D8%B1_%D9%85%D8%B4%D9%87%D8%AF.jpg"
-  }
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "PRY": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Sécheresse",
   "image": {
    "fichier": "/zones/pry.jpg",
-   "titre": "Hospital de Clínicas de Asunción.jpg",
-   "auteur": "FF MM",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hospital_de_Cl%C3%ADnicas_de_Asunci%C3%B3n.jpg"
-  }
+   "titre": "ParaguayChacoBorealdryseason.JPG",
+   "auteur": "Peer V",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:ParaguayChacoBorealdryseason.JPG"
+  },
+  "categorie": "naturel"
  },
  "PSX": {
   "nom": "Crises humanitaires",
@@ -1290,16 +1369,17 @@
   }
  },
  "QAT": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Moustique Aedes aegypti",
   "image": {
    "fichier": "/zones/qat.jpg",
-   "titre": "Mirage F1 Qatar.jpg",
-   "auteur": "Staff Sgt. Lee F. Corkran",
+   "titre": "Aedes aegypti biting human.jpg",
+   "auteur": "Original author: US Department of Agriculture; then denoised rescaled, enhanced with adaptive denoising filters and mini",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Mirage_F1_Qatar.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_biting_human.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue, le Zika, le chikungunya et la fièvre jaune."
  },
  "ROU": {
   "nom": "Ours brun",
@@ -1327,16 +1407,17 @@
   }
  },
  "RWA": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. gambiae)",
   "image": {
    "fichier": "/zones/rwa.jpg",
-   "titre": "Torrential Rains in Masaka.jpg",
-   "auteur": "Stevenndori289",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Torrential_Rains_in_Masaka.jpg"
-  }
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
  },
  "SAH": {
   "nom": "Western Sahara",
@@ -1351,27 +1432,39 @@
   }
  },
  "SAU": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/sau.jpg",
-   "titre": "Saudi Hawks90.jpg",
-   "auteur": "Meshari Alawfi",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Saudi_Hawks90.jpg"
-  }
+   "titre": "Jeddah, Saudi Arabia by Planet Labs.jpg",
+   "auteur": "Planet Labs, Inc.",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeddah,_Saudi_Arabia_by_Planet_Labs.jpg"
+  },
+  "categorie": "naturel"
  },
  "SEN": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Paludisme",
   "image": {
    "fichier": "/zones/sen.jpg",
-   "titre": "Air Senegal Ticket, 1982 (15556342971).jpg",
-   "auteur": "John Atherton",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Air_Senegal_Ticket,_1982_(15556342971).jpg"
+   "titre": "Mosquito net distribution Senegal - Mass campaign- Universal coverage (23136384822).jpg",
+   "auteur": "President's Malaria Initiative",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Mosquito_net_distribution_Senegal_-_Mass_campaign-_Universal_coverage_(23136384822).jpg"
+  },
+  "categorie": "sanitaire"
+ },
+ "SLB": {
+  "nom": "Tsunamis",
+  "categorie": "naturel",
+  "image": {
+   "fichier": "/zones/slb.jpg",
+   "titre": "Tsunami, Solomon Islands 2007. Photo- AusAID (10731015253).jpg",
+   "auteur": "AusAID",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tsunami,_Solomon_Islands_2007._Photo-_AusAID_(10731015253).jpg"
   }
  },
  "SLV": {
@@ -1412,77 +1505,91 @@
   "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "SUR": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/sur.jpg",
-   "titre": "USAF medical personnel assist in treatment at Academic Hospital Suriname (9186830).jpg",
-   "auteur": "U.S. Air Force photo by Senior Airman Devlin Bishop",
-   "licence": "Public domain",
-   "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:USAF_medical_personnel_assist_in_treatment_at_Academic_Hospital_Suriname_(9186830).jpg"
+   "titre": "Suriname rainforest villages.jpg",
+   "auteur": "Forrestjunky",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Suriname_rainforest_villages.jpg"
   }
  },
  "SVK": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Tique Ixodes ricinus",
   "image": {
    "fichier": "/zones/svk.jpg",
-   "titre": "Slovak Beneficial Association Donora Pennsylvania mid 1970s.jpg",
-   "auteur": "Paul Gipe",
+   "titre": "Ixodes ricinus on dry grass.jpg",
+   "auteur": "W.alter",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Slovak_Beneficial_Association_Donora_Pennsylvania_mid_1970s.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Ixodes_ricinus_on_dry_grass.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la maladie de Lyme et l'encéphalite à tiques."
  },
  "SVN": {
-  "nom": "Pollution de l'air",
-  "categorie": "environnement",
+  "nom": "Ours brun",
   "image": {
    "fichier": "/zones/svn.jpg",
-   "titre": "Bled Lake Slovenia Loop Air Show Bled 2013.jpg",
-   "auteur": "Gregor Trampuš",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Bled_Lake_Slovenia_Loop_Air_Show_Bled_2013.jpg"
-  }
+   "titre": "Eurasian brown bear (Ursus arctos arctos) female 1.jpg",
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
  },
  "SWE": {
   "nom": "Ours brun",
-  "categorie": "faune",
   "image": {
    "fichier": "/zones/swe.jpg",
-   "titre": "Ursus arctos at Skansen spring 2008-9.JPG",
-   "auteur": "Leo Johannes",
-   "licence": "Public domain",
-   "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Ursus_arctos_at_Skansen_spring_2008-9.JPG"
-  },
-  "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
- },
- "SYR": {
-  "nom": "Crises humanitaires",
-  "categorie": "global",
-  "image": {
-   "fichier": "/zones/syr.jpg",
-   "titre": "Diavata refugee camp greece.jpg",
-   "auteur": "Sorneguer",
+   "titre": "Eurasian brown bear (Ursus arctos arctos) female 1.jpg",
+   "auteur": "Charles J. Sharp",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Diavata_refugee_camp_greece.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
+ },
+ "SWZ": {
+  "nom": "Crocodile du Nil",
+  "image": {
+   "fichier": "/zones/swz.jpg",
+   "titre": "Cocodrilo del Nilo (Crocodylus niloticus), parque nacional de Chobe, Botsuana, 2018-07-28, DD 86.jpg",
+   "auteur": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocodrilo_del_Nilo_(Crocodylus_niloticus),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_86.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Attaque régulièrement les personnes au bord des fleuves et des lacs."
+ },
+ "SYR": {
+  "nom": "Paysage du pays",
+  "image": {
+   "fichier": "/zones/syr.jpg",
+   "titre": "Syrian Landscape (1873) Frederic Edwin Church.jpg",
+   "auteur": "Frederic Edwin Church",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Syrian_Landscape_(1873)_Frederic_Edwin_Church.jpg"
   }
  },
  "TGO": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Anophèle (A. gambiae)",
   "image": {
    "fichier": "/zones/tgo.jpg",
-   "titre": "Hope through Health in Togo for Article 25! (15004802843).jpg",
-   "auteur": "Article 25 Flickr",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hope_through_Health_in_Togo_for_Article_25!_(15004802843).jpg"
-  }
+   "titre": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+   "auteur": "CDC / James D. Gathany",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Principal vecteur du paludisme en Afrique."
  },
  "THA": {
   "nom": "Crues et inondations",
@@ -1497,52 +1604,54 @@
   }
  },
  "TJK": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crues et inondations",
   "image": {
    "fichier": "/zones/tjk.jpg",
-   "titre": "On the road along the Panj River, Tajikistan (43250065824).jpg",
-   "auteur": "Ninara from Helsinki, Finland",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:On_the_road_along_the_Panj_River,_Tajikistan_(43250065824).jpg"
-  }
+   "titre": "Face shovel excavator during a flood in Tajikistan.jpg",
+   "auteur": "Brian Harrington Spier from Shanghai, China",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Face_shovel_excavator_during_a_flood_in_Tajikistan.jpg"
+  },
+  "categorie": "naturel"
  },
  "TKM": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Sécheresse",
   "image": {
    "fichier": "/zones/tkm.jpg",
-   "titre": "Oncology center (Tula) 02.jpg",
-   "auteur": "Пресс-служба губернатора Тульской области.",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Oncology_center_(Tula)_02.jpg"
-  }
+   "titre": "Amur Darya River in Uzbekistan and Turkmenistan (MODIS).jpg",
+   "auteur": "MODIS Land Rapid Response Team, NASA GSFC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Amur_Darya_River_in_Uzbekistan_and_Turkmenistan_(MODIS).jpg"
+  },
+  "categorie": "naturel"
  },
  "TLS": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Crocodile marin",
   "image": {
    "fichier": "/zones/tls.jpg",
-   "titre": "Dublin Methodist Hospital East Wing 1.jpg",
-   "auteur": "Sixflashphoto",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Dublin_Methodist_Hospital_East_Wing_1.jpg"
-  }
- },
- "TTO": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/tto.jpg",
-   "titre": "San Fernando Hospital Extension, San Fernando, Trinidad and Tobago.JPG",
-   "auteur": "Kalamazadkhan",
+   "titre": "Crocodylus porosus - Wilhelma.jpg",
+   "auteur": "H. Zell",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Hospital_Extension,_San_Fernando,_Trinidad_and_Tobago.JPG"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_porosus_-_Wilhelma.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Le plus grand reptile du monde, présent en eau douce comme en mer."
+ },
+ "TTO": {
+  "nom": "Moustique tigre",
+  "image": {
+   "fichier": "/zones/tto.jpg",
+   "titre": "Aedes Albopictus.jpg",
+   "auteur": "James Gathany/CDC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "TUN": {
   "nom": "Androctone (scorpion à queue épaisse)",
@@ -1583,76 +1692,88 @@
   "pourquoi": "Transmet la dengue et le chikungunya, s'installe aussi en Europe."
  },
  "TZA": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Paludisme",
   "image": {
    "fichier": "/zones/tza.jpg",
-   "titre": "Peramiho-hospital-Songea-Tanzania.jpg",
-   "auteur": "Aneth David (SLU)",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Peramiho-hospital-Songea-Tanzania.jpg"
-  }
- },
- "UKR": {
-  "nom": "Conflits",
-  "categorie": "global",
-  "image": {
-   "fichier": "/zones/ukr.jpg",
-   "titre": "Returning of Ukrainian women and children from Syrian refugee camp 03.jpg",
-   "auteur": "President of Ukraine",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Returning_of_Ukrainian_women_and_children_from_Syrian_refugee_camp_03.jpg"
-  }
- },
- "URY": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
-  "image": {
-   "fichier": "/zones/ury.jpg",
-   "titre": "Hospital Policial Uruguay - Puerta.JPG",
-   "auteur": "Ganímedes",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hospital_Policial_Uruguay_-_Puerta.JPG"
-  }
- },
- "USA": {
-  "nom": "Submersion marine",
-  "categorie": "naturel",
-  "image": {
-   "fichier": "/zones/usa.jpg",
-   "titre": "Coastal flooding, Hampton, Virginia. LOC gm69002568.jpg",
-   "auteur": "United States. Army. Corps Of Engineers",
+   "titre": "Net Distribution In Mwanza, Tanzania 2016 (31570712030).jpg",
+   "auteur": "President's Malaria Initiative",
    "licence": "Public domain",
    "licenceUrl": null,
-   "page": "https://commons.wikimedia.org/wiki/File:Coastal_flooding,_Hampton,_Virginia._LOC_gm69002568.jpg"
-  }
+   "page": "https://commons.wikimedia.org/wiki/File:Net_Distribution_In_Mwanza,_Tanzania_2016_(31570712030).jpg"
+  },
+  "categorie": "sanitaire"
+ },
+ "UKR": {
+  "nom": "Ours brun",
+  "image": {
+   "fichier": "/zones/ukr.jpg",
+   "titre": "Eurasian brown bear (Ursus arctos arctos) female 1.jpg",
+   "auteur": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg"
+  },
+  "categorie": "faune",
+  "pourquoi": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits."
+ },
+ "URY": {
+  "nom": "Crues et inondations",
+  "image": {
+   "fichier": "/zones/ury.jpg",
+   "titre": "Flooding Along the Uruguay and Ibicuí Rivers (154511 - 20250624 lrg).jpg",
+   "auteur": "Astronaut photographs ISS073-E-0248085 through ISS073-E-0248099 were acquired on June 24, 2025, with a Nikon Z9 digital ",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Flooding_Along_the_Uruguay_and_Ibicu%C3%AD_Rivers_(154511_-_20250624_lrg).jpg"
+  },
+  "categorie": "naturel"
+ },
+ "USA": {
+  "nom": "Crues et inondations",
+  "image": {
+   "fichier": "/zones/usa.jpg",
+   "titre": "Residential flood irrigation in Phoenix, Arizona, in the United States of America.jpg",
+   "auteur": "Matthew Kowal",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Residential_flood_irrigation_in_Phoenix,_Arizona,_in_the_United_States_of_America.jpg"
+  },
+  "categorie": "naturel"
  },
  "UZB": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Sécheresse",
   "image": {
    "fichier": "/zones/uzb.jpg",
-   "titre": "Tashkent, Uzbekistan (8068302530).jpg",
-   "auteur": "inga",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Tashkent,_Uzbekistan_(8068302530).jpg"
-  }
+   "titre": "Amur Darya River in Uzbekistan and Turkmenistan (MODIS).jpg",
+   "auteur": "MODIS Land Rapid Response Team, NASA GSFC",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Amur_Darya_River_in_Uzbekistan_and_Turkmenistan_(MODIS).jpg"
+  },
+  "categorie": "naturel"
  },
  "VEN": {
-  "nom": "Séismes",
-  "categorie": "naturel",
+  "nom": "Paysage du pays",
   "image": {
    "fichier": "/zones/ven.jpg",
-   "titre": "Two earthquakes leave severe damage across northern Venezuela (P-070474-00-02).jpg",
-   "auteur": "EK - GD DEFIS, EC - DG DEFIS, SPACETEC PARTNERS, Copernicus Emergency Management Service Data, CE - DG DEFIS",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Two_earthquakes_leave_severe_damage_across_northern_Venezuela_(P-070474-00-02).jpg"
+   "titre": "Backlit Margarita Island Sunset in Las Guevaras, Venezuela CaptureNX2.jpg",
+   "auteur": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Backlit_Margarita_Island_Sunset_in_Las_Guevaras,_Venezuela_CaptureNX2.jpg"
   }
+ },
+ "VUT": {
+  "nom": "Cyclones tropicaux",
+  "image": {
+   "fichier": "/zones/vut.jpg",
+   "titre": "Cyclone damage Vanuatu (28660778993).jpg",
+   "auteur": "Simon_sees from Australia",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cyclone_damage_Vanuatu_(28660778993).jpg"
+  },
+  "categorie": "naturel"
  },
  "ZAF": {
   "nom": "Hippopotame",
@@ -1680,15 +1801,15 @@
   }
  },
  "ZWE": {
-  "nom": "Risque épidémique",
-  "categorie": "sanitaire",
+  "nom": "Paludisme",
   "image": {
    "fichier": "/zones/zwe.jpg",
-   "titre": "CURE Children's Hospital of Zimbabwe.jpg",
-   "auteur": "Wheaton95",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:CURE_Children%27s_Hospital_of_Zimbabwe.jpg"
-  }
+   "titre": "Mosquito Net distribution in Mbire Zimbabwe (36273606974).jpg",
+   "auteur": "USAID in Africa",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Mosquito_Net_distribution_in_Mbire_Zimbabwe_(36273606974).jpg"
+  },
+  "categorie": "sanitaire"
  }
 }

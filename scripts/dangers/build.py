@@ -1,6 +1,5 @@
 import argparse
 import json
-import math
 import time
 import urllib.parse
 import urllib.request
@@ -14,7 +13,13 @@ INFORM_FEUILLE = "INFORM Risk 2026 (a-z)"
 GHO = "https://ghoapi.azureedge.net/api/"
 GBIF = "https://api.gbif.org/v1/"
 SEUIL_GBIF = 10
-BASES_GBIF = ["HUMAN_OBSERVATION", "OCCURRENCE", "PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "MACHINE_OBSERVATION"]
+BASES_GBIF = [
+    "HUMAN_OBSERVATION",
+    "OCCURRENCE",
+    "PRESERVED_SPECIMEN",
+    "MATERIAL_SAMPLE",
+    "MACHINE_OBSERVATION",
+]
 
 SOURCES = {
     "inform": {
@@ -22,7 +27,10 @@ SOURCES = {
         "url": "https://drmkc.jrc.ec.europa.eu/inform-index",
     },
     "oms": {"nom": "Observatoire mondial de la santé (OMS)", "url": "https://www.who.int/data/gho"},
-    "oms-fiches": {"nom": "Principaux repères de l'OMS", "url": "https://www.who.int/news-room/fact-sheets"},
+    "oms-fiches": {
+        "nom": "Principaux repères de l'OMS",
+        "url": "https://www.who.int/news-room/fact-sheets",
+    },
     "gbif": {"nom": "GBIF, observations d'espèces", "url": "https://www.gbif.org"},
 }
 
@@ -128,7 +136,9 @@ def lire_json(chemin):
 
 
 def ecrire_json(chemin, donnees, indent=None):
-    Path(chemin).write_text(json.dumps(donnees, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    Path(chemin).write_text(
+        json.dumps(donnees, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8"
+    )
 
 
 def telecharger(url, essais=5):
@@ -171,7 +181,9 @@ def lire_inform(chemin):
         iso = valeurs.get("ISO3")
         if not iso or len(str(iso)) != 3:
             continue
-        resultat[str(iso)] = {cle: nombre(v) for cle, v in valeurs.items() if cle not in ("COUNTRY", "ISO3")}
+        resultat[str(iso)] = {
+            cle: nombre(v) for cle, v in valeurs.items() if cle not in ("COUNTRY", "ISO3")
+        }
     return resultat
 
 
@@ -192,7 +204,11 @@ def gho_dernier(indicateur, filtre=None):
 
 
 def gbif_presence(latin, cle=None):
-    correspondance = {"usageKey": cle, "rank": "FIXE"} if cle else json.loads(telecharger(GBIF + "species/match?name=" + urllib.parse.quote(latin)))
+    correspondance = (
+        {"usageKey": cle, "rank": "FIXE"}
+        if cle
+        else json.loads(telecharger(GBIF + "species/match?name=" + urllib.parse.quote(latin)))
+    )
     cle = correspondance.get("usageKey")
     if not cle:
         return {"cle": None, "pays": {}}
@@ -205,7 +221,9 @@ def gbif_presence(latin, cle=None):
         ("hasGeospatialIssue", "false"),
         ("year", "2000,2026"),
     ] + [("basisOfRecord", b) for b in BASES_GBIF]
-    reponse = json.loads(telecharger(GBIF + "occurrence/search?" + urllib.parse.urlencode(parametres)))
+    reponse = json.loads(
+        telecharger(GBIF + "occurrence/search?" + urllib.parse.urlencode(parametres))
+    )
     pays = {}
     for facette in reponse.get("facets", []):
         for compte in facette.get("counts", []):
@@ -265,10 +283,17 @@ def categorie_naturel(inform):
     principaux = [i for i in indicateurs if i["niveau"] >= 2][:2]
     texte = TEXTES_CATEGORIE["naturel"][niveau]
     if principaux:
-        texte += " Principaux aléas : " + " et ".join(
-            f"{i['nom'].lower()} ({nombre_fr(i['valeur'])}/10)" for i in principaux
-        ) + "."
-    return {"niveau": niveau, "score": inform["Natural"], "texte": texte, "indicateurs": indicateurs}
+        texte += (
+            " Principaux aléas : "
+            + " et ".join(f"{i['nom'].lower()} ({nombre_fr(i['valeur'])}/10)" for i in principaux)
+            + "."
+        )
+    return {
+        "niveau": niveau,
+        "score": inform["Natural"],
+        "texte": texte,
+        "indicateurs": indicateurs,
+    }
 
 
 def categorie_sanitaire(inform, paludisme, manuel):
@@ -352,7 +377,11 @@ def categorie_environnement(pm25, wash):
     if pm25:
         fois = pm25["valeur"] / 5
         texte += f" L'air contient en moyenne {nombre_fr(pm25['valeur'])} µg/m³ de particules fines"
-        texte += f", soit {nombre_fr(fois)} fois la valeur recommandée par l'OMS." if fois >= 1.5 else "."
+        texte += (
+            f", soit {nombre_fr(fois)} fois la valeur recommandée par l'OMS."
+            if fois >= 1.5
+            else "."
+        )
     return {"niveau": niveau, "texte": texte, "indicateurs": indicateurs}
 
 
@@ -373,7 +402,10 @@ def categorie_faune(iso2, continent, especes, presences):
     niveau = niveau_seuils(score, [5, 10, 16])
     texte = TEXTES_CATEGORIE["faune"][niveau]
     noms = {e["id"]: e["nom"] for liste in especes.values() for e in liste}
-    exemples = [noms[t["id"]] for t in sorted(trouvees, key=lambda t: (POIDS[t["groupe"]] * -1, -t["observations"]))][:3]
+    exemples = [
+        noms[t["id"]]
+        for t in sorted(trouvees, key=lambda t: (POIDS[t["groupe"]] * -1, -t["observations"]))
+    ][:3]
     if exemples:
         texte += " Par exemple : " + ", ".join(e[0].lower() + e[1:] for e in exemples) + "."
     return {"niveau": niveau, "score": score, "texte": texte, "especes": trouvees}
@@ -396,12 +428,20 @@ def categorie_globale(inform, autres):
         humain = inform.get("Human")
         if humain is not None and humain >= 5:
             texte += f" Conflits et violences : risque {NOMS_NIVEAU[niveau_inform(humain)]} ({nombre_fr(humain)}/10)."
-        return {"niveau": niveau, "score": inform["INFORM RISK"], "texte": texte, "indicateurs": indicateurs}
+        return {
+            "niveau": niveau,
+            "score": inform["INFORM RISK"],
+            "texte": texte,
+            "indicateurs": indicateurs,
+        }
     niveaux = [c["niveau"] for c in autres if c]
     if not niveaux:
         return None
     niveau = max(1, min(4, round(sum(niveaux) / len(niveaux))))
-    texte = TEXTES_CATEGORIE["global"][niveau] + " (Estimation à partir des autres catégories : pays absent de l'indice INFORM.)"
+    texte = (
+        TEXTES_CATEGORIE["global"][niveau]
+        + " (Estimation à partir des autres catégories : pays absent de l'indice INFORM.)"
+    )
     return {"niveau": niveau, "texte": texte, "indicateurs": []}
 
 
@@ -428,7 +468,12 @@ def codes_iso(ne):
 
 def principale(categories):
     candidates = [(k, c) for k, c in categories.items() if k != "global" and c]
-    candidates.sort(key=lambda kc: (-kc[1]["niveau"], ["naturel", "sanitaire", "environnement", "faune"].index(kc[0])))
+    candidates.sort(
+        key=lambda kc: (
+            -kc[1]["niveau"],
+            ["naturel", "sanitaire", "environnement", "faune"].index(kc[0]),
+        )
+    )
     return candidates[0][0] if candidates else None
 
 
@@ -457,14 +502,20 @@ def main():
         )
     iso = codes_iso(lire_json(ne_chemin))
 
-    pm25 = en_cache(raw / "oms-pm25.json", lambda: gho_dernier("SDGPM25", "Dim1 eq 'RESIDENCEAREATYPE_TOTL'"))
+    pm25 = en_cache(
+        raw / "oms-pm25.json", lambda: gho_dernier("SDGPM25", "Dim1 eq 'RESIDENCEAREATYPE_TOTL'")
+    )
     wash = en_cache(raw / "oms-wash.json", lambda: gho_dernier("SDGWSHBOD", "Dim1 eq 'SEX_BTSX'"))
     paludisme = en_cache(raw / "oms-paludisme.json", lambda: gho_dernier("MALARIA_EST_INCIDENCE"))
 
     especes = lire_json(dossier / "especes.json")
     presences = en_cache(
         raw / "gbif.json",
-        lambda: {e["id"]: gbif_presence(e["latin"], e.get("cle")) for liste in especes.values() for e in liste},
+        lambda: {
+            e["id"]: gbif_presence(e["latin"], e.get("cle"))
+            for liste in especes.values()
+            for e in liste
+        },
     )
 
     manuel = lire_json(dossier / "manuel.json")
@@ -483,8 +534,12 @@ def main():
         categories = {
             "sanitaire": categorie_sanitaire(donnees_inform, paludisme.get(codes["iso3"]), man),
             "naturel": categorie_naturel(donnees_inform),
-            "environnement": categorie_environnement(pm25.get(codes["iso3"]), wash.get(codes["iso3"])),
-            "faune": categorie_faune(codes["iso2"], codes["continent"], especes, presences) if codes["iso2"] else None,
+            "environnement": categorie_environnement(
+                pm25.get(codes["iso3"]), wash.get(codes["iso3"])
+            ),
+            "faune": categorie_faune(codes["iso2"], codes["continent"], especes, presences)
+            if codes["iso2"]
+            else None,
         }
         categories["global"] = categorie_globale(donnees_inform, list(categories.values()))
         categories = {k: v for k, v in categories.items() if v}
@@ -538,7 +593,13 @@ def main():
         print(cat, repartition, "absents:", absents)
     print("sans photo:", len([p for p in sortie if "zone" not in p]))
     print("especes sans cle:", [k for k, v in presences.items() if not v["cle"]])
-    print("especes:", {k: (v.get("rang"), len([c for c in v["pays"].values() if c >= SEUIL_GBIF])) for k, v in presences.items()})
+    print(
+        "especes:",
+        {
+            k: (v.get("rang"), len([c for c in v["pays"].values() if c >= SEUIL_GBIF]))
+            for k, v in presences.items()
+        },
+    )
 
 
 if __name__ == "__main__":

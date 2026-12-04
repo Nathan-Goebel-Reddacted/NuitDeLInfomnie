@@ -13,10 +13,15 @@ from PIL import Image
 
 USER_AGENT = "EpiVigile-dev/1.0 (projet etudiant Nuit de l'Info)"
 API = "https://commons.wikimedia.org/w/api.php"
-LICENCES = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain|PD.*)$", re.I)
+LICENCES = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain|PD.*)$", re.IGNORECASE)
 MOTS_EXCLUS = re.compile(
-    r"(map|carte|flag|drapeau|logo|coat|seal|diagram|chart|locator|graph|svg|patient|sick|dead|corpse|body|victim|stamp|poster)",
-    re.I,
+    r"(map|carte|flag|drapeau|logo|coat|seal|diagram|chart|locator|graph|svg|patient|sick|dead|"
+    r"corpse|body|victim|stamp|poster|aircraft|air force|airport|airline|boeing|embraer|airbus|"
+    r"jet|fighter|hawks|ticket|show|visit|minister|meeting|students|museum|sculpture|monument|"
+    r"gallery|cemetery|mausoleum|banner|association|zoo|skansen|cage|captive|tierpark|global|"
+    r"infographic|document|portrait|ceremony|conference|iss0|view of|postzegel|skeleton|"
+    r"magnitude|displacement|reaper|president|helicopter|burana)",
+    re.IGNORECASE,
 )
 
 RECHERCHES = {
@@ -26,14 +31,10 @@ RECHERCHES = {
     "tsunami": ("tsunami", "Tsunamis"),
     "submersion": ("coastal flooding", "Submersion marine"),
     "secheresse": ("drought", "Sécheresse"),
-    "pm25": ("air pollution smog", "Pollution de l'air"),
+    "pm25": ("smog", "Pollution de l'air"),
     "eau": ("polluted river", "Eau insalubre"),
-    "epidemie": ("hospital", "Risque épidémique"),
     "paludisme": ("mosquito net", "Paludisme"),
-    "inform": ("refugee camp", "Crises humanitaires"),
     "conflits": ("refugee camp", "Conflits"),
-    "vulnerabilite": ("slum", "Vulnérabilité"),
-    "capacite": ("slum", "Vulnérabilité"),
 }
 
 ORDRE = ["naturel", "sanitaire", "environnement", "faune", "global"]
@@ -75,10 +76,12 @@ def chercher(requete):
     return sorted(pages, key=lambda p: p.get("index", 99))
 
 
-def choisir(requete, exclus):
+def choisir(requete, exclus, obligatoires):
     for page in chercher(requete):
         titre = page["title"]
         if titre in exclus or MOTS_EXCLUS.search(titre):
+            continue
+        if not any(mot.lower() in titre.lower() for mot in obligatoires):
             continue
         info = page["imageinfo"][0]
         meta = info.get("extmetadata", {})
@@ -91,34 +94,48 @@ def choisir(requete, exclus):
     return None
 
 
-def plan(pays, especes, noms_en):
+def plans(pays, especes, noms):
     categories = pays["categories"]
     candidates = [(k, categories[k]) for k in ORDRE if k in categories]
     candidates.sort(key=lambda kc: (-kc[1]["niveau"], ORDRE.index(kc[0])))
-    pays_en = noms_en.get(pays["code"], pays["code"])
+    nom_en = noms[0]
+    resultat = []
     for categorie, details in candidates:
         if categorie == "faune":
             presentes = sorted(details.get("especes", []), key=lambda e: -e["observations"])
-            animaux = [e for e in presentes if e["groupe"] != "plantes"] or presentes
-            if animaux:
-                espece = especes[animaux[0]["id"]]
-                return {
-                    "categorie": "faune",
-                    "nom": espece["nom"],
-                    "pourquoi": espece["danger"],
-                    "recherches": [f"{espece['latin']} {pays_en}", espece["latin"]],
-                }
+            for presente in [e for e in presentes if e["groupe"] != "plantes"][:2]:
+                espece = especes[presente["id"]]
+                resultat.append(
+                    {
+                        "categorie": "faune",
+                        "nom": espece["nom"],
+                        "pourquoi": espece["danger"],
+                        "recherche": espece["latin"],
+                        "obligatoires": [espece["latin"].split()[0]],
+                    }
+                )
             continue
         indicateurs = sorted(details.get("indicateurs", []), key=lambda i: -i["niveau"])
         for indicateur in indicateurs:
-            if indicateur["id"] in RECHERCHES:
+            if indicateur["id"] in RECHERCHES and indicateur["niveau"] >= 2:
                 motcle, libelle = RECHERCHES[indicateur["id"]]
-                return {
-                    "categorie": categorie,
-                    "nom": f"{libelle}",
-                    "recherches": [f"{motcle} {pays_en}", f"{pays_en} {motcle.split()[0]}"],
-                }
-    return {"categorie": "global", "nom": pays_en, "recherches": [f"{pays_en} landscape"]}
+                resultat.append(
+                    {
+                        "categorie": categorie,
+                        "nom": libelle,
+                        "recherche": f"{motcle} {nom_en}",
+                        "obligatoires": noms,
+                    }
+                )
+    resultat.append(
+        {
+            "categorie": None,
+            "nom": "Paysage du pays",
+            "recherche": f"{nom_en} landscape",
+            "obligatoires": noms,
+        }
+    )
+    return resultat
 
 
 def main():
@@ -129,17 +146,24 @@ def main():
     parser.add_argument("--zones", required=True)
     parser.add_argument("--seulement", default="")
     parser.add_argument("--exclure", default="{}")
+    parser.add_argument("--paysage", default="")
     args = parser.parse_args()
 
     dangers = json.loads(Path(args.dangers).read_text(encoding="utf-8"))
     ne = json.loads(Path(args.ne).read_text(encoding="utf-8"))
-    noms_en = {f["properties"]["ADM0_A3"]: f["properties"]["NAME_EN"] for f in ne["features"]}
+    noms_en = {
+        f["properties"]["ADM0_A3"]: list(
+            dict.fromkeys([f["properties"]["NAME"], f["properties"]["NAME_EN"]])
+        )
+        for f in ne["features"]
+    }
     chemin_photos = Path(args.photos)
     photos = json.loads(chemin_photos.read_text(encoding="utf-8")) if chemin_photos.exists() else {}
     zones = Path(args.zones)
     zones.mkdir(parents=True, exist_ok=True)
     seulement = set(filter(None, args.seulement.split(",")))
     exclure = json.loads(args.exclure)
+    paysage = set(filter(None, args.paysage.split(",")))
 
     for pays in dangers["pays"]:
         code = pays["code"]
@@ -149,18 +173,18 @@ def main():
             continue
         if pays.get("zone") and pays["zone"].get("categorie") == "sanitaire" and code not in photos:
             continue
-        projet = plan(pays, dangers["especes"], noms_en)
-        if code in exclure and isinstance(exclure[code], dict):
-            projet.update(exclure[code])
-        exclus = set(exclure.get(code, [])) if isinstance(exclure.get(code), list) else set()
+        exclus = set(exclure.get(code, []))
+        if code in photos:
+            exclus.add("File:" + photos[code]["image"]["titre"])
         choix = None
-        for requete in projet["recherches"]:
-            choix = choisir(requete, exclus)
+        projets = plans(pays, dangers["especes"], noms_en.get(code, [code]))
+        for projet in projets[-1:] if code in paysage else projets:
+            choix = choisir(projet["recherche"], exclus, projet["obligatoires"])
             time.sleep(1)
             if choix:
                 break
         if not choix:
-            print(f"{code}: aucune image ({projet['recherches']})", flush=True)
+            print(f"{code}: aucune image", flush=True)
             continue
         page, info, meta, licence = choix
         image = Image.open(io.BytesIO(telecharger(info["thumburl"]))).convert("RGB")
@@ -169,7 +193,6 @@ def main():
         image.save(destination, "JPEG", quality=78, optimize=True, progressive=True)
         photos[code] = {
             "nom": projet["nom"],
-            "categorie": projet["categorie"],
             "image": {
                 "fichier": f"/zones/{destination.name}",
                 "titre": page["title"].removeprefix("File:"),
@@ -179,9 +202,14 @@ def main():
                 "page": info["descriptionurl"],
             },
         }
+        if projet["categorie"]:
+            photos[code]["categorie"] = projet["categorie"]
         if "pourquoi" in projet:
             photos[code]["pourquoi"] = projet["pourquoi"]
-        chemin_photos.write_text(json.dumps(dict(sorted(photos.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        chemin_photos.write_text(
+            json.dumps(dict(sorted(photos.items())), ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8",
+        )
         print(f"{code}: {projet['nom']} | {page['title']} | {licence}", flush=True)
         time.sleep(2)
 
