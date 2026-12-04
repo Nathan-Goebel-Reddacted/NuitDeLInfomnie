@@ -1,8 +1,44 @@
-# Nuit de l'info — Starter Kit polyglotte
+# EpiVigile — Nuit de l'info
 
-Base monorepo neutre et **prête à l'emploi** pour démarrer vite un projet sans connaître encore sa
-stack. Pas de DDD : on copie, on remplit. Runtime **100% Docker Compose**, orchestration **Make**,
-lint en **pré-commit** via Lefthook.
+**EpiVigile** rassemble sur une seule carte les dangers de chaque pays (risques sanitaires,
+catastrophes naturelles, environnement, faune et flore) avec des conseils pour s'en protéger.
+
+Le projet repose sur un starter kit monorepo : runtime **100% Docker Compose**, orchestration
+**Make**, lint en **pré-commit** via Lefthook.
+
+## Le site
+
+| Page | URL | Contenu |
+|------|-----|---------|
+| Accueil | `/` | Présentation, carte du monde, catégories, zones à risque, sources |
+| Carte | `/carte` | Carte des 177 pays par catégorie (`?categorie=`), recherche, résumé du pays (`?pays=`) |
+| Fiche pays | `/pays/IND` | Niveaux par catégorie, maladies, indicateurs, espèces, photo, conseils |
+| Bibliothèque | `/bibliotheque` | 42 espèces dangereuses (animaux, vecteurs, plantes) et les pays où elles vivent (`?espece=`) |
+| Aide | `/aide` | FAQ et liens officiels |
+| Connexion / Inscription | `/connexion`, `/inscription` | Compte utilisateur (`?retour=` pour revenir à la page d'origine) |
+| Administration | `/admin` | Réservée aux admins : journal des logs et gestion des comptes (`?onglet=comptes`) |
+| Démo des erreurs | `/demo-erreurs` | Déclenche chaque type d'erreur pour vérifier les logs |
+
+La carte, les fiches et la bibliothèque sont publiques. Le compte sert à s'identifier, et le rôle
+admin donne accès à `/admin`.
+
+### Données
+
+Tout est servi en statique depuis `apps/react/public/` :
+
+- `countries.geojson` : contours des pays ;
+- `dangers.json` : niveaux de risque, maladies, indicateurs, espèces et zone illustrée de chaque
+  pays ;
+- `zones/*.jpg` : une photo Wikimedia Commons par pays (licence et auteur dans `dangers.json`).
+
+Sources : indice **INFORM Risk 2026** (Commission européenne), **Observatoire mondial de la santé**
+(OMS) et **GBIF** pour les observations d'espèces. Les scripts de génération sont dans
+`scripts/dangers/` :
+
+```bash
+python scripts/dangers/build.py --raw /tmp/dangers-raw --dossier scripts/dangers   --pays apps/react/public/countries.geojson --sortie apps/react/public/dangers.json
+python scripts/dangers/photos.py --help   # photos des zones (Pillow requis)
+```
 
 ## Stacks fournies
 
@@ -34,7 +70,7 @@ L'API FastAPI expose :
 
 - `POST /api/auth/register` pour créer un compte ;
 - `POST /api/auth/login` pour ouvrir une session ;
-- `GET /api/auth/me` pour retrouver le compte connecté ;
+- `GET /api/auth/me` pour retrouver le compte connecté (avec `is_admin`) ;
 - `POST /api/auth/logout` pour fermer la session.
 
 Les mots de passe sont stockés sous forme de hash PBKDF2-SHA256. La session utilise un
@@ -66,6 +102,17 @@ MySQL charge `template.sql` au premier démarrage d'un volume. Pour une base dé
 avant l'ajout de `password_hash`, exécuter une migration manuelle :
 `ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`. Les comptes existants
 sans hash devront être recréés ou recevoir un mot de passe par un processus de réinitialisation.
+
+### Page d'administration
+
+`/admin` n'est accessible qu'aux comptes dont l'adresse figure dans `ADMIN_EMAILS` (créés avec
+`bootstrap_admin.py`, voir plus haut). Les autres comptes voient « Accès réservé aux
+administrateurs ». Elle a deux onglets :
+
+- **Journal** : aperçu des logs du site (données d'exemple pour l'instant, le branchement à Loki
+  reste à faire) ;
+- **Comptes** (`/admin?onglet=comptes`) : liste des comptes via `GET /api/users`, avec
+  suppression via `DELETE /api/users/{id}`.
 
 ## Commandes utiles
 
@@ -234,7 +281,9 @@ Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant 
 `REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
 MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
 config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
-`/api/ai/*`), l'auth (`AUTH_SECRET`, `ADMIN_EMAILS`) et `GRAFANA_ADMIN_PASSWORD`.
+`/api/ai/*`), l'auth (`AUTH_SECRET`, `ADMIN_EMAILS`) et `GRAFANA_ADMIN_PASSWORD`. Sans
+`AUTH_SECRET`, l'inscription et la connexion répondent 503. En prod, ces valeurs viennent
+d'Infisical, et la stack prod refuse de démarrer si `AUTH_SECRET` ou `ADMIN_EMAILS` manque.
 
 ## Prérequis hôte
 

@@ -11,6 +11,7 @@ const LIENS = [
     actif: (path: string) => path === '/carte' || path.startsWith('/pays/'),
   },
   { to: '/bibliotheque', label: 'Bibliothèque', actif: (path: string) => path === '/bibliotheque' },
+  { to: '/assistant', label: 'Assistant', actif: (path: string) => path === '/assistant' },
   { to: '/aide', label: 'Aide', actif: (path: string) => path === '/aide' },
 ];
 
@@ -67,6 +68,11 @@ function AccountMenu() {
             {user.first_name} {user.last_name}
           </p>
           <p className="account__email">{user.email}</p>
+          {user.is_admin && (
+            <Link to="/admin" className="account__link" onClick={() => setOpen(false)}>
+              Administration
+            </Link>
+          )}
           <button type="button" className="btn btn--ghost account__logout" onClick={handleLogout}>
             Se déconnecter
           </button>

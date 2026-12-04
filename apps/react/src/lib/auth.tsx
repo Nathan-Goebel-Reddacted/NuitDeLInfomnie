@@ -14,6 +14,7 @@ export interface User {
   first_name: string;
   last_name: string;
   email: string;
+  is_admin?: boolean;
 }
 
 export interface RegisterInput {
@@ -55,10 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    const current = await apiRequest<User>('/api/auth/login', {
+    await apiRequest<User>('/api/auth/login', {
       method: 'POST',
       json: { email, password },
     });
+    const current = await apiRequest<User>('/api/auth/me');
     setUser(current);
     return current;
   }, []);

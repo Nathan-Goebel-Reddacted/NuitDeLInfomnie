@@ -15,6 +15,7 @@ import analytics
 import catalog
 import users
 from auth import router as auth_router
+from content import router as content_router
 from db import engine
 from logging_setup import setup_logging
 from rate_limit import RateLimiter
@@ -35,6 +36,7 @@ api.include_router(auth_router)
 api.include_router(analytics.router)
 api.include_router(users.router)
 api.include_router(catalog.router)
+api.include_router(content_router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 

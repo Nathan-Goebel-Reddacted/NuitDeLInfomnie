@@ -70,6 +70,7 @@ class AuthenticatedUser(BaseModel):
     first_name: str
     last_name: str
     email: str
+    is_admin: bool = False
 
 
 def hash_password(password: str) -> str:
@@ -307,7 +308,7 @@ def login(payload: LoginRequest, response: Response) -> AuthenticatedUser:
 
 @router.get("/me", response_model=AuthenticatedUser)
 def me(user: CurrentUser) -> AuthenticatedUser:
-    return user
+    return user.model_copy(update={"is_admin": is_admin(user)})
 
 
 @router.post("/logout")

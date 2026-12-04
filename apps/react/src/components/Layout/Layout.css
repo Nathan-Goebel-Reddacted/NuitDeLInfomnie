@@ -202,3 +202,17 @@
     padding-right: 18px;
   }
 }
+
+.account__link {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.account__link:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
