@@ -10,7 +10,8 @@ CREATE TABLE users (
     prénom VARCHAR(100) NOT NULL,
     anniversaire DATE,
     mail VARCHAR(255) NOT NULL UNIQUE,
-    téléphone VARCHAR(30)
+    téléphone VARCHAR(30),
+    password_hash VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE tag (

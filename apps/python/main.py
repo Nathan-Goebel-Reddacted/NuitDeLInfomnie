@@ -4,17 +4,16 @@ import time
 from collections.abc import Awaitable, Callable
 from typing import Literal
 
+from auth import router as auth_router
+from db import engine
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from rate_limit import RateLimiter
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
-from db import engine
-from logging_setup import setup_logging
-from ratelimit import RateLimiter
-
-setup_logging()
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("api")
 front_logger = logging.getLogger("front")
 
@@ -26,6 +25,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if DOCS else None,
 )
 api = APIRouter(prefix="/api")
+api.include_router(auth_router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
@@ -35,7 +35,11 @@ async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse
     orig_args = getattr(exc.orig, "args", ()) if isinstance(exc, DBAPIError) else ()
     unreachable = bool(orig_args) and orig_args[0] in DB_UNREACHABLE_CODES
     return JSONResponse(
-        {"error": "Base de données indisponible" if unreachable else "Erreur base de données"},
+        {
+            "error": "Base de données indisponible"
+            if unreachable
+            else "Erreur base de données"
+        },
         status_code=503 if unreachable else 500,
     )
 
@@ -51,7 +55,9 @@ async def access_log(
         response = await call_next(request)
     except Exception:
         fields["duration_ms"] = round((time.perf_counter() - start) * 1000, 1)
-        logger.exception("unhandled error on %s %s", request.method, path, extra={"fields": fields})
+        logger.exception(
+            "unhandled error on %s %s", request.method, path, extra={"fields": fields}
+        )
         return JSONResponse({"error": "Internal server error"}, status_code=500)
 
     client = request.client.host if request.client else ""
@@ -67,7 +73,12 @@ async def access_log(
     else:
         level = logging.INFO
     logger.log(
-        level, "%s %s %s", request.method, path, response.status_code, extra={"fields": fields}
+        level,
+        "%s %s %s",
+        request.method,
+        path,
+        response.status_code,
+        extra={"fields": fields},
     )
     return response
 
@@ -119,8 +130,3 @@ def front_log(entry: FrontLog) -> Response:
 
 
 app.include_router(api)
-
-if os.environ.get("DEMO_ERRORS", "true").lower() == "true":
-    from demo import router as demo_router
-
-    app.include_router(demo_router)
