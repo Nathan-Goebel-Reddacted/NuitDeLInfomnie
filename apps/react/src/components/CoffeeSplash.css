@@ -1,0 +1,16 @@
+.coffee-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b1512;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.coffee-splash--closing {
+  opacity: 0;
+  pointer-events: none;
+}
