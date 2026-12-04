@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { BaseButton } from '../componant/base_button';
-import { BaseTextBox } from '../componant/base_textbox';
+import { FormFeedback } from '../componant/FormFeedback';
+import { SignupCredentialsFields } from '../componant/SignupCredentialsFields';
+import { SignupFooter } from '../componant/SignupFooter';
+import { SignupIntro } from '../componant/SignupIntro';
+import { SignupNameFields } from '../componant/SignupNameFields';
 import './SignupPage.css';
 
 export function SignupPage() {
@@ -66,71 +70,17 @@ export function SignupPage() {
   return (
     <main className="signup-page">
       <section className="signup-card" aria-labelledby="signup-title">
-        <div className="signup-mark" aria-hidden="true">
-          N
-        </div>
-        <p className="signup-eyebrow">Bienvenue</p>
-        <h1 id="signup-title">Créez votre compte</h1>
-        <p className="signup-description">
-          Inscrivez-vous pour commencer. Cela ne prend qu'un instant.
-        </p>
+        <SignupIntro />
 
         <form className="signup-form" onSubmit={handleSubmit}>
-          <div className="signup-name-fields">
-            <BaseTextBox
-              autoComplete="given-name"
-              id="first-name"
-              label="Prénom"
-              name="first-name"
-              placeholder="Camille"
-              required
-            />
-            <BaseTextBox
-              autoComplete="family-name"
-              id="last-name"
-              label="Nom"
-              name="last-name"
-              placeholder="Martin"
-              required
-            />
-          </div>
-
-          <BaseTextBox
-            autoComplete="email"
-            id="email"
-            label="Adresse e-mail"
-            name="email"
-            placeholder="vous@exemple.fr"
-            required
-            type="email"
-          />
-
-          <BaseTextBox
-            autoComplete="new-password"
-            id="password"
-            label="Mot de passe"
-            minLength={8}
-            name="password"
-            placeholder="8 caractères minimum"
-            required
-            type="password"
-          />
-
-          <BaseTextBox
-            autoComplete="new-password"
-            id="password-confirmation"
-            label="Confirmer le mot de passe"
-            minLength={8}
-            name="password-confirmation"
-            placeholder="Saisissez à nouveau votre mot de passe"
-            required
-            type="password"
-          />
+          <SignupNameFields />
+          <SignupCredentialsFields />
 
           <BaseButton className="signup-submit" disabled={isSubmitting} type="submit">
             {isSubmitting ? 'Création du compte…' : 'Créer mon compte'}
           </BaseButton>
 
+          <FormFeedback isError={isError} message={message} />
           {message && (
             <p
               className={`signup-feedback${isError ? ' is-error' : ''}`}
@@ -141,9 +91,7 @@ export function SignupPage() {
           )}
         </form>
 
-        <p className="signup-login">
-          Vous avez déjà un compte ? <span>Connectez-vous prochainement.</span>
-        </p>
+        <SignupFooter />
       </section>
     </main>
   );
