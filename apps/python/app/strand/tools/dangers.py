@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from functools import cache
 from pathlib import Path
 
@@ -45,11 +46,13 @@ def _load(dangers_path: str, countries_path: str) -> dict:
     geo = _read(Path(countries_path))
 
     name_to_code: dict[str, str] = {}
+    code_to_nom: dict[str, str] = {}
     for feature in geo["features"]:
         props = feature.get("properties", {})
         nom, code = props.get("nom"), props.get("code")
         if nom and code:
             name_to_code[_normalize(nom)] = code
+            code_to_nom[code] = nom
 
     pays = data["pays"]
     return {
@@ -61,6 +64,7 @@ def _load(dangers_path: str, countries_path: str) -> dict:
         "pays": pays,
         "pays_by_code": {p["code"]: p for p in pays},
         "name_to_code": name_to_code,
+        "code_to_nom": code_to_nom,
     }
 
 
@@ -76,6 +80,33 @@ def _resolve_code(pays: str) -> str | None:
     if code and code in data["pays_by_code"]:
         return code
     return pays.upper() if pays.upper() in data["pays_by_code"] else None
+
+
+def match_pays(text: str) -> str | None:
+    needle = _normalize(text)
+    data = _data()
+    best: tuple[int, str] | None = None
+    for nom, code in data["name_to_code"].items():
+        if len(nom) < 4 or code not in data["pays_by_code"]:
+            continue
+        if re.search(rf"\b{re.escape(nom)}\b", needle) and (best is None or len(nom) > best[0]):
+            best = (len(nom), code)
+    return best[1] if best else None
+
+
+def format_pays(code: str) -> str:
+    data = _data()
+    entry = data["pays_by_code"][code]
+    lines = [f"Risques — {data['code_to_nom'].get(code, code)} :"]
+    for cat, value in entry["categories"].items():
+        label = data["categories"].get(cat, {}).get("nom", cat)
+        parts = [p for p in (_niveau_label(value.get("niveau")), value.get("texte")) if p]
+        if parts:
+            lines.append(f"- {label} : {' — '.join(parts)}")
+    zone = entry.get("zone")
+    if zone and zone.get("pourquoi"):
+        lines.append(f"⚠️ {zone.get('nom', 'Zone à risque')} : {zone['pourquoi']}")
+    return "\n".join(lines)
 
 
 def _niveau_label(niveau: int | None) -> str | None:

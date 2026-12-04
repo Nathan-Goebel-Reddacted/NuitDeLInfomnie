@@ -7,6 +7,7 @@ import './components/Layout/Layout.css';
 import { AuthProvider } from './lib/auth';
 import { useLocation } from './lib/router';
 import { AdminPage } from './pages/AdminPage';
+import { AssistantPage } from './pages/AssistantPage';
 import { CountryPage } from './pages/CountryPage';
 import { ErrorDemo } from './pages/ErrorDemo';
 import { HomePage } from './pages/HomePage';
@@ -36,6 +37,7 @@ function Routes() {
   if (pays) return withChrome(<CountryPage code={pays[1].toUpperCase()} />);
   if (path === '/bibliotheque') return withChrome(<LibraryPage />);
   if (path === '/aide') return withChrome(<SupportPage />);
+  if (path === '/assistant') return withChrome(<AssistantPage />);
   if (path === '/connexion') return <LoginPage />;
   if (path === '/inscription') return <SignupPage />;
   if (path === '/admin') return withChrome(<AdminPage />, false);

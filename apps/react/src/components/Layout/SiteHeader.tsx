@@ -11,6 +11,7 @@ const LIENS = [
     actif: (path: string) => path === '/carte' || path.startsWith('/pays/'),
   },
   { to: '/bibliotheque', label: 'Bibliothèque', actif: (path: string) => path === '/bibliotheque' },
+  { to: '/assistant', label: 'Assistant', actif: (path: string) => path === '/assistant' },
   { to: '/aide', label: 'Aide', actif: (path: string) => path === '/aide' },
 ];
 
