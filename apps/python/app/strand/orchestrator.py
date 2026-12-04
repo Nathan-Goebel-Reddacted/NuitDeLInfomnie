@@ -2,6 +2,8 @@ import uuid
 
 from strands import Agent
 
+from app.strand.agents.dangers import dangers_sante
+from app.strand.agents.database import base_de_donnees
 from app.strand.agents.digital_services import services_numeriques
 from app.strand.agents.first_aid import premiers_secours
 from app.strand.agents.orientation import orientation
@@ -22,6 +24,8 @@ def build_agent(messages: list[dict] | None = None) -> Agent:
             abri_eau,
             orientation,
             services_numeriques,
+            dangers_sante,
+            base_de_donnees,
             recherche_internet,
         ],
         name="ia-mere",

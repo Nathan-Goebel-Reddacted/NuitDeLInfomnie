@@ -36,6 +36,8 @@ services:
       - "8000:8000"
     volumes:
       - ./apps/python:/app
+      - ./apps/react/public/dangers.json:/app/data/dangers.json:ro
+      - ./apps/react/public/countries.geojson:/app/data/countries.geojson:ro
 
   mysql:
     profiles: ["mysql"]
