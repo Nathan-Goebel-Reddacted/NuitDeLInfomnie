@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
+import admin
 import ai
 import analytics
 import catalog
@@ -33,6 +34,7 @@ app = FastAPI(
 )
 api = APIRouter(prefix="/api")
 api.include_router(auth_router)
+api.include_router(admin.router)
 api.include_router(analytics.router)
 api.include_router(users.router)
 api.include_router(catalog.router)

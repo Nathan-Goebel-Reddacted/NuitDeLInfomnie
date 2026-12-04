@@ -31,6 +31,7 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:-}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-}
       AUTH_COOKIE_SECURE: "false"
+      LOKI_URL: ${LOKI_URL:-http://loki:3100}
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
     ports:
       - "8000:8000"
