@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
+import { ChatWidget } from './components/Chat/ChatWidget';
 import { ErrorBoundary } from './components/Layout/ErrorBoundary';
 import { SiteFooter } from './components/Layout/SiteFooter';
 import { SiteHeader } from './components/Layout/SiteHeader';
 import './components/Layout/Layout.css';
 import { AuthProvider } from './lib/auth';
 import { useLocation } from './lib/router';
+import { AdminPage } from './pages/AdminPage';
 import { CountryPage } from './pages/CountryPage';
 import { ErrorDemo } from './pages/ErrorDemo';
 import { HomePage } from './pages/HomePage';
@@ -36,6 +38,7 @@ function Routes() {
   if (path === '/aide') return withChrome(<SupportPage />);
   if (path === '/connexion') return <LoginPage />;
   if (path === '/inscription') return <SignupPage />;
+  if (path === '/admin') return withChrome(<AdminPage />, false);
   if (path === '/demo-erreurs') return <ErrorDemo />;
   return withChrome(<NotFoundPage />);
 }
@@ -45,6 +48,7 @@ export function App() {
     <ErrorBoundary>
       <AuthProvider>
         <Routes />
+        <ChatWidget />
       </AuthProvider>
     </ErrorBoundary>
   );

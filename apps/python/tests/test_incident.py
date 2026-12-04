@@ -22,5 +22,5 @@ def test_update_invalid_status(db_conn):
     assert "statut invalide" in update_incident(incident_id, status="n_importe_quoi").lower()
 
 
-def test_update_unknown_incident():
+def test_update_unknown_incident(db_conn):
     assert "aucun incident" in update_incident(999999, status="clos").lower()

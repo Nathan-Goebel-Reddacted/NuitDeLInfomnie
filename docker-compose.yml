@@ -29,6 +29,7 @@ services:
       DB_USER: ${MYSQL_USER:-app}
       DB_PASSWORD: ${MYSQL_PASSWORD:-app}
       AUTH_SECRET: ${AUTH_SECRET:-}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
       AUTH_COOKIE_SECURE: "false"
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
     ports:

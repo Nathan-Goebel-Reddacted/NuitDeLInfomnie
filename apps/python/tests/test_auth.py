@@ -114,3 +114,13 @@ def test_login_rejects_wrong_password() -> None:
         )
 
     assert error.value.status_code == 401
+
+
+def test_me_reports_admin_from_admin_emails(monkeypatch: pytest.MonkeyPatch) -> None:
+    user = auth.AuthenticatedUser(
+        id=1, first_name="Ada", last_name="Lovelace", email="ada@example.com"
+    )
+    monkeypatch.setenv("ADMIN_EMAILS", "grace@example.com, ADA@example.com")
+    assert auth.me(user).is_admin
+    monkeypatch.setenv("ADMIN_EMAILS", "grace@example.com")
+    assert not auth.me(user).is_admin

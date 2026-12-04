@@ -25,7 +25,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 PASSWORD_HASH_ITERATIONS = 600_000
 PASSWORD_HASH_NAME = "pbkdf2_sha256"
 AUTH_COOKIE_NAME = "auth_token"
-AUTH_COOKIE_PATH = "/api/auth"
+AUTH_COOKIE_PATH = "/api"
 AUTH_TOKEN_TTL_SECONDS = 30 * 60
 AUTH_TOKEN_ALGORITHM = "HS256"
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -70,6 +70,7 @@ class AuthenticatedUser(BaseModel):
     first_name: str
     last_name: str
     email: str
+    is_admin: bool = False
 
 
 def hash_password(password: str) -> str:
@@ -197,6 +198,28 @@ def _current_user(request: Request) -> AuthenticatedUser:
 CurrentUser = Annotated[AuthenticatedUser, Depends(_current_user)]
 
 
+def is_admin(user: AuthenticatedUser) -> bool:
+    return is_admin_email(user.email)
+
+
+def is_admin_email(email: str) -> bool:
+    admin_emails = {
+        email.strip().lower()
+        for email in os.environ.get("ADMIN_EMAILS", "").split(",")
+        if email.strip()
+    }
+    return email.strip().lower() in admin_emails
+
+
+def require_admin(user: CurrentUser) -> AuthenticatedUser:
+    if not is_admin(user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Accès réservé aux administrateurs.",
+        )
+    return user
+
+
 @router.post(
     "/register",
     response_model=AuthenticatedUser,
@@ -204,6 +227,11 @@ CurrentUser = Annotated[AuthenticatedUser, Depends(_current_user)]
     dependencies=[Depends(RateLimiter(5))],
 )
 def register(payload: RegisterRequest, response: Response) -> AuthenticatedUser:
+    if is_admin_email(payload.email):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Ce compte doit être créé par un administrateur.",
+        )
     secret = _auth_secret()
     try:
         with engine.begin() as connection:
@@ -280,7 +308,7 @@ def login(payload: LoginRequest, response: Response) -> AuthenticatedUser:
 
 @router.get("/me", response_model=AuthenticatedUser)
 def me(user: CurrentUser) -> AuthenticatedUser:
-    return user
+    return user.model_copy(update={"is_admin": is_admin(user)})
 
 
 @router.post("/logout")
@@ -293,3 +321,31 @@ def logout(response: Response) -> dict[str, str]:
         samesite="lax",
     )
     return {"message": "Déconnexion effectuée."}
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+@router.post("/change-password")
+def change_password(payload: ChangePasswordRequest, user: CurrentUser) -> dict[str, str]:
+    with engine.begin() as connection:
+        row = (
+            connection.execute(
+                text("SELECT password_hash FROM users WHERE id = :id"),
+                {"id": user.id},
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if row is None or not verify_password(payload.current_password, str(row["password_hash"])):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Mot de passe actuel invalide.",
+            )
+        connection.execute(
+            text("UPDATE users SET password_hash = :password_hash WHERE id = :id"),
+            {"password_hash": hash_password(payload.new_password), "id": user.id},
+        )
+    return {"message": "Mot de passe modifié."}
