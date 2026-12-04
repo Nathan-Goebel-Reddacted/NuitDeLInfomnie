@@ -40,6 +40,18 @@ jobs:
   python:
     name: Python
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
@@ -63,45 +75,44 @@ jobs:
         run: ruff check .
         working-directory: apps/python
 
-  postgres:
-    name: PostgreSQL schema
+      - name: Test
+        run: python -m pytest
+        working-directory: apps/python
+
+  mysql:
+    name: MySQL schema
     runs-on: ubuntu-latest
     services:
-      postgres:
-        image: postgres:16
+      mysql:
+        image: mysql:8.4
         env:
-          POSTGRES_DB: postgres
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
+          MYSQL_ROOT_PASSWORD: root
         ports:
-          - 5432:5432
+          - 3306:3306
         options: >-
-          --health-cmd "pg_isready -U postgres"
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 5
+          --health-retries 10
+    env:
+      MYSQL: docker run --rm -i --network host mysql:8.4 mysql -h 127.0.0.1 -uroot -proot --default-character-set=utf8mb4
     steps:
       - uses: actions/checkout@v4
 
       - name: Apply schema
-        env:
-          PGPASSWORD: postgres
-        run: |
-          psql -h localhost -U postgres -d postgres \
-            -v ON_ERROR_STOP=1 -f template.sql
+        run: $MYSQL < template.sql
 
-      - name: Verify tables
-        env:
-          PGPASSWORD: postgres
+      - name: Verify core tables
         run: |
-          psql -h localhost -U postgres -d NDI_data -v ON_ERROR_STOP=1 \
-            -c "SELECT to_regclass('public.users'), to_regclass('public.tag'), to_regclass('public.\"Bibliothèque\"');" \
-            | tee /dev/stderr
-          test "$(psql -h localhost -U postgres -d NDI_data -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('users', 'tag', 'Bibliothèque')")" = "3"
+          $MYSQL -e "SELECT table_name FROM information_schema.tables WHERE table_schema = 'NDI_data';"
+          test "$($MYSQL -N -e "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'NDI_data' AND table_name IN ('users', 'tag', 'Bibliothèque');")" = "3"
+          test "$($MYSQL -N -e "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'NDI_data' AND table_name = 'users' AND column_name = 'password_hash';")" = "1"
 
   docker:
     name: Docker production build
     runs-on: ubuntu-latest
+    env:
+      GRAFANA_ADMIN_PASSWORD: ci-placeholder
     steps:
       - uses: actions/checkout@v4
 

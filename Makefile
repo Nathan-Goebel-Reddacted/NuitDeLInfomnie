@@ -1,26 +1,22 @@
-# Nuit de l'info — starter kit polyglotte
-# Orchestration Docker Compose + outillage. `make help` pour la liste des cibles.
-
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
 
-# --- Activation par stack (.env) ---------------------------------------------
-# Chaque bool *_ENABLED=true active le profil Compose de la stack. .env absent →
-# tout activé par défaut. Copier .env.example en .env pour personnaliser.
 -include .env
 REACT_ENABLED  ?= true
 PYTHON_ENABLED ?= true
 MYSQL_ENABLED  ?= true
+OLLAMA_ENABLED ?= true
+LOGS_ENABLED   ?= true
 
 PROFILE_FLAGS := \
 	$(if $(filter true,$(REACT_ENABLED)),--profile react) \
 	$(if $(filter true,$(PYTHON_ENABLED)),--profile python) \
-	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql)
+	$(if $(filter true,$(MYSQL_ENABLED)),--profile mysql) \
+	$(if $(filter true,$(OLLAMA_ENABLED)),--profile ollama) \
+	$(if $(filter true,$(LOGS_ENABLED)),--profile logs)
 
 PROD := $(COMPOSE) -f docker-compose.prod.yml $(PROFILE_FLAGS)
-
-# --- Orchestration globale ---------------------------------------------------
 
 .PHONY: up
 up: ## Démarre les stacks activées dans .env (docker compose up)
@@ -56,7 +52,7 @@ prod-up: ## Démarre les images prod des stacks activées (sans hot reload ; rea
 
 .PHONY: prod-upd
 prod-upd: ## Build + démarre les images prod en détaché (utilisé par le CI/CD)
-	$(PROD) up -d --build
+	$(PROD) up -d --build --remove-orphans
 
 .PHONY: install
 install: install-hooks install-react install-python ## Pose les hooks git + installe les deps (hôte) de chaque stack
@@ -96,8 +92,6 @@ test: ## Lance les tests de chaque stack (squelette — à brancher par stack)
 	@echo "→ aucun test défini pour l'instant."
 	@echo "  À brancher par stack : react→vitest, python→pytest."
 
-# --- Démarrage par stack -----------------------------------------------------
-
 .PHONY: react-up
 react-up: ## Démarre uniquement la stack React (http://localhost:5173)
 	$(COMPOSE) up react
@@ -110,7 +104,22 @@ python-up: ## Démarre uniquement la stack Python (http://localhost:8000)
 mysql-up: ## Démarre uniquement MySQL (localhost:3306)
 	$(COMPOSE) up mysql
 
-# --- Aide --------------------------------------------------------------------
+.PHONY: ollama-up
+ollama-up: ## Démarre uniquement Ollama (API http://localhost:11434)
+	$(COMPOSE) up ollama
+
+.PHONY: ollama-pull
+MODEL ?= $(OLLAMA_MODEL)
+ollama-pull: ## Tire le modèle OLLAMA_MODEL du .env dans Ollama (override: make ollama-pull MODEL=…)
+	$(COMPOSE) exec ollama ollama pull $(MODEL)
+
+.PHONY: prod-ollama-pull
+prod-ollama-pull: ## Tire OLLAMA_MODEL dans la stack prod (à lancer sur le serveur)
+	$(PROD) exec ollama ollama pull $(MODEL)
+
+.PHONY: grafana-up
+grafana-up: ## Démarre la stack de logs Loki + Alloy + Grafana (http://localhost:3001)
+	$(COMPOSE) up loki alloy grafana
 
 .PHONY: help
 help: ## Affiche cette aide

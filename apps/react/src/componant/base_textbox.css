@@ -1,0 +1,32 @@
+.base-textbox {
+  display: grid;
+  gap: 0.45rem;
+  color: #29334b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.base-textbox-input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #dce1ec;
+  border-radius: 0.55rem;
+  outline: none;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-weight: 400;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.base-textbox-input::placeholder {
+  color: #9aa2b3;
+}
+
+.base-textbox-input:focus {
+  border-color: #6878e5;
+  box-shadow: 0 0 0 3px rgb(104 120 229 / 15%);
+}
