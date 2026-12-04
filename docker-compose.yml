@@ -25,9 +25,11 @@ services:
       AI_ENABLED: ${AI_ENABLED:-false}
       DB_HOST: mysql
       DB_PORT: "3306"
-      DB_NAME: ${MYSQL_DATABASE:-app}
+      DB_NAME: ${MYSQL_DATABASE:-NDI_data}
       DB_USER: ${MYSQL_USER:-app}
       DB_PASSWORD: ${MYSQL_PASSWORD:-app}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      AUTH_COOKIE_SECURE: "false"
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
     ports:
       - "8000:8000"
@@ -47,6 +49,7 @@ services:
       - "${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+      - ./template.sql:/docker-entrypoint-initdb.d/001-template.sql:ro
       - ./template.sql:/docker-entrypoint-initdb.d/template.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]

@@ -6,13 +6,14 @@ import './SignupPage.css';
 export function SignupPage() {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
-    const password = formData.get('password');
-    const confirmation = formData.get('password-confirmation');
+    const password = String(formData.get('password') ?? '');
+    const confirmation = String(formData.get('password-confirmation') ?? '');
 
     if (password !== confirmation) {
       setIsError(true);
@@ -20,8 +21,46 @@ export function SignupPage() {
       return;
     }
 
+    setIsSubmitting(true);
     setIsError(false);
-    setMessage("Le formulaire est valide, mais l'inscription n'est pas encore connectée.");
+    setMessage('');
+
+    let response: Response;
+    try {
+      response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: formData.get('first-name'),
+          last_name: formData.get('last-name'),
+          email: formData.get('email'),
+          password,
+        }),
+      });
+    } catch (error) {
+      setIsSubmitting(false);
+      if (error instanceof TypeError) {
+        setIsError(true);
+        setMessage("Impossible de joindre l'API. Vérifiez que le backend est démarré.");
+        return;
+      }
+      throw error;
+    }
+
+    setIsSubmitting(false);
+    const result = (await response.json()) as { detail?: unknown };
+    if (!response.ok) {
+      setIsError(true);
+      setMessage(
+        typeof result.detail === 'string'
+          ? result.detail
+          : 'Vérifiez les informations saisies puis réessayez.',
+      );
+      return;
+    }
+
+    setIsError(false);
+    setMessage('Compte créé. Vous êtes maintenant connecté.');
   }
 
   return (
@@ -88,12 +127,15 @@ export function SignupPage() {
             type="password"
           />
 
-          <BaseButton className="signup-submit" type="submit">
-            Créer mon compte
+          <BaseButton className="signup-submit" disabled={isSubmitting} type="submit">
+            {isSubmitting ? 'Création du compte…' : 'Créer mon compte'}
           </BaseButton>
 
           {message && (
-            <p className={`signup-feedback${isError ? ' is-error' : ''}`} role="status">
+            <p
+              className={`signup-feedback${isError ? ' is-error' : ''}`}
+              role={isError ? 'alert' : 'status'}
+            >
               {message}
             </p>
           )}

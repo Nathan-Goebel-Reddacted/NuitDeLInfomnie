@@ -20,7 +20,7 @@ def _url() -> str:
     password = os.environ.get("DB_PASSWORD", "app")
     host = os.environ.get("DB_HOST", "localhost")
     port = os.environ.get("DB_PORT", "3306")
-    name = os.environ.get("DB_NAME", "app")
+    name = os.environ.get("DB_NAME", "NDI_data")
     return f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}?charset=utf8mb4"
 
 

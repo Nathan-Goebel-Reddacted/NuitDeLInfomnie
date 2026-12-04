@@ -28,6 +28,23 @@ make up                # démarre toutes les stacks activées
 make help              # liste toutes les cibles
 ```
 
+### Authentification
+
+La page d'inscription utilise l'API FastAPI : `POST /api/auth/register` crée un compte,
+et `POST /api/auth/login` ouvre une session via un cookie HTTP-only. `GET /api/auth/me`
+retourne le compte connecté et `POST /api/auth/logout` ferme la session. Les mots de passe
+sont stockés sous forme de hash PBKDF2-SHA256, jamais en clair.
+
+Définir `AUTH_SECRET` dans `.env` avec une valeur aléatoire d'au moins 32 caractères
+(par exemple générée par `openssl rand -hex 32`). En production, la configuration Compose
+active le cookie `Secure`, qui nécessite HTTPS. MySQL charge `template.sql` au premier
+démarrage du volume ; les volumes déjà initialisés ne rejouent pas ce script.
+
+Pour un volume MySQL déjà initialisé avant l'ajout du hash, appliquer une migration
+manuelle (`ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`). Les comptes
+existants n'ont pas de hash et ne pourront pas se connecter avant une réinitialisation
+de leur mot de passe (ce flux de réinitialisation n'est pas encore implémenté).
+
 ## Commandes utiles
 
 Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de vérité.

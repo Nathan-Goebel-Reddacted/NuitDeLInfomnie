@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
+from auth import router as auth_router
 import ai
 from db import engine
 from logging_setup import setup_logging
@@ -27,6 +28,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if DOCS else None,
 )
 api = APIRouter(prefix="/api")
+api.include_router(auth_router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
