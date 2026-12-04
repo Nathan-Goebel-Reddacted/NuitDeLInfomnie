@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { GeoJSON, MapContainer, TileLayer, useMapEvents } from 'react-leaflet';
-import type { Map as LeafletMap } from 'leaflet';
+import { GeoJSON, MapContainer, TileLayer, useMap, useMapEvents } from 'react-leaflet';
+import {
+  Path,
+  latLngBounds,
+  type LeafletMouseEvent,
+  type Map as LeafletMap,
+  type PathOptions,
+} from 'leaflet';
 import type { Zone, MapZone } from '../../domain/zone';
 import type { Viewport } from '../../domain/viewport';
 import { activeBasemap } from './basemaps';
@@ -12,15 +18,22 @@ export interface MapViewProps {
   onZoneSelect?: (zone: Zone) => void;
   onZoneActivate?: (zone: Zone) => void;
   onViewportChange?: (viewport: Viewport) => void;
+  showBasemap?: boolean;
+  zoneStyle?: PathOptions;
+  zoneHoverStyle?: PathOptions;
+  styleForZone?: (zone: Zone) => PathOptions | undefined;
+  onZoneHover?: (zone: Zone | null, point?: { x: number; y: number }) => void;
+  fit?: 'cover' | 'contain';
+  background?: string;
 }
 
-const BASE_STYLE = {
+const BASE_STYLE: PathOptions = {
   weight: 1.5,
   color: '#4b5563',
   opacity: 0.7,
   fillColor: '#6366f1',
   fillOpacity: 0.12,
-} as const;
+};
 
 const CLICK_DELAY = 250;
 
@@ -69,6 +82,37 @@ function ViewportWatcher({ onChange }: { onChange: (viewport: Viewport) => void 
   return null;
 }
 
+const WORLD_BOUNDS = latLngBounds([-57, -180], [84, 180]);
+
+function WorldLimits({ fit }: { fit: 'cover' | 'contain' }) {
+  const map = useMap();
+
+  useEffect(() => {
+    const inside = fit === 'cover';
+    const apply = (recenter: boolean) => {
+      const minZoom = map.getBoundsZoom(WORLD_BOUNDS, inside);
+      map.setMinZoom(minZoom);
+      if (recenter || map.getZoom() < minZoom) {
+        map.setView(WORLD_BOUNDS.getCenter(), minZoom, { animate: false });
+      } else {
+        map.panInsideBounds(WORLD_BOUNDS, { animate: false });
+      }
+    };
+    const onResize = () => apply(false);
+    const observer = new ResizeObserver(() => map.invalidateSize({ animate: false }));
+    observer.observe(map.getContainer());
+    map.setMaxBounds(WORLD_BOUNDS);
+    apply(true);
+    map.on('resize', onResize);
+    return () => {
+      observer.disconnect();
+      map.off('resize', onResize);
+    };
+  }, [map, fit]);
+
+  return null;
+}
+
 const OVERLAY_WRAPPER_STYLE: CSSProperties = {
   position: 'absolute',
   inset: 0,
@@ -98,6 +142,13 @@ export function MapView({
   onZoneSelect,
   onZoneActivate,
   onViewportChange,
+  showBasemap = true,
+  zoneStyle = BASE_STYLE,
+  zoneHoverStyle,
+  styleForZone,
+  onZoneHover,
+  fit = 'cover',
+  background,
 }: MapViewProps) {
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -130,6 +181,21 @@ export function MapView({
 
   const contentKey = useMemo(() => zones.map((zone) => zone.code).join(','), [zones]);
 
+  const baseStyle = useCallback(
+    (zone: Zone): PathOptions => styleForZone?.(zone) ?? zoneStyle,
+    [styleForZone, zoneStyle],
+  );
+
+  const featureStyle = useCallback(
+    (feature?: GeoJSON.Feature) => baseStyle(feature?.properties as Zone),
+    [baseStyle],
+  );
+
+  const latest = useRef({ baseStyle, zoneHoverStyle, onZoneSelect, onZoneActivate, onZoneHover });
+  useEffect(() => {
+    latest.current = { baseStyle, zoneHoverStyle, onZoneSelect, onZoneActivate, onZoneHover };
+  });
+
   return (
     <div style={{ position: 'relative', height: '100%', width: '100%' }}>
       <MapContainer
@@ -137,22 +203,57 @@ export function MapView({
         zoom={2}
         minZoom={1}
         maxZoom={activeBasemap.maxZoom}
+        zoomSnap={0}
+        maxBounds={WORLD_BOUNDS}
+        maxBoundsViscosity={1}
+        worldCopyJump={false}
         doubleClickZoom={false}
+        attributionControl={showBasemap}
         preferCanvas
-        style={{ height: '100%', width: '100%' }}
+        style={{ height: '100%', width: '100%', background }}
       >
-        <TileLayer attribution={activeBasemap.attribution} url={activeBasemap.url} />
+        {showBasemap && (
+          <TileLayer
+            attribution={activeBasemap.attribution}
+            url={activeBasemap.url}
+            noWrap
+            bounds={WORLD_BOUNDS}
+          />
+        )}
+        <WorldLimits fit={fit} />
         <ViewportWatcher onChange={handleViewport} />
         <GeoJSON
           key={contentKey}
           data={featureCollection}
-          style={() => BASE_STYLE}
+          style={featureStyle}
           onEachFeature={(feature, layer) => {
+            const zone = feature.properties as Zone;
+            if (layer instanceof Path) {
+              layer.on('mouseover', (event: LeafletMouseEvent) => {
+                const {
+                  zoneHoverStyle: hover,
+                  baseStyle: base,
+                  onZoneHover: onHover,
+                } = latest.current;
+                if (hover) {
+                  layer.setStyle({ ...base(zone), ...hover });
+                  layer.bringToFront();
+                }
+                onHover?.(zone, event.containerPoint);
+              });
+              layer.on('mousemove', (event: LeafletMouseEvent) => {
+                latest.current.onZoneHover?.(zone, event.containerPoint);
+              });
+              layer.on('mouseout', () => {
+                layer.setStyle(latest.current.baseStyle(zone));
+                latest.current.onZoneHover?.(null);
+              });
+            }
             layer.on('click', () => {
               if (clickTimer.current) clearTimeout(clickTimer.current);
               clickTimer.current = setTimeout(() => {
                 clickTimer.current = null;
-                onZoneSelect?.(feature.properties as Zone);
+                latest.current.onZoneSelect?.(zone);
               }, CLICK_DELAY);
             });
             layer.on('dblclick', () => {
@@ -160,7 +261,7 @@ export function MapView({
                 clearTimeout(clickTimer.current);
                 clickTimer.current = null;
               }
-              onZoneActivate?.(feature.properties as Zone);
+              latest.current.onZoneActivate?.(zone);
             });
           }}
         />
