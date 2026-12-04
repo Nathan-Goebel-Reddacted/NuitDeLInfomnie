@@ -36,29 +36,6 @@ def search_users(terme: str) -> str:
 
 
 @tool
-def add_user(
-    nom: str,
-    prenom: str,
-    mail: str,
-    anniversaire: str | None = None,
-    telephone: str | None = None,
-) -> str:
-    """Enregistre un utilisateur. anniversaire au format AAAA-MM-JJ. mail doit être unique."""
-    try:
-        with _connect() as conn, conn.cursor() as cur:
-            cur.execute(
-                "INSERT INTO users (nom, `prénom`, anniversaire, mail, `téléphone`) "
-                "VALUES (%s, %s, %s, %s, %s)",
-                (nom, prenom, anniversaire, mail, telephone),
-            )
-            return f"Utilisateur créé (id={cur.lastrowid})."
-    except pymysql.IntegrityError:
-        return f"Un utilisateur avec le mail {mail} existe déjà."
-    except pymysql.MySQLError as exc:
-        return f"Erreur base de données : {exc}"
-
-
-@tool
 def list_tags() -> str:
     """Liste tous les tags (Id, Tag)."""
     try:

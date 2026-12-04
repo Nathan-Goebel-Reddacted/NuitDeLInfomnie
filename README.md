@@ -70,7 +70,7 @@ L'API FastAPI expose :
 
 - `POST /api/auth/register` pour créer un compte ;
 - `POST /api/auth/login` pour ouvrir une session ;
-- `GET /api/auth/me` pour retrouver le compte connecté (avec son `role`) ;
+- `GET /api/auth/me` pour retrouver le compte connecté (avec `is_admin`) ;
 - `POST /api/auth/logout` pour fermer la session.
 
 Les mots de passe sont stockés sous forme de hash PBKDF2-SHA256. La session utilise un
@@ -78,33 +78,41 @@ cookie HTTP-only, valable 30 minutes. Avant de démarrer, définir `AUTH_SECRET`
 avec une valeur aléatoire d'au moins 32 caractères, par exemple `openssl rand -hex 32`.
 En production, le cookie `Secure` impose HTTPS.
 
+`ADMIN_EMAILS` contient les adresses e-mail des administrateurs, séparées par des virgules.
+Seuls ces comptes peuvent lister/gérer tous les utilisateurs, modifier les tags et la bibliothèque,
+ou utiliser l'agent IA de gestion de base. Les autres comptes ne peuvent consulter et modifier que
+leur propre profil. Les tags et la bibliothèque sont lisibles sans compte.
+Les adresses de cette liste ne peuvent pas s'inscrire publiquement. Après avoir configuré
+`ADMIN_EMAILS` et démarré l'API, créer chaque compte initialement depuis le conteneur :
+`docker compose --profile python exec python python bootstrap_admin.py` (dev) ou
+`docker compose -f docker-compose.prod.yml --profile python exec python python bootstrap_admin.py`
+(production). Le script demande les informations de compte et saisit le mot de passe sans
+l'afficher.
+
+Routes complémentaires :
+
+- `POST /api/auth/change-password` change le mot de passe après vérification de l'ancien ;
+- `GET /api/users/{id}`, `PATCH /api/users/{id}` et `DELETE /api/users/{id}` gèrent son propre profil ;
+- `GET /api/users` liste les comptes (admin uniquement) ;
+- `GET /api/tags[/{id}]` et `GET /api/library[/{id}]` sont publics ;
+- `POST`, `PATCH` et `DELETE` sur `/api/tags` et `/api/library` sont réservés aux admins ;
+- `/api/library` accepte `q`, `tag_id`, `limit` et `offset`.
+
 MySQL charge `template.sql` au premier démarrage d'un volume. Pour une base déjà créée
 avant l'ajout de `password_hash`, exécuter une migration manuelle :
 `ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`. Les comptes existants
 sans hash devront être recréés ou recevoir un mot de passe par un processus de réinitialisation.
 
-### Comptes administrateurs
+### Page d'administration
 
-Chaque compte a un rôle `user` (par défaut) ou `admin` (colonne `users.role`). Sur une base créée
-avant cette colonne, l'API l'ajoute toute seule au démarrage : aucune migration manuelle.
+`/admin` n'est accessible qu'aux comptes dont l'adresse figure dans `ADMIN_EMAILS` (créés avec
+`bootstrap_admin.py`, voir plus haut). Les autres comptes voient « Accès réservé aux
+administrateurs ». Elle a deux onglets :
 
-Nommer le premier admin (le compte doit déjà exister, créé sur `/inscription`) :
-
-```bash
-make admin EMAIL=prenom.nom@example.com            # en local
-make admin EMAIL=prenom.nom@example.com RETIRER=1  # retire les droits
-make prod-admin EMAIL=prenom.nom@example.com       # sur le serveur de prod
-```
-
-Ensuite, depuis `/admin?onglet=comptes`, un admin peut créer des comptes (utilisateur ou admin) et
-donner ou retirer les droits des autres. Il ne peut pas retirer les siens. Routes réservées aux
-admins (403 sinon) :
-
-- `GET /api/auth/admin/users` : liste des comptes ;
-- `POST /api/auth/admin/users` : crée un compte avec un rôle ;
-- `PATCH /api/auth/admin/users/{id}` : change le rôle d'un compte.
-
-Chaque création et changement de rôle est loggé (`logger="api.admin"`).
+- **Journal** : aperçu des logs du site (données d'exemple pour l'instant, le branchement à Loki
+  reste à faire) ;
+- **Comptes** (`/admin?onglet=comptes`) : liste des comptes via `GET /api/users`, avec
+  suppression via `DELETE /api/users/{id}`.
 
 ## Commandes utiles
 
@@ -131,13 +139,6 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 | `make ollama-up` | Ollama (runtime LLM) | http://localhost:11434 |
 | `make grafana-up` | Loki + Alloy + Grafana | http://localhost:3001 |
 
-### Administration
-
-| Commande | Effet |
-|----------|-------|
-| `make admin EMAIL=…` | Donne les droits admin à un compte existant (`RETIRER=1` pour les retirer) |
-| `make prod-admin EMAIL=…` | Pareil sur la stack prod (à lancer sur le serveur) |
-
 > **Ollama — assistance IA.** Le modèle est résolu depuis le `.env` de la machine via `OLLAMA_MODEL`
 > (petit en local, gros en prod), consommé à la fois par le pull et par l'app Python. Une fois le
 > service démarré (`make ollama-up`) :
@@ -147,8 +148,9 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 > | Local (léger) | `qwen2.5:3b` | `make ollama-pull` (ou `make ollama-pull MODEL=…`) |
 > | Prod (gros)   | `qwen2.5:14b` (via Infisical) | `make prod-ollama-pull` (sur le serveur) |
 >
-> L'assistance IA côté app (endpoints `/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
-> `false` en prod tant qu'il n'y a pas d'auth/rate-limit).
+> L'assistance IA côté app (endpoints `/api/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
+> `false` en prod par défaut). Le chat d'urgence est public et limité en débit; les outils de base
+> de données sont exclus du chat public et disponibles via `/api/ai/database` aux administrateurs.
 
 ## Logs (Grafana)
 
@@ -256,8 +258,9 @@ Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant 
 `REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
 MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
 config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
-`/ai/*`), `GRAFANA_ADMIN_PASSWORD` et `AUTH_SECRET` (obligatoire pour les comptes : sans lui,
-l'inscription et la connexion répondent 503). En prod, ces valeurs viennent d'Infisical.
+`/api/ai/*`), l'auth (`AUTH_SECRET`, `ADMIN_EMAILS`) et `GRAFANA_ADMIN_PASSWORD`. Sans
+`AUTH_SECRET`, l'inscription et la connexion répondent 503. En prod, ces valeurs viennent
+d'Infisical, et la stack prod refuse de démarrer si `AUTH_SECRET` ou `ADMIN_EMAILS` manque.
 
 ## Prérequis hôte
 

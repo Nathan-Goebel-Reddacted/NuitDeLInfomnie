@@ -19,7 +19,7 @@ const ONGLETS: { id: Onglet; label: string; titre: string; description: string }
     id: 'comptes',
     label: 'Comptes',
     titre: 'Gestion des comptes',
-    description: 'Créez des comptes et choisissez qui peut accéder à l’administration.',
+    description: 'Consultez et supprimez les comptes inscrits sur EpiVigile.',
   },
 ];
 
@@ -77,11 +77,11 @@ export function AdminPage() {
       />
     );
   }
-  if (user.role !== 'admin') {
+  if (!user.is_admin) {
     return (
       <Verrou
         titre="Accès réservé aux administrateurs"
-        texte="Votre compte n'a pas les droits d'administration. Demandez à un administrateur de vous les donner."
+        texte="Votre compte n'a pas les droits d'administration. Les administrateurs sont déclarés dans ADMIN_EMAILS."
         connexion={false}
       />
     );

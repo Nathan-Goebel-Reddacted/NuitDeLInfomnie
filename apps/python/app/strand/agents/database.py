@@ -5,7 +5,6 @@ from app.strand.prompts import DATABASE_PROMPT
 from app.strand.tools.database import (
     add_bibliotheque,
     add_tag,
-    add_user,
     list_tags,
     list_users,
     search_bibliotheque,
@@ -14,16 +13,13 @@ from app.strand.tools.database import (
 from app.strand.tools.incident import list_incidents, report_incident, update_incident
 
 
-@tool
-async def base_de_donnees(question: str) -> str:
-    """Spécialiste base de données : consulter et enregistrer utilisateurs, tags, bibliothèque."""
+async def run_database_agent(question: str) -> str:
     agent = Agent(
         model=get_model(),
         system_prompt=DATABASE_PROMPT,
         tools=[
             list_users,
             search_users,
-            add_user,
             list_tags,
             add_tag,
             search_bibliotheque,
@@ -35,3 +31,12 @@ async def base_de_donnees(question: str) -> str:
         name="base-de-donnees",
     )
     return str(await agent.invoke_async(question))
+
+
+@tool
+async def base_de_donnees(question: str) -> str:
+    """Spécialiste base de données réservé aux requêtes administrateur authentifiées."""
+    return await run_database_agent(question)
+
+
+__all__ = ["base_de_donnees", "run_database_agent"]

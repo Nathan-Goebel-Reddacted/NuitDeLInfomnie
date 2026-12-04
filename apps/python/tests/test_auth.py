@@ -24,7 +24,7 @@ def auth_database(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
                 "CREATE TABLE users ("
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 "nom TEXT NOT NULL, prénom TEXT NOT NULL, mail TEXT NOT NULL UNIQUE, "
-                "password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user')"
+                "password_hash TEXT NOT NULL)"
             )
         )
     monkeypatch.setattr(auth, "engine", test_engine)
@@ -114,3 +114,13 @@ def test_login_rejects_wrong_password() -> None:
         )
 
     assert error.value.status_code == 401
+
+
+def test_me_reports_admin_from_admin_emails(monkeypatch: pytest.MonkeyPatch) -> None:
+    user = auth.AuthenticatedUser(
+        id=1, first_name="Ada", last_name="Lovelace", email="ada@example.com"
+    )
+    monkeypatch.setenv("ADMIN_EMAILS", "grace@example.com, ADA@example.com")
+    assert auth.me(user).is_admin
+    monkeypatch.setenv("ADMIN_EMAILS", "grace@example.com")
+    assert not auth.me(user).is_admin

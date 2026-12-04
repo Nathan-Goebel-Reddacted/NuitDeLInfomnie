@@ -1,8 +1,7 @@
 import logging
 import os
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable
-from contextlib import asynccontextmanager
+from collections.abc import Awaitable, Callable
 from typing import Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
@@ -12,28 +11,19 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 import ai
-from admin import router as admin_router
+import catalog
+import users
 from auth import router as auth_router
 from db import engine
 from logging_setup import setup_logging
 from rate_limit import RateLimiter
-from schema import ensure_user_roles
 
 setup_logging()
 logger = logging.getLogger("api")
 front_logger = logging.getLogger("front")
 
 DOCS = os.environ.get("API_DOCS", "true").lower() == "true"
-
-
-@asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    ensure_user_roles(engine)
-    yield
-
-
 app = FastAPI(
-    lifespan=lifespan,
     title="Nuit de l'info — Python",
     docs_url="/docs" if DOCS else None,
     redoc_url="/redoc" if DOCS else None,
@@ -41,7 +31,8 @@ app = FastAPI(
 )
 api = APIRouter(prefix="/api")
 api.include_router(auth_router)
-api.include_router(admin_router)
+api.include_router(users.router)
+api.include_router(catalog.router)
 
 DB_UNREACHABLE_CODES = {1045, 2003, 2005, 2006, 2013}
 
@@ -94,7 +85,7 @@ async def access_log(
 
 
 if ai.AI_ENABLED:
-    app.include_router(ai.router)
+    api.include_router(ai.router)
 
 
 @app.get("/")

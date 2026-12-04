@@ -117,14 +117,6 @@ ollama-pull: ## Tire le modèle OLLAMA_MODEL du .env dans Ollama (override: make
 prod-ollama-pull: ## Tire OLLAMA_MODEL dans la stack prod (à lancer sur le serveur)
 	$(PROD) exec ollama ollama pull $(MODEL)
 
-.PHONY: admin
-admin: ## Donne les droits admin à un compte (make admin EMAIL=… ; RETIRER=1 pour les retirer)
-	$(COMPOSE) exec python python manage_admin.py $(EMAIL) $(if $(RETIRER),--retirer)
-
-.PHONY: prod-admin
-prod-admin: ## Pareil que admin, sur la stack prod (à lancer sur le serveur)
-	$(PROD) exec python python manage_admin.py $(EMAIL) $(if $(RETIRER),--retirer)
-
 .PHONY: grafana-up
 grafana-up: ## Démarre la stack de logs Loki + Alloy + Grafana (http://localhost:3001)
 	$(COMPOSE) up loki alloy grafana

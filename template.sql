@@ -11,8 +11,7 @@ CREATE TABLE users (
     anniversaire DATE,
     mail VARCHAR(255) NOT NULL UNIQUE,
     téléphone VARCHAR(30),
-    password_hash VARCHAR(255) NOT NULL,
-    role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
+    password_hash VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE tag (

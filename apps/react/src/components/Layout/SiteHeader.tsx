@@ -67,7 +67,7 @@ function AccountMenu() {
             {user.first_name} {user.last_name}
           </p>
           <p className="account__email">{user.email}</p>
-          {user.role === 'admin' && (
+          {user.is_admin && (
             <Link to="/admin" className="account__link" onClick={() => setOpen(false)}>
               Administration
             </Link>
