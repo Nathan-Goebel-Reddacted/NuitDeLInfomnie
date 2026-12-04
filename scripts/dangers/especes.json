@@ -1,0 +1,50 @@
+{
+  "animaux": [
+    { "id": "mamba-noir", "latin": "Dendroaspis polylepis", "nom": "Mamba noir", "danger": "Serpent très rapide au venin neurotoxique, mortel sans antivenin.", "continents": ["Africa"], "poids": 3 },
+    { "id": "vipere-heurtante", "latin": "Bitis arietans", "nom": "Vipère heurtante", "danger": "Responsable de nombreuses morsures graves en Afrique, venin qui détruit les tissus.", "continents": ["Africa", "Asia"], "poids": 3 },
+    { "id": "echide-carenee", "latin": "Echis carinatus", "nom": "Échide carénée", "danger": "Petite vipère très agressive, l'une des premières causes de morsures mortelles en Asie du Sud.", "continents": ["Asia", "Africa"], "poids": 3 },
+    { "id": "vipere-de-russell", "latin": "Daboia russelii", "nom": "Vipère de Russell", "danger": "Cause des milliers de décès par an en Asie du Sud ; venin qui empêche la coagulation.", "continents": ["Asia"], "poids": 3 },
+    { "id": "cobra-indien", "latin": "Naja naja", "nom": "Cobra indien", "danger": "Venin neurotoxique pouvant paralyser la respiration.", "continents": ["Asia"], "poids": 3 },
+    { "id": "bongare-indien", "latin": "Bungarus caeruleus", "nom": "Bongare indien", "danger": "Serpent nocturne dont la morsure, souvent indolore, peut être mortelle pendant le sommeil.", "continents": ["Asia"], "poids": 3 },
+    { "id": "fer-de-lance", "latin": "Bothrops asper", "nom": "Fer-de-lance", "danger": "Principale cause de morsures graves en Amérique centrale et au nord de l'Amérique du Sud.", "continents": ["North America", "South America"], "poids": 3 },
+    { "id": "taipan", "latin": "Oxyuranus scutellatus", "nom": "Taïpan côtier", "danger": "L'un des serpents les plus venimeux au monde.", "continents": ["Oceania"], "poids": 3 },
+    { "id": "scorpion-jaune", "latin": "Leiurus quinquestriatus", "nom": "Scorpion jaune (Leiurus)", "danger": "Piqûre très douloureuse, dangereuse pour les enfants.", "continents": ["Africa", "Asia"], "poids": 3 },
+    { "id": "androctone", "latin": "Androctonus australis", "nom": "Androctone (scorpion à queue épaisse)", "danger": "L'un des scorpions les plus dangereux d'Afrique du Nord.", "continents": ["Africa", "Asia"], "poids": 3 },
+    { "id": "crocodile-du-nil", "latin": "Crocodylus niloticus", "nom": "Crocodile du Nil", "danger": "Attaque régulièrement les personnes au bord des fleuves et des lacs.", "continents": ["Africa"], "poids": 3 },
+    { "id": "crocodile-marin", "latin": "Crocodylus porosus", "nom": "Crocodile marin", "danger": "Le plus grand reptile du monde, présent en eau douce comme en mer.", "continents": ["Asia", "Oceania"], "poids": 3 },
+    { "id": "hippopotame", "latin": "Hippopotamus amphibius", "nom": "Hippopotame", "danger": "Très territorial, l'un des grands animaux les plus meurtriers d'Afrique.", "continents": ["Africa"], "poids": 3 },
+    { "id": "ours-brun", "latin": "Ursus arctos", "nom": "Ours brun", "danger": "Peut attaquer s'il est surpris, surtout une femelle avec ses petits.", "continents": ["Europe", "Asia", "North America"], "poids": 2 },
+    { "id": "requin-blanc", "latin": "Carcharodon carcharias", "nom": "Grand requin blanc", "danger": "Responsable du plus grand nombre d'attaques graves de requins sur l'homme.", "poids": 2 },
+    { "id": "cuboméduse", "latin": "Chironex fleckeri", "nom": "Cuboméduse (guêpe de mer)", "danger": "Ses piqûres peuvent provoquer un arrêt cardiaque en quelques minutes.", "continents": ["Oceania", "Asia"], "poids": 3 },
+    { "id": "veuve-noire", "latin": "Latrodectus mactans", "nom": "Veuve noire", "danger": "Araignée au venin neurotoxique, rarement mortelle mais très douloureuse.", "continents": ["North America", "South America"], "poids": 2 }
+  ],
+  "vecteurs": [
+    { "id": "aedes-aegypti", "latin": "Aedes aegypti", "nom": "Moustique Aedes aegypti", "danger": "Transmet la dengue, le Zika, le chikungunya et la fièvre jaune.", "continents": ["Africa", "Asia", "North America", "South America", "Oceania"], "poids": 3 },
+    { "id": "moustique-tigre", "latin": "Aedes albopictus", "nom": "Moustique tigre", "danger": "Transmet la dengue et le chikungunya, s'installe aussi en Europe.", "poids": 2 },
+    { "id": "anopheles-gambiae", "latin": "Anopheles gambiae", "nom": "Anophèle (A. gambiae)", "danger": "Principal vecteur du paludisme en Afrique.", "continents": ["Africa"], "poids": 3 },
+    { "id": "anopheles-funestus", "latin": "Anopheles funestus", "nom": "Anophèle (A. funestus)", "danger": "Autre grand vecteur du paludisme en Afrique.", "continents": ["Africa"], "poids": 3 },
+    { "id": "anopheles-stephensi", "latin": "Anopheles stephensi", "nom": "Anophèle (A. stephensi)", "danger": "Vecteur du paludisme en ville, en expansion vers l'Afrique de l'Est.", "continents": ["Asia", "Africa"], "poids": 3 },
+    { "id": "anopheles-darlingi", "latin": "Anopheles darlingi", "nom": "Anophèle (A. darlingi)", "danger": "Principal vecteur du paludisme en Amazonie.", "continents": ["South America", "North America"], "poids": 3 },
+    { "id": "mouche-tsetse", "latin": "Glossina", "cle": 1456841, "nom": "Mouche tsé-tsé", "danger": "Transmet la maladie du sommeil (trypanosomiase africaine).", "continents": ["Africa"], "poids": 3 },
+    { "id": "tique-ixodes", "latin": "Ixodes ricinus", "nom": "Tique Ixodes ricinus", "danger": "Transmet la maladie de Lyme et l'encéphalite à tiques.", "poids": 2 },
+    { "id": "tique-a-pattes-noires", "latin": "Ixodes scapularis", "nom": "Tique à pattes noires", "danger": "Principal vecteur de la maladie de Lyme en Amérique du Nord.", "continents": ["North America"], "poids": 2 },
+    { "id": "triatome", "latin": "Triatoma infestans", "nom": "Punaise triatome", "danger": "Transmet la maladie de Chagas.", "continents": ["South America"], "poids": 3 },
+    { "id": "phlebotome", "latin": "Phlebotomus papatasi", "nom": "Phlébotome", "danger": "Transmet la leishmaniose cutanée.", "poids": 2 }
+  ],
+  "plantes": [
+    { "id": "mancenillier", "latin": "Hippomane mancinella", "nom": "Mancenillier", "danger": "Arbre dont la sève brûle la peau et dont le fruit est toxique ; ne pas s'abriter dessous sous la pluie." },
+    { "id": "berce-du-caucase", "latin": "Heracleum mantegazzianum", "nom": "Berce du Caucase", "danger": "Sa sève provoque de graves brûlures de la peau au soleil." },
+    { "id": "sumac-veneneux", "latin": "Toxicodendron radicans", "nom": "Sumac vénéneux", "danger": "Le contact avec ses feuilles provoque une forte allergie cutanée." },
+    { "id": "chene-vert-du-pacifique", "latin": "Toxicodendron diversilobum", "nom": "Chêne à poison", "danger": "Provoque des éruptions cutanées très irritantes." },
+    { "id": "pois-rouge", "latin": "Abrus precatorius", "nom": "Liane réglisse (pois rouge)", "danger": "Ses graines contiennent de l'abrine, un poison mortel si elles sont mâchées." },
+    { "id": "ricin", "latin": "Ricinus communis", "nom": "Ricin", "danger": "Ses graines contiennent de la ricine, très toxique." },
+    { "id": "laurier-rose", "latin": "Nerium oleander", "nom": "Laurier-rose", "danger": "Toutes les parties de la plante sont toxiques pour le cœur." },
+    { "id": "arbre-a-suicide", "latin": "Cerbera odollam", "nom": "Arbre à suicide (cerbera)", "danger": "Ses graines sont très toxiques pour le cœur." },
+    { "id": "gympie-gympie", "latin": "Dendrocnide moroides", "nom": "Gympie-gympie", "danger": "Ses poils urticants causent une douleur intense pendant des semaines." },
+    { "id": "stramoine", "latin": "Datura stramonium", "nom": "Datura (stramoine)", "danger": "Plante hallucinogène et toxique, cause d'intoxications graves." },
+    { "id": "grande-cigue", "latin": "Conium maculatum", "nom": "Grande ciguë", "danger": "Ressemble au persil sauvage, mortelle si elle est ingérée." },
+    { "id": "aconit", "latin": "Aconitum napellus", "nom": "Aconit napel", "danger": "L'une des plantes les plus toxiques d'Europe, même par contact prolongé." },
+    { "id": "belladone", "latin": "Atropa belladonna", "nom": "Belladone", "danger": "Ses baies noires, attirantes, sont mortelles." },
+    { "id": "lis-glorieux", "latin": "Gloriosa superba", "nom": "Lis glorieux", "danger": "Tubercules très toxiques, parfois confondus avec des ignames." }
+  ]
+}

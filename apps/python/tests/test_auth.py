@@ -1,7 +1,6 @@
 from collections.abc import Iterator
 from http.cookies import SimpleCookie
 
-import auth
 import pytest
 from fastapi import HTTPException, Response
 from sqlalchemy import create_engine, text
@@ -35,16 +34,6 @@ def auth_database(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
 
 
 def test_password_hash_is_salted_and_verifies_password() -> None:
-    first_hash = auth.hash_password("correct horse battery staple")
-    second_hash = auth.hash_password("correct horse battery staple")
-
-    assert first_hash != second_hash
-    assert auth.verify_password("correct horse battery staple", first_hash)
-    assert not auth.verify_password("wrong password", first_hash)
-    assert not auth.verify_password("password", "not-a-password-hash")
-
-
-def test_register_login_and_current_user_use_http_only_cookie() -> None:
     first_hash = hash_password("correct horse battery staple")
     second_hash = hash_password("correct horse battery staple")
 
@@ -73,14 +62,6 @@ def test_registration_and_login_use_password_hash_and_http_only_cookie() -> None
     cookie = SimpleCookie()
     cookie.load(registration_response.headers["set-cookie"])
     assert cookie[auth.AUTH_COOKIE_NAME]["httponly"]
-
-    with auth.engine.connect() as connection:
-        stored_hash = connection.execute(
-            text("SELECT password_hash FROM users WHERE mail = :email"),
-            {"email": "ada@example.com"},
-        ).scalar_one()
-    assert stored_hash != "long-enough-password"
-    assert auth.verify_password("long-enough-password", stored_hash)
 
     request = Request(
         {
@@ -123,7 +104,6 @@ def test_login_rejects_wrong_password() -> None:
                 "INSERT INTO users (nom, prénom, mail, password_hash) "
                 "VALUES ('Lovelace', 'Ada', 'ada@example.com', :password_hash)"
             ),
-            {"password_hash": auth.hash_password("correct-password")},
             {"password_hash": hash_password("correct-password")},
         )
 

@@ -1,13 +1,11 @@
+import { Link } from '../lib/router';
+
 export function SignupIntro() {
   return (
-    <header className="signup-intro">
-      <div className="signup-mark" aria-hidden="true">
-        N
-      </div>
-      <p className="signup-eyebrow">Bienvenue</p>
+    <header className="auth-form__intro">
       <h1 id="signup-title">Créez votre compte</h1>
-      <p className="signup-description">
-        Inscrivez-vous pour commencer. Cela ne prend qu'un instant.
+      <p>
+        Déjà inscrit ? <Link to="/connexion">Se connecter</Link>
       </p>
     </header>
   );

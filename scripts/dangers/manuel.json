@@ -1,0 +1,1094 @@
+{
+  "miseAJour": "2026-12",
+  "avertissement": "Informations générales et indicatives sur les risques sanitaires connus. Elles ne remplacent ni un avis médical ni les conseils officiels aux voyageurs : consultez un centre de vaccinations internationales et la page « Conseils aux voyageurs » du ministère des Affaires étrangères avant tout départ.",
+  "niveaux": {
+    "1": "Risque faible",
+    "2": "Risque modéré",
+    "3": "Risque élevé",
+    "4": "Risque très élevé"
+  },
+  "maladies": {
+    "paludisme": {
+      "nom": "Paludisme",
+      "transmission": "Piqûre de moustique anophèle, surtout du soir au matin.",
+      "prevention": "Moustiquaire imprégnée, répulsif, vêtements couvrants et traitement préventif prescrit par un médecin.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+    },
+    "dengue": {
+      "nom": "Dengue",
+      "transmission": "Piqûre de moustique Aedes, surtout en journée et en ville.",
+      "prevention": "Répulsif en journée, vêtements couvrants et suppression des eaux stagnantes.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    "cholera": {
+      "nom": "Choléra",
+      "transmission": "Eau ou aliments contaminés, surtout là où l'accès à l'eau potable et aux toilettes est limité.",
+      "prevention": "Eau en bouteille ou traitée, aliments bien cuits, lavage des mains ; un vaccin oral existe.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/cholera"
+    },
+    "fievre-jaune": {
+      "nom": "Fièvre jaune",
+      "transmission": "Piqûre de moustique Aedes ou Haemagogus, en zone tropicale.",
+      "prevention": "Vaccin (une dose protège à vie), souvent exigé à l'entrée du pays.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever"
+    },
+    "ebola": {
+      "nom": "Maladie à virus Ebola",
+      "transmission": "Contact direct avec les fluides d'une personne malade ou d'un animal infecté.",
+      "prevention": "Éviter tout contact avec des malades et des animaux sauvages ; suivre les consignes sanitaires locales pendant une épidémie.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/ebola-disease"
+    },
+    "mpox": {
+      "nom": "Mpox",
+      "transmission": "Contact étroit avec une personne ou un animal infecté, ou avec des objets contaminés.",
+      "prevention": "Éviter les contacts étroits avec des personnes présentant des lésions cutanées ; un vaccin existe pour les personnes exposées.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/mpox"
+    },
+    "lassa": {
+      "nom": "Fièvre de Lassa",
+      "transmission": "Aliments ou objets souillés par l'urine ou les excréments de rongeurs (rat multimammaire).",
+      "prevention": "Conserver les aliments dans des récipients fermés et éviter tout contact avec les rongeurs.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/lassa-fever"
+    },
+    "meningite": {
+      "nom": "Méningite à méningocoque",
+      "transmission": "Gouttelettes respiratoires ; épidémies en saison sèche dans la « ceinture de la méningite » africaine.",
+      "prevention": "Vaccin contre les méningocoques A, C, W, Y (et X selon les pays).",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/meningitis"
+    },
+    "peste": {
+      "nom": "Peste",
+      "transmission": "Piqûre de puce de rongeur infecté ; la forme pulmonaire se transmet entre personnes.",
+      "prevention": "Éviter les contacts avec les rongeurs et les puces, consulter vite en cas de fièvre.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/plague"
+    },
+    "rage": {
+      "nom": "Rage",
+      "transmission": "Morsure, griffure ou léchage d'un animal infecté, le plus souvent un chien.",
+      "prevention": "Ne pas approcher les animaux ; après une morsure, laver la plaie et consulter immédiatement. Un vaccin préventif existe.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/rabies"
+    },
+    "encephalite-japonaise": {
+      "nom": "Encéphalite japonaise",
+      "transmission": "Piqûre de moustique Culex, surtout en zone rurale de rizières.",
+      "prevention": "Vaccin recommandé pour les longs séjours en zone rurale, protection contre les moustiques.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis"
+    },
+    "typhoide": {
+      "nom": "Fièvre typhoïde",
+      "transmission": "Eau ou aliments contaminés.",
+      "prevention": "Hygiène alimentaire stricte, eau en bouteille ; un vaccin existe.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+    },
+    "chagas": {
+      "nom": "Maladie de Chagas",
+      "transmission": "Déjections de punaises triatomes, qui vivent dans les fissures des habitations précaires.",
+      "prevention": "Dormir sous moustiquaire dans les habitations rurales, aliments et boissons sûrs.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)"
+    },
+    "leptospirose": {
+      "nom": "Leptospirose",
+      "transmission": "Contact de la peau ou des muqueuses avec de l'eau ou de la boue souillée par l'urine d'animaux, surtout après des inondations.",
+      "prevention": "Éviter de marcher ou de se baigner dans l'eau d'inondation, porter des bottes.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/leptospirosis"
+    },
+    "schistosomiase": {
+      "nom": "Schistosomiase (bilharziose)",
+      "transmission": "Contact avec l'eau douce (lacs, rivières) contenant des larves de parasites.",
+      "prevention": "Ne pas se baigner ni marcher pieds nus dans l'eau douce.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis"
+    },
+    "leishmaniose": {
+      "nom": "Leishmaniose",
+      "transmission": "Piqûre de phlébotome (petit insecte actif la nuit).",
+      "prevention": "Répulsif, moustiquaire à mailles fines, vêtements couvrants le soir.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis"
+    },
+    "poliomyelite": {
+      "nom": "Poliomyélite",
+      "transmission": "Eau ou aliments contaminés par des selles.",
+      "prevention": "Vaccination à jour, avec un rappel recommandé avant le départ.",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis"
+    },
+    "rougeole": {
+      "nom": "Rougeole",
+      "transmission": "Voie aérienne, extrêmement contagieuse.",
+      "prevention": "Deux doses de vaccin (ROR).",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/measles"
+    }
+  },
+  "pays": [
+    {
+      "code": "COD",
+      "niveau": 4,
+      "resume": "Paludisme toute l'année et épidémies répétées d'Ebola, de mpox et de choléra.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Présent dans tout le pays, toute l'année ; l'un des pays qui compte le plus de cas au monde."
+        },
+        {
+          "maladie": "ebola",
+          "detail": "Plus de quinze épidémies depuis 1976, dont celle du Nord-Kivu (2018-2020), la deuxième plus grave jamais enregistrée."
+        },
+        {
+          "maladie": "mpox",
+          "detail": "Endémique dans plusieurs provinces, avec une forte hausse des cas depuis 2023."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies fréquentes autour des Grands Lacs et dans les camps de déplacés."
+        }
+      ],
+      "zone": {
+        "nom": "Goma, Nord-Kivu",
+        "pourquoi": "Les déplacements de population liés aux conflits, la densité des camps et l'accès difficile aux soins y favorisent Ebola, le choléra et le mpox.",
+        "recherche": "Goma Lake Kivu",
+        "image": {
+          "fichier": "/zones/cod.jpg",
+          "titre": "Lac Kivu 2.jpg",
+          "auteur": "Grace Tshiyonga",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lac_Kivu_2.jpg"
+        }
+      }
+    },
+    {
+      "code": "NGA",
+      "niveau": 4,
+      "resume": "Pays le plus touché au monde par le paludisme, et foyer principal de la fièvre de Lassa.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Environ un quart des cas mondiaux de paludisme sont recensés au Nigeria."
+        },
+        {
+          "maladie": "lassa",
+          "detail": "Endémique, avec un pic chaque année pendant la saison sèche (décembre à avril)."
+        },
+        {
+          "maladie": "meningite",
+          "detail": "Le nord du pays fait partie de la ceinture africaine de la méningite."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies régulières pendant la saison des pluies."
+        }
+      ],
+      "zone": {
+        "nom": "État d'Edo (Benin City)",
+        "pourquoi": "Avec l'État d'Ondo, il concentre chaque année la majorité des cas confirmés de fièvre de Lassa du pays.",
+        "recherche": "Benin City Edo",
+        "image": {
+          "fichier": "/zones/nga.jpg",
+          "titre": "High-Way in Benin City, Edo State.jpg",
+          "auteur": "Faithfulness Opadeji",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:High-Way_in_Benin_City,_Edo_State.jpg"
+        }
+      }
+    },
+    {
+      "code": "SDS",
+      "niveau": 4,
+      "resume": "Paludisme très répandu et épidémies de choléra dans un système de santé très fragile.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Première cause de consultation dans le pays."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies répétées, aggravées par les inondations et les déplacements de population."
+        },
+        {
+          "maladie": "rougeole",
+          "detail": "Faible couverture vaccinale, épidémies fréquentes chez les enfants."
+        }
+      ],
+      "zone": {
+        "nom": "Juba",
+        "pourquoi": "La capitale accueille de nombreux déplacés ; l'accès limité à l'eau potable y favorise le choléra.",
+        "recherche": "Juba South Sudan",
+        "image": {
+          "fichier": "/zones/sds.jpg",
+          "titre": "Juba City.jpg",
+          "auteur": "Rigan123",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Juba_City.jpg"
+        }
+      }
+    },
+    {
+      "code": "SOM",
+      "niveau": 4,
+      "resume": "Choléra quasi permanent, rougeole et paludisme, sur fond de sécheresses et de déplacements.",
+      "risques": [
+        {
+          "maladie": "cholera",
+          "detail": "Transmission presque continue depuis plusieurs années, avec des pics lors des sécheresses et des inondations."
+        },
+        {
+          "maladie": "rougeole",
+          "detail": "Épidémies fréquentes dans les camps de déplacés."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Présent surtout dans le sud du pays."
+        }
+      ],
+      "zone": {
+        "nom": "Mogadiscio",
+        "pourquoi": "Des centaines de milliers de déplacés vivent dans des camps autour de la ville, avec peu d'eau potable et d'assainissement.",
+        "recherche": "Mogadishu",
+        "image": {
+          "fichier": "/zones/som.jpg",
+          "titre": "A man carries a huge hammerhead through the streets of Mogadishu.jpg",
+          "auteur": "Marco Gualazzini",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_man_carries_a_huge_hammerhead_through_the_streets_of_Mogadishu.jpg"
+        }
+      }
+    },
+    {
+      "code": "YEM",
+      "niveau": 4,
+      "resume": "L'une des plus grandes épidémies de choléra jamais documentées, depuis 2016.",
+      "risques": [
+        {
+          "maladie": "cholera",
+          "detail": "Plus de deux millions de cas suspects depuis 2016, en lien avec la destruction des réseaux d'eau."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies dans les zones côtières, notamment à Hodeïda et Aden."
+        },
+        {
+          "maladie": "rougeole",
+          "detail": "Couverture vaccinale en baisse, épidémies régulières."
+        }
+      ],
+      "zone": {
+        "nom": "Sanaa",
+        "pourquoi": "Les dégâts sur les réseaux d'eau et d'assainissement y entretiennent la transmission du choléra.",
+        "recherche": "Sanaa old city",
+        "image": {
+          "fichier": "/zones/yem.jpg",
+          "titre": "Old City Market, Sanaa (10035332343).jpg",
+          "auteur": "Rod Waddington from Kergunyah, Australia",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg"
+        }
+      }
+    },
+    {
+      "code": "SDN",
+      "niveau": 4,
+      "resume": "Choléra, dengue et paludisme, aggravés par le conflit et l'effondrement du système de santé.",
+      "risques": [
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies de grande ampleur depuis 2023."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies dans l'est et le centre du pays."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Pic après la saison des pluies (septembre à novembre)."
+        }
+      ],
+      "zone": {
+        "nom": "Kassala",
+        "pourquoi": "L'est du pays connaît des épidémies récurrentes de dengue et de chikungunya, et accueille de nombreux déplacés.",
+        "recherche": "Kassala",
+        "image": {
+          "fichier": "/zones/sdn.jpg",
+          "titre": "Kassala center Totil.jpg",
+          "auteur": "Bertramz",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Kassala_center_Totil.jpg"
+        }
+      }
+    },
+    {
+      "code": "HTI",
+      "niveau": 3,
+      "resume": "Retour du choléra depuis 2022, dengue et paludisme.",
+      "risques": [
+        {
+          "maladie": "cholera",
+          "detail": "Réapparu en 2022 après trois ans sans cas confirmé."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Présente toute l'année, surtout en saison des pluies."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Avec la République dominicaine, seul pays des Caraïbes où le paludisme reste endémique."
+        }
+      ],
+      "zone": {
+        "nom": "Port-au-Prince",
+        "pourquoi": "Les quartiers densément peuplés, avec un accès limité à l'eau potable, sont les plus touchés par le choléra.",
+        "recherche": "Port-au-Prince Haiti city",
+        "image": {
+          "fichier": "/zones/hti.jpg",
+          "titre": "US Navy 100316-N-5961C-020 An aerial view of Port-au-Prince, Haiti shows the proximity of homes, many damaged in a major earthquake and subsequent aftershocks.jpg",
+          "auteur": "U.S. Navy photo by Senior Chief Mass Communication Specialist Spike Call",
+          "licence": "Public domain",
+          "licenceUrl": null,
+          "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100316-N-5961C-020_An_aerial_view_of_Port-au-Prince,_Haiti_shows_the_proximity_of_homes,_many_damaged_in_a_major_earthquake_and_subsequent_aftershocks.jpg"
+        }
+      }
+    },
+    {
+      "code": "TCD",
+      "niveau": 3,
+      "resume": "Paludisme, méningite et rougeole dans la bande sahélienne.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Forte transmission pendant et après la saison des pluies."
+        },
+        {
+          "maladie": "meningite",
+          "detail": "Le pays est entièrement situé dans la ceinture de la méningite."
+        },
+        {
+          "maladie": "rougeole",
+          "detail": "Épidémies régulières chez les enfants."
+        }
+      ],
+      "zone": {
+        "nom": "N'Djamena",
+        "pourquoi": "Située au confluent du Chari et du Logone, la capitale connaît une forte transmission du paludisme en saison des pluies.",
+        "recherche": "Chari river Chad",
+        "image": {
+          "fichier": "/zones/tcd.jpg",
+          "titre": "Chari River (23265844792).jpg",
+          "auteur": "David Stanley from Nanaimo, Canada",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Chari_River_(23265844792).jpg"
+        }
+      }
+    },
+    {
+      "code": "NER",
+      "niveau": 3,
+      "resume": "Paludisme et épidémies de méningite en saison sèche.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Pic de juillet à novembre."
+        },
+        {
+          "maladie": "meningite",
+          "detail": "Épidémies fréquentes de janvier à juin, dans la ceinture de la méningite."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies lors des inondations de la saison des pluies."
+        }
+      ],
+      "zone": {
+        "nom": "Niamey",
+        "pourquoi": "Les crues du fleuve Niger y favorisent le paludisme et le choléra pendant la saison des pluies.",
+        "recherche": "Niamey Niger river",
+        "image": {
+          "fichier": "/zones/ner.jpg",
+          "titre": "Niger river in Niamey.jpg",
+          "auteur": "diasUndKompott",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Niger_river_in_Niamey.jpg"
+        }
+      }
+    },
+    {
+      "code": "MLI",
+      "niveau": 3,
+      "resume": "Paludisme, méningite et fièvre jaune.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Transmission intense pendant la saison des pluies, de juin à novembre."
+        },
+        {
+          "maladie": "meningite",
+          "detail": "Épidémies en saison sèche."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Le vaccin est recommandé pour tout voyageur."
+        }
+      ],
+      "zone": {
+        "nom": "Mopti, delta intérieur du Niger",
+        "pourquoi": "Les zones inondées du delta offrent un habitat idéal aux moustiques vecteurs du paludisme.",
+        "recherche": "Mopti",
+        "image": {
+          "fichier": "/zones/mli.jpg",
+          "titre": "July 2004, boats in Mopti 3.jpg",
+          "auteur": "Syced",
+          "licence": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "page": "https://commons.wikimedia.org/wiki/File:July_2004,_boats_in_Mopti_3.jpg"
+        }
+      }
+    },
+    {
+      "code": "BFA",
+      "niveau": 3,
+      "resume": "Paludisme, méningite et épidémies de dengue.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Présent dans tout le pays, première cause d'hospitalisation."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Épidémie majeure en 2023, surtout à Ouagadougou et Bobo-Dioulasso."
+        },
+        {
+          "maladie": "meningite",
+          "detail": "Épidémies en saison sèche."
+        }
+      ],
+      "zone": {
+        "nom": "Ouagadougou",
+        "pourquoi": "La capitale a concentré la majorité des cas lors de l'épidémie de dengue de 2023.",
+        "recherche": "Ouagadougou panorama",
+        "image": {
+          "fichier": "/zones/bfa.jpg",
+          "titre": "Ouagadougou-P1.jpg",
+          "auteur": "Soman stitched by Marku1988  This  panoramic image was created with Panorama Perfect (stitched images may differ from re",
+          "licence": "Public domain",
+          "licenceUrl": null,
+          "page": "https://commons.wikimedia.org/wiki/File:Ouagadougou-P1.jpg"
+        }
+      }
+    },
+    {
+      "code": "GIN",
+      "niveau": 3,
+      "resume": "Paludisme, fièvre de Lassa et épidémies d'Ebola dans le passé.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Transmission toute l'année, surtout en zone forestière."
+        },
+        {
+          "maladie": "ebola",
+          "detail": "Point de départ de l'épidémie d'Afrique de l'Ouest (2014-2016) ; nouvelle épidémie en 2021."
+        },
+        {
+          "maladie": "lassa",
+          "detail": "Cas réguliers en Guinée forestière."
+        }
+      ],
+      "zone": {
+        "nom": "Guinée forestière (Nzérékoré)",
+        "pourquoi": "C'est dans cette région que l'épidémie d'Ebola de 2014 et celle de 2021 ont commencé.",
+        "recherche": "Nzerekore",
+        "image": {
+          "fichier": "/zones/gin.jpg",
+          "titre": "ߒߛߙߍߜߍ߬ߘߍ߫ ߡߙߊ߬ߓߊ߰ߘߊ ߞߎ߲߬ߠߊ߬ߛߌ߰ߟߌ߬ ߓߏ߲ ߁߭.jpg",
+          "auteur": "Lancine.kounfantoh.fofana",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%DF%92%DF%9B%DF%99%DF%8D%DF%9C%DF%8D%DF%AC%DF%98%DF%8D%DF%AB_%DF%A1%DF%99%DF%8A%DF%AC%DF%93%DF%8A%DF%B0%DF%98%DF%8A_%DF%9E%DF%8E%DF%B2%DF%AC%DF%A0%DF%8A%DF%AC%DF%9B%DF%8C%DF%B0%DF%9F%DF%8C%DF%AC_%DF%93%DF%8F%DF%B2_%DF%81%DF%AD.jpg"
+        }
+      }
+    },
+    {
+      "code": "SLE",
+      "niveau": 3,
+      "resume": "Paludisme, fièvre de Lassa et séquelles de l'épidémie d'Ebola.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Transmission toute l'année dans tout le pays."
+        },
+        {
+          "maladie": "lassa",
+          "detail": "Endémique dans l'est du pays."
+        },
+        {
+          "maladie": "ebola",
+          "detail": "Pays le plus touché par l'épidémie de 2014-2016."
+        }
+      ],
+      "zone": {
+        "nom": "Kenema",
+        "pourquoi": "Le district de Kenema est l'un des principaux foyers de fièvre de Lassa d'Afrique de l'Ouest.",
+        "recherche": "Kenema",
+        "image": {
+          "fichier": "/zones/sle.jpg",
+          "titre": "Kenema.jpg",
+          "auteur": "dorothy.voorhees",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Kenema.jpg"
+        }
+      }
+    },
+    {
+      "code": "LBR",
+      "niveau": 3,
+      "resume": "Paludisme, fièvre de Lassa et rougeole.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Transmission intense toute l'année."
+        },
+        {
+          "maladie": "lassa",
+          "detail": "Cas réguliers, surtout dans le comté de Nimba."
+        },
+        {
+          "maladie": "ebola",
+          "detail": "Fortement touché par l'épidémie de 2014-2016."
+        }
+      ],
+      "zone": {
+        "nom": "Monrovia",
+        "pourquoi": "Les quartiers denses de la capitale ont été au cœur de l'épidémie d'Ebola de 2014.",
+        "recherche": "Monrovia aerial",
+        "image": {
+          "fichier": "/zones/lbr.jpg",
+          "titre": "An aerial view of the West Point area of Monrovia.jpg",
+          "auteur": "Mark Fischer",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_the_West_Point_area_of_Monrovia.jpg"
+        }
+      }
+    },
+    {
+      "code": "CMR",
+      "niveau": 3,
+      "resume": "Paludisme, choléra et cas de mpox.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Présent dans tout le pays, toute l'année."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies dans le Littoral et l'Extrême-Nord."
+        },
+        {
+          "maladie": "mpox",
+          "detail": "Cas réguliers dans les régions forestières."
+        }
+      ],
+      "zone": {
+        "nom": "Douala",
+        "pourquoi": "Grande ville portuaire aux nombreux quartiers sans assainissement, régulièrement touchée par le choléra.",
+        "recherche": "Douala Wouri",
+        "image": {
+          "fichier": "/zones/cmr.jpg",
+          "titre": "Pont Wouri 1.jpg",
+          "auteur": "Steve Mvondo",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pont_Wouri_1.jpg"
+        }
+      }
+    },
+    {
+      "code": "UGA",
+      "niveau": 3,
+      "resume": "Paludisme, épidémies d'Ebola et fièvre jaune.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Parmi les pays qui comptent le plus de cas au monde."
+        },
+        {
+          "maladie": "ebola",
+          "detail": "Épidémie de virus Soudan en 2022, partie du district de Mubende."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Vaccin exigé à l'entrée du pays."
+        }
+      ],
+      "zone": {
+        "nom": "District de Mubende",
+        "pourquoi": "Point de départ de l'épidémie d'Ebola (virus Soudan) de 2022.",
+        "recherche": "Mubende",
+        "image": {
+          "fichier": "/zones/uga.jpg",
+          "titre": "Camping in front of Nakayima Hotel, Mubende, Uganda.jpg",
+          "auteur": "Jan van Bekkum",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camping_in_front_of_Nakayima_Hotel,_Mubende,_Uganda.jpg"
+        }
+      }
+    },
+    {
+      "code": "ETH",
+      "niveau": 3,
+      "resume": "Paludisme dans les basses terres, choléra et leishmaniose.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Présent sous 2 000 m d'altitude ; Addis-Abeba est épargnée."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies répétées depuis 2022."
+        },
+        {
+          "maladie": "leishmaniose",
+          "detail": "Leishmaniose viscérale dans le nord-ouest du pays."
+        }
+      ],
+      "zone": {
+        "nom": "Gambela",
+        "pourquoi": "Région de basses terres humides où la transmission du paludisme est la plus forte du pays.",
+        "recherche": "Gambela",
+        "image": {
+          "fichier": "/zones/eth.jpg",
+          "titre": "Assossa-Gambela-Saio.JPG",
+          "auteur": "Dachard",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Assossa-Gambela-Saio.JPG"
+        }
+      }
+    },
+    {
+      "code": "MOZ",
+      "niveau": 3,
+      "resume": "Paludisme, choléra après les cyclones et bilharziose.",
+      "risques": [
+        {
+          "maladie": "paludisme",
+          "detail": "Transmission toute l'année dans tout le pays."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Épidémies après les cyclones et les inondations."
+        },
+        {
+          "maladie": "schistosomiase",
+          "detail": "Très répandue dans les lacs et les rivières."
+        }
+      ],
+      "zone": {
+        "nom": "Beira",
+        "pourquoi": "Après le cyclone Idai (2019), les inondations y ont provoqué une épidémie de choléra.",
+        "recherche": "Beira Mozambique",
+        "image": {
+          "fichier": "/zones/moz.jpg",
+          "titre": "Beira center 2000.jpg",
+          "auteur": "SSgt Robert Talenti, USAF",
+          "licence": "Public domain",
+          "licenceUrl": null,
+          "page": "https://commons.wikimedia.org/wiki/File:Beira_center_2000.jpg"
+        }
+      }
+    },
+    {
+      "code": "MDG",
+      "niveau": 3,
+      "resume": "Paludisme et peste, encore présente chaque année.",
+      "risques": [
+        {
+          "maladie": "peste",
+          "detail": "Cas chaque année de septembre à avril, surtout sur les hauts plateaux ; épidémie urbaine en 2017."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Surtout sur les côtes."
+        },
+        {
+          "maladie": "rougeole",
+          "detail": "Grande épidémie en 2018-2019."
+        }
+      ],
+      "zone": {
+        "nom": "Antananarivo",
+        "pourquoi": "En 2017, une épidémie de peste pulmonaire a touché la capitale, ce qui est rare en ville.",
+        "recherche": "Antananarivo panorama",
+        "image": {
+          "fichier": "/zones/mdg.jpg",
+          "titre": "Panorama of Antananarivo (3953594664).jpg",
+          "auteur": "Antony Stanley from Gloucester, UK",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Antananarivo_(3953594664).jpg"
+        }
+      }
+    },
+    {
+      "code": "IND",
+      "niveau": 2,
+      "resume": "Dengue, paludisme, encéphalite japonaise et rage.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies chaque année après la mousson, dans les grandes villes."
+        },
+        {
+          "maladie": "rage",
+          "detail": "Environ un tiers des décès dus à la rage dans le monde."
+        },
+        {
+          "maladie": "encephalite-japonaise",
+          "detail": "Épidémies saisonnières, surtout dans le nord-est et l'Uttar Pradesh."
+        },
+        {
+          "maladie": "typhoide",
+          "detail": "Fréquente, avec des souches résistantes aux antibiotiques."
+        }
+      ],
+      "zone": {
+        "nom": "Gorakhpur, Uttar Pradesh",
+        "pourquoi": "Région de rizières longtemps la plus touchée du pays par l'encéphalite japonaise.",
+        "recherche": "Gorakhpur",
+        "image": {
+          "fichier": "/zones/ind.jpg",
+          "titre": "Gorakhpur Junction railway station.jpg",
+          "auteur": "Benison P Baby",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gorakhpur_Junction_railway_station.jpg"
+        }
+      }
+    },
+    {
+      "code": "BGD",
+      "niveau": 2,
+      "resume": "Dengue, choléra et typhoïde.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémie record en 2023, avec plus de 1 700 décès."
+        },
+        {
+          "maladie": "cholera",
+          "detail": "Endémique, avec des pics avant et après la mousson."
+        },
+        {
+          "maladie": "typhoide",
+          "detail": "Très fréquente dans les zones urbaines."
+        }
+      ],
+      "zone": {
+        "nom": "Dacca",
+        "pourquoi": "La très forte densité de la capitale et les eaux stagnantes de la mousson favorisent la dengue.",
+        "recherche": "Dhaka city",
+        "image": {
+          "fichier": "/zones/bgd.jpg",
+          "titre": "Dhaka city college.jpg",
+          "auteur": "Nadiraaktar",
+          "licence": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "page": "https://commons.wikimedia.org/wiki/File:Dhaka_city_college.jpg"
+        }
+      }
+    },
+    {
+      "code": "PAK",
+      "niveau": 2,
+      "resume": "Dengue, typhoïde ultrarésistante et poliomyélite encore présente.",
+      "risques": [
+        {
+          "maladie": "typhoide",
+          "detail": "Souche ultrarésistante (XDR) apparue dans le Sindh en 2016."
+        },
+        {
+          "maladie": "poliomyelite",
+          "detail": "L'un des deux derniers pays où le poliovirus sauvage circule encore."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies après la mousson."
+        }
+      ],
+      "zone": {
+        "nom": "Karachi, Sindh",
+        "pourquoi": "Foyer de la typhoïde ultrarésistante, transmise par l'eau contaminée.",
+        "recherche": "Karachi",
+        "image": {
+          "fichier": "/zones/pak.jpg",
+          "titre": "Karachi from above.jpg",
+          "auteur": "Bilalhassan88",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Karachi_from_above.jpg"
+        }
+      }
+    },
+    {
+      "code": "IDN",
+      "niveau": 2,
+      "resume": "Dengue dans tout l'archipel, paludisme en Papouasie, rage.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Présente dans tout le pays, toute l'année."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Concentré en Papouasie et dans l'est de l'archipel."
+        },
+        {
+          "maladie": "rage",
+          "detail": "Présente dans de nombreuses îles, dont Bali."
+        }
+      ],
+      "zone": {
+        "nom": "Papouasie (Jayapura)",
+        "pourquoi": "La Papouasie concentre la grande majorité des cas de paludisme du pays.",
+        "recherche": "Jayapura",
+        "image": {
+          "fichier": "/zones/idn.jpg",
+          "titre": "Jayapura dari Bukit Jayapura.jpg",
+          "auteur": "Dimas H (WMID)",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Jayapura_dari_Bukit_Jayapura.jpg"
+        }
+      }
+    },
+    {
+      "code": "PHL",
+      "niveau": 2,
+      "resume": "Dengue, leptospirose après les inondations et rage.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies pendant la saison des pluies (juin à novembre)."
+        },
+        {
+          "maladie": "leptospirose",
+          "detail": "Pics après les typhons et les inondations."
+        },
+        {
+          "maladie": "rage",
+          "detail": "Présente dans tout le pays."
+        }
+      ],
+      "zone": {
+        "nom": "Manille",
+        "pourquoi": "Les inondations fréquentes pendant la saison des typhons provoquent des épidémies de leptospirose.",
+        "recherche": "Manila skyline",
+        "image": {
+          "fichier": "/zones/phl.jpg",
+          "titre": "Skyline in Manila 36.jpg",
+          "auteur": "SwarmCheng",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Skyline_in_Manila_36.jpg"
+        }
+      }
+    },
+    {
+      "code": "VNM",
+      "niveau": 1,
+      "resume": "Dengue et encéphalite japonaise.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies dans le sud, surtout en saison des pluies."
+        },
+        {
+          "maladie": "encephalite-japonaise",
+          "detail": "Présente dans les zones rurales de rizières."
+        },
+        {
+          "maladie": "rage",
+          "detail": "Présente dans tout le pays."
+        }
+      ],
+      "zone": {
+        "nom": "Delta du Mékong",
+        "pourquoi": "Rizières et eaux stagnantes y favorisent les moustiques de la dengue et de l'encéphalite japonaise.",
+        "recherche": "Mekong Delta",
+        "image": {
+          "fichier": "/zones/vnm.jpg",
+          "titre": "Vietnam, Phong Dien, Mekong Delta, River.jpg",
+          "auteur": "Vyacheslav Argenberg",
+          "licence": "CC BY 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vietnam,_Phong_Dien,_Mekong_Delta,_River.jpg"
+        }
+      }
+    },
+    {
+      "code": "BRA",
+      "niveau": 2,
+      "resume": "Dengue record, fièvre jaune en zone forestière et paludisme en Amazonie.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémie record en 2024, avec plus de six millions de cas probables."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Vaccin recommandé dans la plupart des États."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Concentré dans la région amazonienne."
+        }
+      ],
+      "zone": {
+        "nom": "Manaus, Amazonie",
+        "pourquoi": "L'Amazonie concentre presque tous les cas de paludisme du pays, et la fièvre jaune y circule en forêt.",
+        "recherche": "Manaus",
+        "image": {
+          "fichier": "/zones/bra.jpg",
+          "titre": "Architecture in Manaus, Brazil. March 2024 01.jpg",
+          "auteur": "Ridiculopathy",
+          "licence": "CC0",
+          "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "page": "https://commons.wikimedia.org/wiki/File:Architecture_in_Manaus,_Brazil._March_2024_01.jpg"
+        }
+      }
+    },
+    {
+      "code": "COL",
+      "niveau": 2,
+      "resume": "Dengue, paludisme sur la côte Pacifique et fièvre jaune.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Présente sous 2 200 m d'altitude."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Concentré sur la côte Pacifique, notamment dans le Chocó."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Vaccin recommandé pour plusieurs régions."
+        }
+      ],
+      "zone": {
+        "nom": "Chocó (Quibdó)",
+        "pourquoi": "Région de forêt tropicale très humide, la plus touchée du pays par le paludisme.",
+        "recherche": "Quibdó",
+        "image": {
+          "fichier": "/zones/col.jpg",
+          "titre": "Ciudad de Quibdo.jpg",
+          "auteur": "Danielcuesta",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ciudad_de_Quibdo.jpg"
+        }
+      }
+    },
+    {
+      "code": "PER",
+      "niveau": 2,
+      "resume": "Dengue dans le nord, paludisme en Amazonie et fièvre jaune.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Épidémie majeure en 2023 sur la côte nord."
+        },
+        {
+          "maladie": "paludisme",
+          "detail": "Concentré dans la région de Loreto."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Vaccin recommandé pour l'Amazonie."
+        }
+      ],
+      "zone": {
+        "nom": "Iquitos, Loreto",
+        "pourquoi": "La région de Loreto, en pleine Amazonie, concentre la majorité des cas de paludisme du pays.",
+        "recherche": "Belen Iquitos",
+        "image": {
+          "fichier": "/zones/per.jpg",
+          "titre": "Belen Iquitos Peru.JPG",
+          "auteur": "No machine-readable author provided. Ctrl303~commonswiki assumed (based on copyright claims).",
+          "licence": "Public domain",
+          "licenceUrl": null,
+          "page": "https://commons.wikimedia.org/wiki/File:Belen_Iquitos_Peru.JPG"
+        }
+      }
+    },
+    {
+      "code": "BOL",
+      "niveau": 2,
+      "resume": "Maladie de Chagas, dengue et fièvre jaune.",
+      "risques": [
+        {
+          "maladie": "chagas",
+          "detail": "L'un des pays où la maladie est la plus répandue."
+        },
+        {
+          "maladie": "dengue",
+          "detail": "Épidémies dans les basses terres de l'est."
+        },
+        {
+          "maladie": "fievre-jaune",
+          "detail": "Vaccin recommandé pour les régions de l'est."
+        }
+      ],
+      "zone": {
+        "nom": "Santa Cruz de la Sierra",
+        "pourquoi": "Les basses terres de l'est sont les plus touchées par la dengue et abritent les punaises vectrices de Chagas.",
+        "recherche": "Plaza 24 de Septiembre Santa Cruz",
+        "image": {
+          "fichier": "/zones/bol.jpg",
+          "titre": "Santa Cruz La plaza 24 de septiembre.JPG",
+          "auteur": "Marcotbb",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_La_plaza_24_de_septiembre.JPG"
+        }
+      }
+    },
+    {
+      "code": "MEX",
+      "niveau": 1,
+      "resume": "Dengue sur les côtes et dans le sud.",
+      "risques": [
+        {
+          "maladie": "dengue",
+          "detail": "Présente sur les côtes du Golfe et du Pacifique, surtout de juin à novembre."
+        },
+        {
+          "maladie": "chagas",
+          "detail": "Présente dans les zones rurales du sud."
+        },
+        {
+          "maladie": "rage",
+          "detail": "Risque lié aux chauves-souris et aux animaux sauvages."
+        }
+      ],
+      "zone": {
+        "nom": "Veracruz",
+        "pourquoi": "L'État côtier de Veracruz est régulièrement parmi les plus touchés par la dengue.",
+        "recherche": "Veracruz city",
+        "image": {
+          "fichier": "/zones/mex.jpg",
+          "titre": "Miguel Aleman Blvd, Veracruz, p1 2019.jpg",
+          "auteur": "Carlos Valenzuela",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Miguel_Aleman_Blvd,_Veracruz,_p1_2019.jpg"
+        }
+      }
+    }
+  ]
+}

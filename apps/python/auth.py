@@ -10,10 +10,6 @@ from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
-from db import engine
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
-from pydantic import BaseModel, Field, field_validator
-from rate_limit import RateLimiter
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
@@ -21,7 +17,7 @@ from sqlalchemy.engine import RowMapping
 from sqlalchemy.exc import IntegrityError
 
 from db import engine
-from ratelimit import RateLimiter
+from rate_limit import RateLimiter
 
 logger = logging.getLogger("api.auth")
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -97,9 +93,6 @@ def verify_password(password: str, encoded_hash: str) -> bool:
         if algorithm != PASSWORD_HASH_NAME or iterations != PASSWORD_HASH_ITERATIONS:
             return False
         salt = base64.urlsafe_b64decode(salt_text + "=" * (-len(salt_text) % 4))
-        expected_digest = base64.urlsafe_b64decode(
-            digest_text + "=" * (-len(digest_text) % 4)
-        )
         expected_digest = base64.urlsafe_b64decode(digest_text + "=" * (-len(digest_text) % 4))
     except (ValueError, binascii.Error):
         return False
@@ -145,7 +138,6 @@ def _set_auth_cookie(response: Response, user_id: int, secret: str) -> None:
         value=token,
         max_age=AUTH_TOKEN_TTL_SECONDS,
         path=AUTH_COOKIE_PATH,
-        secure=os.environ.get("AUTH_COOKIE_SECURE", "false").lower() == "true",
         secure=_secure_cookie(),
         httponly=True,
         samesite="lax",
@@ -169,10 +161,6 @@ def _current_user(request: Request) -> AuthenticatedUser:
             detail="Authentification requise.",
         )
 
-    try:
-        claims = jwt.decode(
-            token,
-            _auth_secret(),
     secret = _auth_secret()
     try:
         claims = jwt.decode(
@@ -202,9 +190,6 @@ def _current_user(request: Request) -> AuthenticatedUser:
         )
 
     if row is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED, detail="Session invalide."
-        )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session invalide.")
     return _public_user(row)
 
@@ -303,7 +288,6 @@ def logout(response: Response) -> dict[str, str]:
     response.delete_cookie(
         key=AUTH_COOKIE_NAME,
         path=AUTH_COOKIE_PATH,
-        secure=os.environ.get("AUTH_COOKIE_SECURE", "false").lower() == "true",
         secure=_secure_cookie(),
         httponly=True,
         samesite="lax",

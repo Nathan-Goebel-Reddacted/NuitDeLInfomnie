@@ -1,11 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import './styles/theme.css';
 import { App } from './App';
 import { installErrorReporting } from './lib/logger';
-import { ErrorDemo } from './pages/ErrorDemo';
 
 installErrorReporting();
 
-const page = window.location.pathname === '/demo-erreurs' ? <ErrorDemo /> : <App />;
-
-createRoot(document.getElementById('root')!).render(<StrictMode>{page}</StrictMode>);
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

@@ -19,6 +19,7 @@ export function SignupCredentialsFields() {
         minLength={8}
         name="password"
         placeholder="8 caractères minimum"
+        aria-describedby="force-mot-de-passe"
         required
         type="password"
       />

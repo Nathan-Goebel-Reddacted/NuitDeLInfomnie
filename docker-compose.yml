@@ -50,7 +50,6 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       - ./template.sql:/docker-entrypoint-initdb.d/001-template.sql:ro
-      - ./template.sql:/docker-entrypoint-initdb.d/template.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
       interval: 10s
