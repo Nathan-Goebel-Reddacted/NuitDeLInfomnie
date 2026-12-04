@@ -19,9 +19,10 @@ services:
     build:
       context: ./apps/python
       target: prod
-    ports:
-      - "127.0.0.1:8000:8000"
     environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      AI_ENABLED: ${AI_ENABLED:-false}
       DB_HOST: mysql
       DB_PORT: "3306"
       DB_NAME: ${MYSQL_DATABASE:-NDI_data}
@@ -31,6 +32,8 @@ services:
       AUTH_COOKIE_SECURE: "true"
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
       API_DOCS: ${API_DOCS:-false}
+    ports:
+      - "127.0.0.1:8000:8000"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/').status == 200 else 1)"]
@@ -52,8 +55,27 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       - ./template.sql:/docker-entrypoint-initdb.d/001-template.sql:ro
+      - ./template.sql:/docker-entrypoint-initdb.d/template.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: "30s"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -130,5 +152,6 @@ services:
 
 volumes:
   mysql-data:
+  ollama-data:
   loki-data:
   grafana-data:

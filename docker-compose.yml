@@ -19,9 +19,10 @@ services:
     build:
       context: ./apps/python
       target: dev
-    ports:
-      - "8000:8000"
     environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      AI_ENABLED: ${AI_ENABLED:-false}
       DB_HOST: mysql
       DB_PORT: "3306"
       DB_NAME: ${MYSQL_DATABASE:-NDI_data}
@@ -30,12 +31,11 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:-}
       AUTH_COOKIE_SECURE: "false"
       DEMO_ERRORS: ${DEMO_ERRORS:-true}
+    ports:
+      - "8000:8000"
     volumes:
       - ./apps/python:/app
 
-  # Base de données optionnelle (profil mysql). Les stacks applicatives n'en
-  # dépendent pas par défaut : ajouter un `depends_on: {mysql: {condition:
-  # service_healthy}}` dans le service qui en a besoin.
   mysql:
     profiles: ["mysql"]
     image: mysql:8.4
@@ -50,11 +50,23 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       - ./template.sql:/docker-entrypoint-initdb.d/001-template.sql:ro
+      - ./template.sql:/docker-entrypoint-initdb.d/template.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    dns:
+      - ${DNS1:-1.1.1.1}
+      - ${DNS2:-8.8.8.8}
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-data:/root/.ollama
 
   loki:
     profiles: ["logs"]
@@ -124,5 +136,6 @@ services:
 
 volumes:
   mysql-data:
+  ollama-data:
   loki-data:
   grafana-data:
