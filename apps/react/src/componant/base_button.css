@@ -1,28 +1,30 @@
 .base-button {
-  align-items: center;
-  background-color: #2563eb;
-  border: 0;
-  border-radius: 0.375rem;
-  color: #fff;
-  cursor: pointer;
   display: inline-flex;
-  font: inherit;
-  font-weight: 600;
+  align-items: center;
   justify-content: center;
-  padding: 0.625rem 1rem;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--primary, #383ef8);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
   transition: background-color 150ms ease;
 }
 
 .base-button:hover:not(:disabled) {
-  background-color: #1d4ed8;
+  background-color: var(--primary-dark, #272cc4);
 }
 
 .base-button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--primary-line, #c7cbff);
   outline-offset: 2px;
 }
 
 .base-button:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.6;
 }

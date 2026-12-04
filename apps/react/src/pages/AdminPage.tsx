@@ -1,96 +1,120 @@
-import { useState } from 'react';
+import { AccountsPanel } from '../components/Admin/AccountsPanel';
+import { LogsPanel } from '../components/Admin/LogsPanel';
+import { useAuth } from '../lib/auth';
+import { Link, useLocation } from '../lib/router';
+import { usePageTitle } from '../lib/usePageTitle';
 import './AdminPage.css';
 
-type Level = 'error' | 'warning' | 'info';
+type Onglet = 'journal' | 'comptes';
 
-type LogEntry = {
-  ts: string;
-  service: string;
-  level: Level;
-  message: string;
-};
-
-const LABELS: Record<Level, string> = { error: 'Erreur', warning: 'Avertissement', info: 'Info' };
-
-// Données d'exemple (pas d'API) : à remplacer par un fetch quand le backend existera.
-const LOGS: LogEntry[] = [
+const ONGLETS: { id: Onglet; label: string; titre: string; description: string }[] = [
   {
-    ts: '2026-12-04T01:52:10+01:00',
-    service: 'python',
-    level: 'error',
-    message: 'unhandled error on GET /api/demo/crash',
+    id: 'journal',
+    label: 'Journal',
+    titre: 'Journal du site',
+    description:
+      "Erreurs et événements remontés par le front et l'API, collectés par Grafana Loki.",
   },
   {
-    ts: '2026-12-04T01:51:42+01:00',
-    service: 'python',
-    level: 'error',
-    message: "SQL error: Table 'app.table_qui_nexiste_pas' doesn't exist",
-  },
-  {
-    ts: '2026-12-04T01:50:03+01:00',
-    service: 'react',
-    level: 'warning',
-    message: 'Panier vide au moment du paiement (démo)',
-  },
-  {
-    ts: '2026-12-04T01:49:15+01:00',
-    service: 'python',
-    level: 'warning',
-    message: 'GET /api/route-inexistante 404',
-  },
-  {
-    ts: '2026-12-04T01:48:30+01:00',
-    service: 'python',
-    level: 'info',
-    message: 'GET /api/health 200',
+    id: 'comptes',
+    label: 'Comptes',
+    titre: 'Gestion des comptes',
+    description: 'Créez des comptes et choisissez qui peut accéder à l’administration.',
   },
 ];
 
+const GRAFANA_URL = import.meta.env.DEV ? 'http://localhost:3001' : null;
+
+function Verrou({ titre, texte, connexion }: { titre: string; texte: string; connexion: boolean }) {
+  return (
+    <main className="container admin admin--locked">
+      <div className="card admin-locked">
+        <span className="admin-locked__icon" aria-hidden="true">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          </svg>
+        </span>
+        <h1>{titre}</h1>
+        <p>{texte}</p>
+        {connexion ? (
+          <Link to="/connexion?retour=/admin" className="btn btn--primary btn--large">
+            Se connecter
+          </Link>
+        ) : (
+          <Link to="/" className="btn btn--secondary btn--large">
+            Retour à l'accueil
+          </Link>
+        )}
+      </div>
+    </main>
+  );
+}
+
 export function AdminPage() {
-  const [level, setLevel] = useState<Level | ''>('');
-  const entries = level ? LOGS.filter((log) => log.level === level) : LOGS;
+  usePageTitle('Administration');
+  const { user, ready } = useAuth();
+  const { search } = useLocation();
+  const onglet: Onglet = search.get('onglet') === 'comptes' ? 'comptes' : 'journal';
+  const actif = ONGLETS.find((o) => o.id === onglet)!;
+
+  if (!ready) return <main className="container admin" aria-busy="true" />;
+  if (!user) {
+    return (
+      <Verrou
+        titre="Espace réservé"
+        texte="Connectez-vous avec un compte administrateur pour accéder à cette page."
+        connexion
+      />
+    );
+  }
+  if (user.role !== 'admin') {
+    return (
+      <Verrou
+        titre="Accès réservé aux administrateurs"
+        texte="Votre compte n'a pas les droits d'administration. Demandez à un administrateur de vous les donner."
+        connexion={false}
+      />
+    );
+  }
 
   return (
-    <main className="admin-page">
-      <h1>Logs du site</h1>
-      <p className="admin-description">Logs collectés par Grafana Loki.</p>
+    <main className="container admin">
+      <header className="admin__head">
+        <div>
+          <p className="eyebrow">Administration</p>
+          <h1>{actif.titre}</h1>
+          <p className="admin__lead">{actif.description}</p>
+        </div>
+        {GRAFANA_URL && onglet === 'journal' && (
+          <a className="btn btn--secondary" href={GRAFANA_URL} target="_blank" rel="noreferrer">
+            Ouvrir Grafana ↗
+          </a>
+        )}
+      </header>
 
-      <div className="admin-actions">
-        <select
-          aria-label="Niveau"
-          onChange={(e) => setLevel(e.target.value as Level | '')}
-          value={level}
-        >
-          <option value="">Tous les niveaux</option>
-          <option value="error">Erreurs</option>
-          <option value="warning">Avertissements</option>
-          <option value="info">Infos</option>
-        </select>
-      </div>
+      <nav className="admin-tabs" aria-label="Sections de l'administration">
+        {ONGLETS.map((o) => (
+          <Link
+            key={o.id}
+            to={o.id === 'journal' ? '/admin' : `/admin?onglet=${o.id}`}
+            aria-current={o.id === onglet ? 'page' : undefined}
+          >
+            {o.label}
+          </Link>
+        ))}
+      </nav>
 
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th scope="col">Heure</th>
-            <th scope="col">Niveau</th>
-            <th scope="col">Service</th>
-            <th scope="col">Message</th>
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={entry.ts}>
-              <td>{new Date(entry.ts).toLocaleString('fr-FR')}</td>
-              <td>
-                <span className={`admin-badge is-${entry.level}`}>{LABELS[entry.level]}</span>
-              </td>
-              <td>{entry.service}</td>
-              <td>{entry.message}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {entries.length === 0 && <p>Aucun log.</p>}
+      {onglet === 'journal' ? <LogsPanel /> : <AccountsPanel moi={user} />}
     </main>
   );
 }

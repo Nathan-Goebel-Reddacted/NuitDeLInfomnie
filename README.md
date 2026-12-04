@@ -1,8 +1,44 @@
-# Nuit de l'info — Starter Kit polyglotte
+# EpiVigile — Nuit de l'info
 
-Base monorepo neutre et **prête à l'emploi** pour démarrer vite un projet sans connaître encore sa
-stack. Pas de DDD : on copie, on remplit. Runtime **100% Docker Compose**, orchestration **Make**,
-lint en **pré-commit** via Lefthook.
+**EpiVigile** rassemble sur une seule carte les dangers de chaque pays (risques sanitaires,
+catastrophes naturelles, environnement, faune et flore) avec des conseils pour s'en protéger.
+
+Le projet repose sur un starter kit monorepo : runtime **100% Docker Compose**, orchestration
+**Make**, lint en **pré-commit** via Lefthook.
+
+## Le site
+
+| Page | URL | Contenu |
+|------|-----|---------|
+| Accueil | `/` | Présentation, carte du monde, catégories, zones à risque, sources |
+| Carte | `/carte` | Carte des 177 pays par catégorie (`?categorie=`), recherche, résumé du pays (`?pays=`) |
+| Fiche pays | `/pays/IND` | Niveaux par catégorie, maladies, indicateurs, espèces, photo, conseils |
+| Bibliothèque | `/bibliotheque` | 42 espèces dangereuses (animaux, vecteurs, plantes) et les pays où elles vivent (`?espece=`) |
+| Aide | `/aide` | FAQ et liens officiels |
+| Connexion / Inscription | `/connexion`, `/inscription` | Compte utilisateur (`?retour=` pour revenir à la page d'origine) |
+| Administration | `/admin` | Réservée aux admins : journal des logs et gestion des comptes (`?onglet=comptes`) |
+| Démo des erreurs | `/demo-erreurs` | Déclenche chaque type d'erreur pour vérifier les logs |
+
+La carte, les fiches et la bibliothèque sont publiques. Le compte sert à s'identifier, et le rôle
+admin donne accès à `/admin`.
+
+### Données
+
+Tout est servi en statique depuis `apps/react/public/` :
+
+- `countries.geojson` : contours des pays ;
+- `dangers.json` : niveaux de risque, maladies, indicateurs, espèces et zone illustrée de chaque
+  pays ;
+- `zones/*.jpg` : une photo Wikimedia Commons par pays (licence et auteur dans `dangers.json`).
+
+Sources : indice **INFORM Risk 2026** (Commission européenne), **Observatoire mondial de la santé**
+(OMS) et **GBIF** pour les observations d'espèces. Les scripts de génération sont dans
+`scripts/dangers/` :
+
+```bash
+python scripts/dangers/build.py --raw /tmp/dangers-raw --dossier scripts/dangers   --pays apps/react/public/countries.geojson --sortie apps/react/public/dangers.json
+python scripts/dangers/photos.py --help   # photos des zones (Pillow requis)
+```
 
 ## Stacks fournies
 
@@ -11,11 +47,13 @@ lint en **pré-commit** via Lefthook.
 | React  | `apps/react`  | `make react-up`  | 5173  |
 | Python | `apps/python` | `make python-up` | 8000  |
 | MySQL  | (service)     | `make mysql-up`  | 3306  |
+| Ollama | (service)     | `make ollama-up` | 11434 |
 | Logs (Grafana) | `observability/` | `make grafana-up` | 3001 |
 
-> **MySQL** est un service optionnel (profil `mysql`), pas une app : données persistées dans le
-> volume `mysql-data`, config via les variables `MYSQL_*` du `.env`. Aucune stack n'en dépend par
-> défaut — ajouter un `depends_on` dans le service qui l'utilise (cf. `docker-compose.yml`).
+> **MySQL** et **Ollama** sont des services optionnels (profils `mysql` / `ollama`), pas des apps :
+> données/modèles persistés dans les volumes `mysql-data` / `ollama-data`, config via les variables
+> `MYSQL_*` / `OLLAMA_*` du `.env`. Aucune stack n'en dépend par défaut — ajouter un `depends_on`
+> dans le service qui l'utilise (cf. `docker-compose.yml`).
 
 ## Quickstart
 
@@ -25,6 +63,48 @@ make install           # hooks git + deps lint portables
 make up                # démarre toutes les stacks activées
 make help              # liste toutes les cibles
 ```
+
+## Authentification
+
+L'API FastAPI expose :
+
+- `POST /api/auth/register` pour créer un compte ;
+- `POST /api/auth/login` pour ouvrir une session ;
+- `GET /api/auth/me` pour retrouver le compte connecté (avec son `role`) ;
+- `POST /api/auth/logout` pour fermer la session.
+
+Les mots de passe sont stockés sous forme de hash PBKDF2-SHA256. La session utilise un
+cookie HTTP-only, valable 30 minutes. Avant de démarrer, définir `AUTH_SECRET` dans `.env`
+avec une valeur aléatoire d'au moins 32 caractères, par exemple `openssl rand -hex 32`.
+En production, le cookie `Secure` impose HTTPS.
+
+MySQL charge `template.sql` au premier démarrage d'un volume. Pour une base déjà créée
+avant l'ajout de `password_hash`, exécuter une migration manuelle :
+`ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL;`. Les comptes existants
+sans hash devront être recréés ou recevoir un mot de passe par un processus de réinitialisation.
+
+### Comptes administrateurs
+
+Chaque compte a un rôle `user` (par défaut) ou `admin` (colonne `users.role`). Sur une base créée
+avant cette colonne, l'API l'ajoute toute seule au démarrage : aucune migration manuelle.
+
+Nommer le premier admin (le compte doit déjà exister, créé sur `/inscription`) :
+
+```bash
+make admin EMAIL=prenom.nom@example.com            # en local
+make admin EMAIL=prenom.nom@example.com RETIRER=1  # retire les droits
+make prod-admin EMAIL=prenom.nom@example.com       # sur le serveur de prod
+```
+
+Ensuite, depuis `/admin?onglet=comptes`, un admin peut créer des comptes (utilisateur ou admin) et
+donner ou retirer les droits des autres. Il ne peut pas retirer les siens. Routes réservées aux
+admins (403 sinon) :
+
+- `GET /api/auth/admin/users` : liste des comptes ;
+- `POST /api/auth/admin/users` : crée un compte avec un rôle ;
+- `PATCH /api/auth/admin/users/{id}` : change le rôle d'un compte.
+
+Chaque création et changement de rôle est loggé (`logger="api.admin"`).
 
 ## Commandes utiles
 
@@ -48,7 +128,27 @@ Tout passe par `make` (wrapper Docker Compose). `make help` reste la source de v
 | `make react-up`  | React (Vite + HMR) | http://localhost:5173 |
 | `make python-up` | Python (FastAPI)   | http://localhost:8000 |
 | `make mysql-up`  | MySQL 8.4          | localhost:3306 |
+| `make ollama-up` | Ollama (runtime LLM) | http://localhost:11434 |
 | `make grafana-up` | Loki + Alloy + Grafana | http://localhost:3001 |
+
+### Administration
+
+| Commande | Effet |
+|----------|-------|
+| `make admin EMAIL=…` | Donne les droits admin à un compte existant (`RETIRER=1` pour les retirer) |
+| `make prod-admin EMAIL=…` | Pareil sur la stack prod (à lancer sur le serveur) |
+
+> **Ollama — assistance IA.** Le modèle est résolu depuis le `.env` de la machine via `OLLAMA_MODEL`
+> (petit en local, gros en prod), consommé à la fois par le pull et par l'app Python. Une fois le
+> service démarré (`make ollama-up`) :
+>
+> | Env | Modèle (défaut) | Commande de pull |
+> |-----|-----------------|------------------|
+> | Local (léger) | `qwen2.5:3b` | `make ollama-pull` (ou `make ollama-pull MODEL=…`) |
+> | Prod (gros)   | `qwen2.5:14b` (via Infisical) | `make prod-ollama-pull` (sur le serveur) |
+>
+> L'assistance IA côté app (endpoints `/ai/*`) est gatée par `AI_ENABLED` (`true` en local,
+> `false` en prod tant qu'il n'y a pas d'auth/rate-limit).
 
 ## Logs (Grafana)
 
@@ -153,9 +253,11 @@ Alloy collecte tout. De préférence une ligne JSON avec un champ `level` pour f
 
 Chaque `*_ENABLED=true/false` active/désactive le profil Compose correspondant pour `make up`,
 `build`, `logs`, `ps`, `deploy`, `prod-up`. `.env` absent → **tout activé**. Variables :
-`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `LOGS_ENABLED`, plus la config MySQL
-(`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`) et
-`GRAFANA_ADMIN_PASSWORD`.
+`REACT_ENABLED`, `PYTHON_ENABLED`, `MYSQL_ENABLED`, `OLLAMA_ENABLED`, `LOGS_ENABLED`, plus la config
+MySQL (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `MYSQL_PORT`), la
+config Ollama (`OLLAMA_PORT`, `OLLAMA_MODEL` = modèle tiré/appelé, `AI_ENABLED` = gate des endpoints
+`/ai/*`), `GRAFANA_ADMIN_PASSWORD` et `AUTH_SECRET` (obligatoire pour les comptes : sans lui,
+l'inscription et la connexion répondent 503). En prod, ces valeurs viennent d'Infisical.
 
 ## Prérequis hôte
 

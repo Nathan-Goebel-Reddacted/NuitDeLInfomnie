@@ -30,3 +30,7 @@ obj/
 .DS_Store
 *.log
 .env
+.vscode
+package-lock.json
+
+.claude/plans/

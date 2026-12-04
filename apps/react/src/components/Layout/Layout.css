@@ -1,0 +1,203 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.logo:hover {
+  color: var(--ink);
+}
+
+.logo__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary);
+  stroke: #ffffff;
+}
+
+.logo__text {
+  font-family: var(--font-logo);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.logo--inverse,
+.logo--inverse:hover {
+  color: #ffffff;
+}
+
+.logo--inverse .logo__mark {
+  background: #ffffff;
+  stroke: var(--primary);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 12px 32px;
+}
+
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.site-header__link {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-header__link:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.site-header__link[aria-current='page'] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.site-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.account {
+  position: relative;
+}
+
+.account__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+
+.account__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 240px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.account__name {
+  font-weight: 700;
+}
+
+.account__email {
+  margin-bottom: 8px;
+  color: var(--muted-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.site-footer__inner p {
+  max-width: 640px;
+}
+
+.site-footer__links {
+  display: flex;
+  gap: 18px;
+  font-weight: 600;
+}
+
+.page-error {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 16px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 720px) {
+  .site-header__inner,
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+.account__link {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.account__link:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}

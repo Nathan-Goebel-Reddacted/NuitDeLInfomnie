@@ -1,21 +1,22 @@
 .base-textbox {
   display: grid;
-  gap: 0.45rem;
-  color: #29334b;
-  font-size: 0.9rem;
+  gap: 8px;
+  color: var(--ink, #0e1240);
+  font-size: 14px;
   font-weight: 600;
 }
 
 .base-textbox-input {
   width: 100%;
-  min-height: 2.9rem;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid #dce1ec;
-  border-radius: 0.55rem;
+  min-height: 50px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--line-strong, #d5d8ee);
+  border-radius: var(--radius-sm, 14px);
   outline: none;
-  background: #fff;
-  color: #172033;
+  background: #ffffff;
+  color: var(--ink, #0e1240);
   font: inherit;
+  font-size: 16px;
   font-weight: 400;
   transition:
     border-color 150ms ease,
@@ -23,10 +24,14 @@
 }
 
 .base-textbox-input::placeholder {
-  color: #9aa2b3;
+  color: #8a8fb3;
 }
 
 .base-textbox-input:focus {
-  border-color: #6878e5;
-  box-shadow: 0 0 0 3px rgb(104 120 229 / 15%);
+  border-color: var(--primary, #383ef8);
+  box-shadow: 0 0 0 4px #e3e5ff;
+}
+
+.base-textbox-input[aria-invalid='true'] {
+  border-color: #dc2626;
 }
