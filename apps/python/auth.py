@@ -2,6 +2,7 @@ import base64
 import binascii
 import hashlib
 import hmac
+import logging
 import os
 import re
 import secrets
@@ -13,10 +14,16 @@ from db import engine
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field, field_validator
 from rate_limit import RateLimiter
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.engine import RowMapping
 from sqlalchemy.exc import IntegrityError
 
+from db import engine
+from ratelimit import RateLimiter
+
+logger = logging.getLogger("api.auth")
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 PASSWORD_HASH_ITERATIONS = 600_000
@@ -93,6 +100,7 @@ def verify_password(password: str, encoded_hash: str) -> bool:
         expected_digest = base64.urlsafe_b64decode(
             digest_text + "=" * (-len(digest_text) % 4)
         )
+        expected_digest = base64.urlsafe_b64decode(digest_text + "=" * (-len(digest_text) % 4))
     except (ValueError, binascii.Error):
         return False
 
@@ -119,6 +127,10 @@ def _auth_secret() -> str:
     return secret
 
 
+def _secure_cookie() -> bool:
+    return os.environ.get("AUTH_COOKIE_SECURE", "false").lower() == "true"
+
+
 def _set_auth_cookie(response: Response, user_id: int, secret: str) -> None:
     token = jwt.encode(
         {
@@ -134,6 +146,7 @@ def _set_auth_cookie(response: Response, user_id: int, secret: str) -> None:
         max_age=AUTH_TOKEN_TTL_SECONDS,
         path=AUTH_COOKIE_PATH,
         secure=os.environ.get("AUTH_COOKIE_SECURE", "false").lower() == "true",
+        secure=_secure_cookie(),
         httponly=True,
         samesite="lax",
     )
@@ -160,6 +173,11 @@ def _current_user(request: Request) -> AuthenticatedUser:
         claims = jwt.decode(
             token,
             _auth_secret(),
+    secret = _auth_secret()
+    try:
+        claims = jwt.decode(
+            token,
+            secret,
             algorithms=[AUTH_TOKEN_ALGORITHM],
             options={"require": ["exp", "sub"]},
         )
@@ -187,6 +205,7 @@ def _current_user(request: Request) -> AuthenticatedUser:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Session invalide."
         )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session invalide.")
     return _public_user(row)
 
 
@@ -225,6 +244,7 @@ def register(payload: RegisterRequest, response: Response) -> AuthenticatedUser:
         raise
 
     if result.lastrowid is None:
+        logger.error("MySQL did not return an ID after creating a user")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Impossible de créer le compte.",
@@ -284,6 +304,7 @@ def logout(response: Response) -> dict[str, str]:
         key=AUTH_COOKIE_NAME,
         path=AUTH_COOKIE_PATH,
         secure=os.environ.get("AUTH_COOKIE_SECURE", "false").lower() == "true",
+        secure=_secure_cookie(),
         httponly=True,
         samesite="lax",
     )

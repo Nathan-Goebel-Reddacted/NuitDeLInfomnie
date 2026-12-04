@@ -8,6 +8,9 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.pool import StaticPool
 from starlette.requests import Request
 
+import auth
+from auth import hash_password, verify_password
+
 
 @pytest.fixture(autouse=True)
 def auth_database(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
@@ -42,6 +45,19 @@ def test_password_hash_is_salted_and_verifies_password() -> None:
 
 
 def test_register_login_and_current_user_use_http_only_cookie() -> None:
+    first_hash = hash_password("correct horse battery staple")
+    second_hash = hash_password("correct horse battery staple")
+
+    assert first_hash != second_hash
+    assert verify_password("correct horse battery staple", first_hash)
+    assert not verify_password("wrong password", first_hash)
+
+
+def test_malformed_password_hash_is_rejected() -> None:
+    assert not verify_password("password", "not-a-password-hash")
+
+
+def test_registration_and_login_use_password_hash_and_http_only_cookie() -> None:
     registration_response = Response()
     registered_user = auth.register(
         auth.RegisterRequest(
@@ -83,6 +99,14 @@ def test_register_login_and_current_user_use_http_only_cookie() -> None:
     )
     assert auth._current_user(request) == registered_user
 
+    with auth.engine.connect() as connection:
+        stored_hash = connection.execute(
+            text("SELECT password_hash FROM users WHERE mail = :email"),
+            {"email": "ada@example.com"},
+        ).scalar_one()
+    assert stored_hash != "long-enough-password"
+    assert verify_password("long-enough-password", stored_hash)
+
     login_response = Response()
     logged_in_user = auth.login(
         auth.LoginRequest(email=" ADA@example.com ", password="long-enough-password"),
@@ -100,6 +124,7 @@ def test_login_rejects_wrong_password() -> None:
                 "VALUES ('Lovelace', 'Ada', 'ada@example.com', :password_hash)"
             ),
             {"password_hash": auth.hash_password("correct-password")},
+            {"password_hash": hash_password("correct-password")},
         )
 
     with pytest.raises(HTTPException) as error:

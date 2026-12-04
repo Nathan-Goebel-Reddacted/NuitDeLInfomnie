@@ -14,6 +14,13 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 logging.basicConfig(level=logging.INFO)
+from auth import router as auth_router
+import ai
+from db import engine
+from logging_setup import setup_logging
+from ratelimit import RateLimiter
+
+setup_logging()
 logger = logging.getLogger("api")
 front_logger = logging.getLogger("front")
 
@@ -81,6 +88,10 @@ async def access_log(
         extra={"fields": fields},
     )
     return response
+
+
+if ai.AI_ENABLED:
+    app.include_router(ai.router)
 
 
 @app.get("/")

@@ -30,6 +30,7 @@ def _url() -> URL:
         database=name,
         query={"charset": "utf8mb4"},
     )
+    return f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}?charset=utf8mb4"
 
 
 engine = create_engine(
