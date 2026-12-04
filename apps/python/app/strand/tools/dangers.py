@@ -8,7 +8,8 @@ from strands import tool
 
 from app.strand.tools.knowledge_base import _normalize
 
-_REPO_ROOT = Path(__file__).resolve().parents[5]
+_parents = Path(__file__).resolve().parents
+_REPO_ROOT = _parents[5] if len(_parents) > 5 else _parents[-1]
 
 
 def _resolve(env: str, mount: str, repo_rel: str) -> Path:
